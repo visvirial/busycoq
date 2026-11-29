@@ -53,15 +53,13 @@ Definition visB (P Q:side) : Prop :=
     (forall l, l {{A}}> M -->+ l <{{F}} door1 *> Q).
 
 (* local A excursion on a Pre_A head followed by a [1] *)
-Lemma locA (l T:side):
-  l {{A}}> door3 *> [0;1;0] *> T -->+ l <{{F}} door1 *> MID *> T.
+Lemma locA (l T:side): l {{A}}> door3 *> [0;1;0] *> T -->+ l <{{F}} door1 *> MID *> T.
 Proof. unfold door3, door1. es. Qed.
 
 (* ---------------------------------------------------------------- *)
 (* Tape helpers *)
 
-Lemma rot01 k (r:side):
-  [0;1;0;1]^^k *> 0 >> r = 0 >> W2^^k *> r.
+Lemma rot01 k (r:side): [0;1;0;1]^^k *> 0 >> r = 0 >> W2^^k *> r.
 Proof.
   induction k as [|k IH]; [ reflexivity | ]. cbn [lpow]. rewrite Str_app_assoc, IH. cbn. f_equal.
 Qed.
@@ -85,8 +83,7 @@ Lemma passR (l r:side) w:
   l {{B}}> [0;1;0] *> W2^^w *> 0 >> r -->* W2^^w *> [1;0;1] *> l {{B}}> 0 >> r.
 Proof. es. Qed.
 
-Lemma passL (l r:side) w:
-  W2^^w *> [1;0;1] *> l <{{F}} r -->* l <{{F}} [0;1;0] *> W2^^w *> r.
+Lemma passL (l r:side) w: W2^^w *> [1;0;1] *> l <{{F}} r -->* l <{{F}} [0;1;0] *> W2^^w *> r.
 Proof. es. Qed.
 
 Lemma Wl_head W (r:side): exists r', Wl W (0 >> r) = 0 >> r'.
@@ -95,16 +92,14 @@ Proof.
   exists ([1;0] *> W2^^w *> Wl W' (0 >> r)). reflexivity.
 Qed.
 
-Lemma passRW W: forall (l r:side),
-  l {{B}}> Wl W (0 >> r) -->* Wlr W l {{B}}> 0 >> r.
+Lemma passRW W: forall (l r:side), l {{B}}> Wl W (0 >> r) -->* Wlr W l {{B}}> 0 >> r.
 Proof.
   induction W as [|w W' IH]; intros l r; [ apply evstep_refl | ]. cbn [Wl Wlr].
   destruct (Wl_head W' r) as [r' Hr]. rewrite Hr. eapply evstep_trans; [ apply passR | ].
   rewrite <- Hr. apply IH.
 Qed.
 
-Lemma passLW W: forall (l r:side),
-  Wlr W l <{{F}} r -->* l <{{F}} Wl W r.
+Lemma passLW W: forall (l r:side), Wlr W l <{{F}} r -->* l <{{F}} Wl W r.
 Proof.
   induction W as [|w W' IH]; intros l r; [ apply evstep_refl | ]. cbn [Wl Wlr].
   eapply evstep_trans; [ apply IH | ]. apply passL.
@@ -125,14 +120,12 @@ Proof. unfold door3. es. Qed.
 
 (* type A, a = 2k+3 *)
 Lemma digH_A k (R:side):
-  visA ([0;1;0] *> W2^^(1+k) *> [0;1;0] *> R)
-       ([0;1;0] *> W2^^k *> [0;1;0] *> W3^^2 *> R).
+  visA ([0;1;0] *> W2^^(1+k) *> [0;1;0] *> R) ([0;1;0] *> W2^^k *> [0;1;0] *> W3^^2 *> R).
 Proof. eexists. split; intros l. - apply locA. - apply digH_upd1. Qed.
 
 (* type B, a = 2k+2 *)
 Lemma digH_B k (R:side):
-  visB (MID *> W2^^(1+k) *> [0;1;0] *> R)
-       (MID *> W2^^k *> [0;1;0] *> W3^^2 *> R).
+  visB (MID *> W2^^(1+k) *> [0;1;0] *> R) (MID *> W2^^k *> [0;1;0] *> W3^^2 *> R).
 Proof. eexists. split; intros l. - apply digH_upd3. - apply locA. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -150,14 +143,12 @@ Proof. unfold door3. es. Qed.
 
 (* type A, q = 2k+1 *)
 Lemma digQ_A k y (R:side):
-  visA ([0;1;0] *> W2^^k *> W3^^(3+y) *> R)
-       ([0;1;0] *> W2^^(k+3) *> W3^^(1+y) *> R).
+  visA ([0;1;0] *> W2^^k *> W3^^(3+y) *> R) ([0;1;0] *> W2^^(k+3) *> W3^^(1+y) *> R).
 Proof. eexists. split; intros l. - apply locA. - apply digQ_upd1. Qed.
 
 (* type B, q = 2k *)
 Lemma digQ_B k y (R:side):
-  visB (MID *> W2^^k *> W3^^(3+y) *> R)
-       (MID *> W2^^(k+3) *> W3^^(1+y) *> R).
+  visB (MID *> W2^^k *> W3^^(3+y) *> R) (MID *> W2^^(k+3) *> W3^^(1+y) *> R).
 Proof. eexists. split; intros l. - apply digQ_upd3. - apply locA. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -200,25 +191,21 @@ Proof. unfold door3. digC_tac. Qed.
 
 (* type A, a = 2k+4 *)
 Lemma digC_A k W j (R:side):
-  visA ([0] *> W2^^(2+k) *> Wl W (Cin j R))
-       ([0] *> W2^^(k+3) *> Wl W (Cout j R)).
+  visA ([0] *> W2^^(2+k) *> Wl W (Cin j R)) ([0] *> W2^^(k+3) *> Wl W (Cout j R)).
 Proof.
   eexists. split; intros l;
     [ exact (locA l ([1;0] *> W2^^(1+k) *> Wl W (Cin j R))) | apply digC_upd1 ].
 Qed.
 
 (* type A, a = 2 *)
-Lemma digC_A0 W j (R:side):
-  visA ([0] *> W2 *> Wl W (Cin j R))
-       ([0] *> W2^^2 *> Wl W (Cout j R)).
+Lemma digC_A0 W j (R:side): visA ([0] *> W2 *> Wl W (Cin j R)) ([0] *> W2^^2 *> Wl W (Cout j R)).
 Proof.
   eexists. split; intros l; [ exact (locA l ([1;0] *> Wl W (Cin j R))) | apply digC_upd1_0 ].
 Qed.
 
 (* type B, a = 2k+3 *)
 Lemma digC_B k W j (R:side):
-  visB (MID *> [1;0] *> W2^^(1+k) *> Wl W (Cin j R))
-       (MID *> [1;0] *> W2^^(k+2) *> Wl W (Cout j R)).
+  visB (MID *> [1;0] *> W2^^(1+k) *> Wl W (Cin j R)) (MID *> [1;0] *> W2^^(k+2) *> Wl W (Cout j R)).
 Proof.
   eexists. split; intros l.
   - apply digC_upd3.
@@ -227,8 +214,7 @@ Qed.
 
 (* type B, a = 1 *)
 Lemma digC_B0 W j (R:side):
-  visB (MID *> [1;0] *> Wl W (Cin j R))
-       (MID *> [1;0] *> W2 *> Wl W (Cout j R)).
+  visB (MID *> [1;0] *> Wl W (Cin j R)) (MID *> [1;0] *> W2 *> Wl W (Cout j R)).
 Proof.
   eexists. split; intros l; [ apply digC_upd3_0 | exact (locA l ([1;0] *> W2 *> Wl W (Cout j R))) ].
 Qed.
@@ -239,12 +225,10 @@ Qed.
    the B-type visit is the update then local_exc (E form A to E form B). *)
 
 (* DIG-E: E -> O for any body with a first [1]; covers P3E, P4E, P2rE *)
-Lemma digE_A (X:side):
-  visA (DEL true true *> [1;0] *> X) (DEL true false *> X).
+Lemma digE_A (X:side): visA (DEL true true *> [1;0] *> X) (DEL true false *> X).
 Proof. eexists. split; intros l. - apply LkEO_A1. - apply LkEO_A2. Qed.
 
-Lemma digE_B (X:side):
-  visB (DEL false true *> [1;0] *> X) (DEL false false *> X).
+Lemma digE_B (X:side): visB (DEL false true *> [1;0] *> X) (DEL false false *> X).
 Proof. eexists. split; intros l. - apply LkEO_B1. - apply LkEO_B2. Qed.
 
 (* DIG-P3O: O [1]^(2k) [3]^(7+y) R -> E [1]^(2k+17) [3]^(1+y) R *)
@@ -496,8 +480,7 @@ Qed.
 
 (* type A, a = 2k+2 -> 2k+1 *)
 Lemma digC0h_A k (R:side):
-  visA ([0] *> W2^^(1+k) *> [0;0;1;0] *> R)
-       ([0;1;0] *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
+  visA ([0] *> W2^^(1+k) *> [0;0;1;0] *> R) ([0;1;0] *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
 Proof.
   eexists. split; intros l;
     [ exact (locA l ([1;0] *> W2^^k *> [0;0;1;0] *> R)) | exact (digC0h_upd l R true k) ].
@@ -505,8 +488,7 @@ Qed.
 
 (* type B, a = 2k+1 -> 2k *)
 Lemma digC0h_B k (R:side):
-  visB (MID *> [1;0] *> W2^^k *> [0;0;1;0] *> R)
-       (MID *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
+  visB (MID *> [1;0] *> W2^^k *> [0;0;1;0] *> R) (MID *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
 Proof.
   eexists. split; intros l;
     [ exact (digC0h_upd l R false k) | exact (locA l (W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R)) ].

@@ -15,17 +15,14 @@ Open Scope list.
    Each lemma: entering the word in state A or B with blank tape to the right, the head
    leaves the word to the left in state F, with the word rewritten. *)
 
-Lemma fx_0 (l:side): l {{A}}> [0;1;0;1] *> const 0 -->+
-  l <{{F}} [0;1;0;0;1;0;1] *> const 0.
+Lemma fx_0 (l:side): l {{A}}> [0;1;0;1] *> const 0 -->+ l <{{F}} [0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed. (* 19 steps *)
 Lemma fx_1 (l:side): l {{B}}> [0;1;0;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed. (* 25 steps *)
-Lemma fx_2 (l:side): l {{B}}> [0;1;0;1] *> const 0 -->+
-  l <{{F}} [0;0;1;0;1;1] *> const 0.
+Lemma fx_2 (l:side): l {{B}}> [0;1;0;1] *> const 0 -->+ l <{{F}} [0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed. (* 17 steps *)
-Lemma fx_3 (l:side): l {{A}}> [0;0;1;0;1;1] *> const 0 -->+
-  l <{{F}} [0;0;0;1;0;1;1;1] *> const 0.
+Lemma fx_3 (l:side): l {{A}}> [0;0;1;0;1;1] *> const 0 -->+ l <{{F}} [0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed. (* 21 steps *)
 Lemma fx_4 (l:side): l {{A}}> [0;1;0;1;0;0;0;1;0;1;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;1;1] *> const 0.

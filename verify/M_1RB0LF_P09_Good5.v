@@ -42,8 +42,7 @@ Definition X3f q r0 e (T:side) : side :=
 Definition X4f q r0 e (T:side) : side :=
   DEL true false *> [1;0] *> [0] *> [1;0] *> W2^^(q+7) *> [0] *> [1;0] *> W2^^(r0+2) *> Yd e *> T.
 
-Lemma rII1 q r0 (R:side):
-  visitR (levG true false (LO2 0 q (1+r0)) R) (X1f q r0 R).
+Lemma rII1 q r0 (R:side): visitR (levG true false (LO2 0 q (1+r0)) R) (X1f q r0 R).
 Proof.
   exists ([0] *> DEL false false *> body (LO2 0 q (1+r0)) false (door3 *> R)). split.
   - intros l. unfold levG. exact (rloc l _ false).
@@ -212,8 +211,7 @@ Proof.
   - exact (local_exc l _ true).
 Qed.
 
-Theorem stageA_E ta o a q s n (R:side):
-  VisT ta (SAE ta o a (1+q) s n R) (SAO ta o a q s n R).
+Theorem stageA_E ta o a q s n (R:side): VisT ta (SAE ta o a (1+q) s n R) (SAO ta o a q s n R).
 Proof.
   unfold SAO, SAE. change (W2^^(1+a)) with ([1;0] ++ ([1;0] ++ W2^^a)).
   replace (1+(1+q)) with (2+q) by lia. rewrite !Str_app_assoc. exact (digE_T ta _).

@@ -1022,8 +1022,7 @@ Hypothesis drv2 : forall n Y, D' n <{{F}} [0] *> Y -->* D (S n) {{B}}> RD0 *> Y.
 
 Definition Cf (i:nat * aroot) : state * tape := D (fst i) {{B}}> RD0 *> renc (snd i).
 
-Lemma visitR_drv n X Y : visitR X Y ->
-  D n {{B}}> RD0 *> X -->+ D (S n) {{B}}> RD0 *> Y.
+Lemma visitR_drv n X Y : visitR X Y -> D n {{B}}> RD0 *> X -->+ D (S n) {{B}}> RD0 *> Y.
 Proof.
   intros [M [H1 H2]]. eapply progress_evstep_trans; [ exact (H1 (D n)) | ].
   eapply evstep_trans; [ apply drv1 | ].

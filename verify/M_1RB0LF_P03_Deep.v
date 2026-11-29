@@ -78,8 +78,7 @@ Lemma gw_B_111 (l:side) t:
 Proof. es. Qed.
 
 Lemma gw_C_000 (l:side) t:
-  l <* <[0;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{C}} [1]^^(t+7) *> const 0.
+  l <* <[0;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{C}} [1]^^(t+7) *> const 0.
 Proof. es. Qed.
 
 Lemma gw_C_001 (l:side) t:
@@ -88,13 +87,11 @@ Lemma gw_C_001 (l:side) t:
 Proof. es. Qed.
 
 Lemma gw_C_010 (l:side) t:
-  l <* <[0;1;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
+  l <* <[0;1;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
 
 Lemma gw_C_100 (l:side) t:
-  l <* <[1;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{D}} [1]^^(t+7) *> const 0.
+  l <* <[1;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{D}} [1]^^(t+7) *> const 0.
 Proof. es. Qed.
 
 Lemma gw_C_101 (l:side) t:
@@ -153,8 +150,7 @@ Lemma gw_F_001 (l:side) t:
 Proof. es. Qed.
 
 Lemma gw_F_011 (l:side) t:
-  l <* <[0;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{A}} [1;0;0] *> [1]^^(t+4) *> const 0.
+  l <* <[0;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{A}} [1;0;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
 
 Lemma gw_F_100 (l:side) t:
@@ -163,13 +159,11 @@ Lemma gw_F_100 (l:side) t:
 Proof. es. Qed.
 
 Lemma gw_F_101 (l:side) t:
-  l <* <[1;0;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
+  l <* <[1;0;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
 
 Lemma gw_F_111 (l:side) t:
-  l <* <[1;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
-  l <{{F}} [0;0;0] *> [1]^^(t+4) *> const 0.
+  l <* <[1;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+ l <{{F}} [0;0;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
 
 (* ---- merged from scratch_deep_rebuild ---- *)
@@ -341,8 +335,7 @@ Lemma G1E (l T:side):
   l {{B}}> [0;1;0;1;0;1;0;1;0;0;1;0;0] *> T -->+ l <{{F}} [0;1;0;1;0;0;1;0;1;1;1;0;0] *> T.
 Proof. es. Qed.
 
-Lemma G2E (l T:side):
-  l {{B}}> [0;1;0;1;0;0;1;0;1;1;1;0;0] *> T -->+ l <{{F}} [0] *> YE *> T.
+Lemma G2E (l T:side): l {{B}}> [0;1;0;1;0;0;1;0;1;1;1;0;0] *> T -->+ l <{{F}} [0] *> YE *> T.
 Proof. es. Qed.
 
 Lemma G1O (l T:side):
@@ -354,8 +347,7 @@ Lemma G2O (l T:side):
 Proof. es. Qed.
 
 Lemma wrapA (Y0 Y1:side):
-  (forall l, l {{B}}> Y0 -->+ l <{{F}} Y1) ->
-  forall l, l {{A}}> [0] *> Y0 -->+ l <{{F}} [0] *> Y1.
+  (forall l, l {{B}}> Y0 -->+ l <{{F}} Y1) -> forall l, l {{A}}> [0] *> Y0 -->+ l <{{F}} [0] *> Y1.
 Proof. intros H l. eapply progress_intro; [prove_step | simpl_tape]. fw H. execute. Qed.
 
 (* E,P1 child, visit 2: the first A excursion crosses the child and visits the grandchild (A then B),
@@ -410,8 +402,7 @@ Proof.
     [ exact (excE_B2 l _) | exact (PA_v0B l C0 Ca C1 q s H1 H2) ].
 Qed.
 
-Lemma PIIA_v1 q s (C:side):
-  VisA (PX1 q s C) (PM1 q s C) (PX2 q s C).
+Lemma PIIA_v1 q s (C:side): VisA (PX1 q s C) (PM1 q s C) (PX2 q s C).
 Proof.
   unfold VisA, PX1, PM1, PX2, door3, door1, DEL. split; intros l;
     [ exact (excE_A1 l _) | exact (excE_A2 l _) ].

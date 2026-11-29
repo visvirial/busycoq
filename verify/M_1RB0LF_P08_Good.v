@@ -104,8 +104,7 @@ Definition visitR (X Y:side) : Prop :=
     (forall l, l {{B}}> RD0 *> X -->+ l <{{F}} M) /\
     (forall l, l {{A}}> M -->+ l <{{F}} [0] *> Y).
 
-Lemma rloc (l R:side) e:
-  l {{B}}> RD0 *> DEL true e *> R -->+ l <{{F}} [0] *> DEL false e *> R.
+Lemma rloc (l R:side) e: l {{B}}> RD0 *> DEL true e *> R -->+ l <{{F}} [0] *> DEL false e *> R.
 Proof. unfold RD0; destruct e; cbn [DEL]; es. Qed.
 
 Lemma rE (l R:side):
@@ -172,8 +171,7 @@ Definition P0O (ta o:bool) m q s (X:side) : side :=
 Definition P0E (ta o:bool) m q s (X:side) : side :=
   DEL ta true *> W2^^(2+m) *> [0] *> W2^^(2+q) *> [0] *> lr0 o s X.
 
-Lemma P0O_visit ta o m q s X Y:
-  VisT o X Y -> VisT ta (P0O ta o m q s X) (P0E ta o m q (s+1) Y).
+Lemma P0O_visit ta o m q s X Y: VisT o X Y -> VisT ta (P0O ta o m q s X) (P0E ta o m q (s+1) Y).
 Proof.
   intros HX. destruct ta, o; cbn [VisT] in HX |- *; destruct HX as [M [H1 H2]];
     eexists; split; intros l; unfold P0O, P0E, lr0; cbn [DEL];
@@ -184,8 +182,7 @@ Proof.
                   | unfold door1; exact (excE_A1 l _) ] ].
 Qed.
 
-Lemma P0E_visit ta o m q s X:
-  VisT ta (P0E ta o m (1+q) s X) (P0O ta o (1+m) q s X).
+Lemma P0E_visit ta o m q s X: VisT ta (P0E ta o m (1+q) s X) (P0O ta o (1+m) q s X).
 Proof.
   destruct ta; cbn [VisT]; eexists; split; intros l; unfold P0E, P0O; cbn [DEL];
     first [ unfold door3; first [ exact (excE_A1 l _) | exact (excE_B1 l _) ]
@@ -519,123 +516,94 @@ Qed.
    wmin i found by simulation (tools_1RB0LF/good/coqdef); below them the
    frontier leaves the W family. *)
 Lemma fwg0_B (l:side) t:
-  l {{B}}> door3 *> FW0 *> [1]^^(2+t) *> const 0 -->+
-  l <{{F}} FM0 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW0 *> [1]^^(2+t) *> const 0 -->+ l <{{F}} FM0 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg0_A (l:side) t:
-  l {{A}}> FM0 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW1 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM0 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW1 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg1_B (l:side) t:
-  l {{B}}> door3 *> FW1 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM1 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW1 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM1 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg1_A (l:side) t:
-  l {{A}}> FM1 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW2 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM1 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW2 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg2_B (l:side) t:
-  l {{B}}> door3 *> FW2 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM2 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW2 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM2 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg2_A (l:side) t:
-  l {{A}}> FM2 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW3 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM2 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW3 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg3_B (l:side) t:
-  l {{B}}> door3 *> FW3 *> [1]^^(0+t) *> const 0 -->+
-  l <{{F}} FM3 *> [1]^^(t+2) *> const 0.
+  l {{B}}> door3 *> FW3 *> [1]^^(0+t) *> const 0 -->+ l <{{F}} FM3 *> [1]^^(t+2) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg3_A (l:side) t:
-  l {{A}}> FM3 *> [1]^^(t+2) *> const 0 -->+
-  l <{{F}} door1 *> FW4 *> [1]^^(t+2) *> const 0.
+  l {{A}}> FM3 *> [1]^^(t+2) *> const 0 -->+ l <{{F}} door1 *> FW4 *> [1]^^(t+2) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg4_B (l:side) t:
-  l {{B}}> door3 *> FW4 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM4 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW4 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM4 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg4_A (l:side) t:
-  l {{A}}> FM4 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW5 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM4 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW5 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg5_B (l:side) t:
-  l {{B}}> door3 *> FW5 *> [1]^^(3+t) *> const 0 -->+
-  l <{{F}} FM5 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW5 *> [1]^^(3+t) *> const 0 -->+ l <{{F}} FM5 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg5_A (l:side) t:
-  l {{A}}> FM5 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW6 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM5 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW6 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg6_B (l:side) t:
-  l {{B}}> door3 *> FW6 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM6 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW6 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM6 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg6_A (l:side) t:
-  l {{A}}> FM6 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW7 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM6 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW7 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg7_B (l:side) t:
-  l {{B}}> door3 *> FW7 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM7 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW7 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM7 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg7_A (l:side) t:
-  l {{A}}> FM7 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW8 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM7 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW8 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg8_B (l:side) t:
-  l {{B}}> door3 *> FW8 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM8 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW8 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM8 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg8_A (l:side) t:
-  l {{A}}> FM8 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW9 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM8 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW9 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg9_B (l:side) t:
-  l {{B}}> door3 *> FW9 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM9 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW9 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM9 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg9_A (l:side) t:
-  l {{A}}> FM9 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW10 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM9 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW10 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg10_B (l:side) t:
-  l {{B}}> door3 *> FW10 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM10 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW10 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM10 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg10_A (l:side) t:
-  l {{A}}> FM10 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW11 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM10 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW11 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg11_B (l:side) t:
-  l {{B}}> door3 *> FW11 *> [1]^^(0+t) *> const 0 -->+
-  l <{{F}} FM11 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW11 *> [1]^^(0+t) *> const 0 -->+ l <{{F}} FM11 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg11_A (l:side) t:
-  l {{A}}> FM11 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW12 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM11 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW12 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg12_B (l:side) t:
-  l {{B}}> door3 *> FW12 *> [1]^^(1+t) *> const 0 -->+
-  l <{{F}} FM12 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW12 *> [1]^^(1+t) *> const 0 -->+ l <{{F}} FM12 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg12_A (l:side) t:
-  l {{A}}> FM12 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FW13 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM12 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FW13 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 Lemma fwg13_B (l:side) t:
-  l {{B}}> door3 *> FW13 *> [1]^^(3+t) *> const 0 -->+
-  l <{{F}} FM13 *> [1]^^(t+1) *> const 0.
+  l {{B}}> door3 *> FW13 *> [1]^^(3+t) *> const 0 -->+ l <{{F}} FM13 *> [1]^^(t+1) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fwg13_A (l:side) t:
-  l {{A}}> FM13 *> [1]^^(t+1) *> const 0 -->+
-  l <{{F}} door1 *> FX13 *> [1]^^(t+1) *> const 0.
+  l {{A}}> FM13 *> [1]^^(t+1) *> const 0 -->+ l <{{F}} door1 *> FX13 *> [1]^^(t+1) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Definition YOfg k u : side :=
   DELBO *> [1;0] *> W2 *> [0] *> W2^^(3+k) *> [0] *> W2 *> FW0 *> [1]^^u *> const 0.
 
-Lemma vis_birth_g u:
-  visB (FX13 *> [1]^^u *> const 0) (YOfg 8 u).
+Lemma vis_birth_g u: visB (FX13 *> [1]^^u *> const 0) (YOfg 8 u).
 Proof.
   eexists. split.
   - intros l. unfold door3.
@@ -643,8 +611,7 @@ Proof.
   - intros l. unfold YOfg, door1. exact (excE_B2 l _).
 Qed.
 
-Lemma vis_first_g k u:
-  visB (YOfg k (2+u)) (P0E false false 1 k 0 (FWl 1 *> [1]^^(1+u) *> const 0)).
+Lemma vis_first_g k u: visB (YOfg k (2+u)) (P0E false false 1 k 0 (FWl 1 *> [1]^^(1+u) *> const 0)).
 Proof.
   exists (DB2 *> W2^^3 *> [0] *> W2^^(2+k) *> [0] *> W2 *> [1] *> door1 *> FW1 *> [1]^^(1+u) *> const 0).
   split.

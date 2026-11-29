@@ -94,156 +94,128 @@ Notation FW13 := [0;1;0;1;1;0;1;0;1;1;1;1;1;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;
 Notation FM0 := [0;1;0;1;0;1;0;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw0_B (l:side) t:
-  l {{B}}> door3 *> FW0 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM0 *> [1]^^(t+3) *> const 0.
+  l {{B}}> door3 *> FW0 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM0 *> [1]^^(t+3) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw0_A (l:side) t:
-  l {{A}}> FM0 *> [1]^^(t+3) *> const 0 -->+
-  l <{{F}} door1 *> FW1 *> [1]^^(t+3) *> const 0.
+  l {{A}}> FM0 *> [1]^^(t+3) *> const 0 -->+ l <{{F}} door1 *> FW1 *> [1]^^(t+3) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM1 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;1;1;0;1;1;1;0].
 
 Lemma fw1_B (l:side) t:
-  l {{B}}> door3 *> FW1 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM1 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW1 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM1 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw1_A (l:side) t:
-  l {{A}}> FM1 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW2 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM1 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW2 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM2 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;1;1;0;1;1;1;0].
 
 Lemma fw2_B (l:side) t:
-  l {{B}}> door3 *> FW2 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM2 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW2 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM2 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw2_A (l:side) t:
-  l {{A}}> FM2 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW3 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM2 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW3 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM3 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;0;1;0].
 
 Lemma fw3_B (l:side) t:
-  l {{B}}> door3 *> FW3 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM3 *> [1]^^(t+6) *> const 0.
+  l {{B}}> door3 *> FW3 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM3 *> [1]^^(t+6) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw3_A (l:side) t:
-  l {{A}}> FM3 *> [1]^^(t+6) *> const 0 -->+
-  l <{{F}} door1 *> FW4 *> [1]^^(t+6) *> const 0.
+  l {{A}}> FM3 *> [1]^^(t+6) *> const 0 -->+ l <{{F}} door1 *> FW4 *> [1]^^(t+6) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM4 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;0;1;0].
 
 Lemma fw4_B (l:side) t:
-  l {{B}}> door3 *> FW4 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM4 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW4 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM4 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw4_A (l:side) t:
-  l {{A}}> FM4 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW5 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM4 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW5 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM5 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw5_B (l:side) t:
-  l {{B}}> door3 *> FW5 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM5 *> [1]^^(t+2) *> const 0.
+  l {{B}}> door3 *> FW5 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM5 *> [1]^^(t+2) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw5_A (l:side) t:
-  l {{A}}> FM5 *> [1]^^(t+2) *> const 0 -->+
-  l <{{F}} door1 *> FW6 *> [1]^^(t+2) *> const 0.
+  l {{A}}> FM5 *> [1]^^(t+2) *> const 0 -->+ l <{{F}} door1 *> FW6 *> [1]^^(t+2) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM6 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw6_B (l:side) t:
-  l {{B}}> door3 *> FW6 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM6 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW6 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM6 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw6_A (l:side) t:
-  l {{A}}> FM6 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW7 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM6 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW7 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM7 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw7_B (l:side) t:
-  l {{B}}> door3 *> FW7 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM7 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW7 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM7 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw7_A (l:side) t:
-  l {{A}}> FM7 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW8 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM7 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW8 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM8 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;0;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw8_B (l:side) t:
-  l {{B}}> door3 *> FW8 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM8 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW8 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM8 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw8_A (l:side) t:
-  l {{A}}> FM8 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW9 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM8 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW9 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM9 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw9_B (l:side) t:
-  l {{B}}> door3 *> FW9 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM9 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW9 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM9 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw9_A (l:side) t:
-  l {{A}}> FM9 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW10 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM9 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW10 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM10 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;0;1;0;0;1;0;1;1;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0].
 
 Lemma fw10_B (l:side) t:
-  l {{B}}> door3 *> FW10 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM10 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW10 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM10 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw10_A (l:side) t:
-  l {{A}}> FM10 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW11 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM10 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW11 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM11 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;0;1;0].
 
 Lemma fw11_B (l:side) t:
-  l {{B}}> door3 *> FW11 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM11 *> [1]^^(t+5) *> const 0.
+  l {{B}}> door3 *> FW11 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM11 *> [1]^^(t+5) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw11_A (l:side) t:
-  l {{A}}> FM11 *> [1]^^(t+5) *> const 0 -->+
-  l <{{F}} door1 *> FW12 *> [1]^^(t+5) *> const 0.
+  l {{A}}> FM11 *> [1]^^(t+5) *> const 0 -->+ l <{{F}} door1 *> FW12 *> [1]^^(t+5) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM12 := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;0;1;0].
 
 Lemma fw12_B (l:side) t:
-  l {{B}}> door3 *> FW12 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM12 *> [1]^^(t+4) *> const 0.
+  l {{B}}> door3 *> FW12 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM12 *> [1]^^(t+4) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw12_A (l:side) t:
-  l {{A}}> FM12 *> [1]^^(t+4) *> const 0 -->+
-  l <{{F}} door1 *> FW13 *> [1]^^(t+4) *> const 0.
+  l {{A}}> FM12 *> [1]^^(t+4) *> const 0 -->+ l <{{F}} door1 *> FW13 *> [1]^^(t+4) *> const 0.
 Proof. unfold door1. es. Qed.
 
 Notation FM13 := [0;1;0;1;0;1;0;0;1;0;0;1;0;1;0;1;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0;1;0;0;1;0;1;1;1;0].
 Notation FX13 := [0;1;0;1;1;1;0;0;1;0;1;0;1;0;1;0;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0;1;0;1;0;0;1;0;1;1;1;0].
 
 Lemma fw13_B (l:side) t:
-  l {{B}}> door3 *> FW13 *> [1]^^(4+t) *> const 0 -->+
-  l <{{F}} FM13 *> [1]^^(t+2) *> const 0.
+  l {{B}}> door3 *> FW13 *> [1]^^(4+t) *> const 0 -->+ l <{{F}} FM13 *> [1]^^(t+2) *> const 0.
 Proof. unfold door3. es. Qed.
 Lemma fw13_A (l:side) t:
-  l {{A}}> FM13 *> [1]^^(t+2) *> const 0 -->+
-  l <{{F}} door1 *> FX13 *> [1]^^(t+2) *> const 0.
+  l {{A}}> FM13 *> [1]^^(t+2) *> const 0 -->+ l <{{F}} door1 *> FX13 *> [1]^^(t+2) *> const 0.
 Proof. unfold door1. es. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -366,8 +338,7 @@ Definition visitB (X Y:side) : Prop :=
     (forall l, l {{A}}> M -->+ l <{{F}} door1 *> Y).
 
 (* O visit of the parent: it passes, the frontier goes W_i -> W_(i+1) *)
-Lemma vis_O m q s i b:
-  i <= 13 -> visitB (ZO m q s i b) (ZE m q (s+1) (S i) b).
+Lemma vis_O m q s i b: i <= 13 -> visitB (ZO m q s i b) (ZE m q (s+1) (S i) b).
 Proof.
   intros Hi. destruct (front_visit i (b + ofs i) Hi) as [M [HB HA]]. eexists. split.
   - intros l. unfold ZO, door3. exact (excP0_B_e l _ _ _ m q s HB HA).
@@ -376,8 +347,7 @@ Proof.
 Qed.
 
 (* E visit of the parent: only p decreases (local excursions) *)
-Lemma vis_E m q s i b:
-  visitB (ZE m (1+q) s i b) (ZO (1+m) q s i b).
+Lemma vis_E m q s i b: visitB (ZE m (1+q) s i b) (ZO (1+m) q s i b).
 Proof.
   eexists. split.
   - intros l. unfold ZE, door3.
@@ -395,8 +365,7 @@ Inductive visits : nat -> side -> side -> Prop :=
    along W0 .. W13, and the 14th step is the birth B2 (FWl 14 = FX13,
    a new level followed by a fresh W0).  The base b of the tail is kept. *)
 Theorem frontier_orbit j: forall m q s i b,
-  i + j <= 14 ->
-  visits (j+j) (ZO m (j+q) s i b) (ZO (m+j) q (s+j) (i+j) b).
+  i + j <= 14 -> visits (j+j) (ZO m (j+q) s i b) (ZO (m+j) q (s+j) (i+j) b).
 Proof.
   induction j as [|j IH]; intros m q s i b Hij.
   - replace (m+0) with m by lia. replace (s+0) with s by lia. replace (i+0) with i by lia.
@@ -436,8 +405,7 @@ Definition ZOg m q s (X:side) : side :=
 Definition ZEg m q s (X:side) : side :=
   DELBE *> W2^^(2+m) *> [0] *> W2^^(2+q) *> [0] *> W2^^s *> [1] *> door3 *> X.
 
-Lemma vis_O_gen m q s X Y:
-  visitB X Y -> visitB (ZOg m q s X) (ZEg m q (s+1) Y).
+Lemma vis_O_gen m q s X Y: visitB X Y -> visitB (ZOg m q s X) (ZEg m q (s+1) Y).
 Proof.
   intros [M [HB HA]]. eexists. split.
   - intros l. unfold ZOg, door3. exact (excP0_B_e l _ _ _ m q s HB HA).
@@ -445,8 +413,7 @@ Proof.
     unfold door1. exact (excE_A1 l _).
 Qed.
 
-Lemma vis_E_gen m q s X:
-  visitB (ZEg m (1+q) s X) (ZOg (1+m) q s X).
+Lemma vis_E_gen m q s X: visitB (ZEg m (1+q) s X) (ZOg (1+m) q s X).
 Proof.
   eexists. split.
   - intros l. unfold ZEg, door3.
@@ -478,8 +445,7 @@ Qed.
 (* ---------------------------------------------------------------- *)
 (* After the birth: the new level (FX13 = E,P0(4,22,2) + W0) and its orbit. *)
 
-Lemma vis_birthE b:
-  visitB (FX13 *> [1]^^(4+(2+b)) *> const 0) (YOf 8 b).
+Lemma vis_birthE b: visitB (FX13 *> [1]^^(4+(2+b)) *> const 0) (YOf 8 b).
 Proof.
   eexists. split.
   - intros l. unfold door3.
@@ -490,8 +456,7 @@ Qed.
 
 (* the new level: 17 visits from birth until its q-budget is used up
    (its frontier then stands at W8, as in the real data, where it freezes) *)
-Theorem newlevel_orbit b:
-  visits 17 (FX13 *> [1]^^(4+(2+b)) *> const 0) (ZO 9 0 7 8 b).
+Theorem newlevel_orbit b: visits 17 (FX13 *> [1]^^(4+(2+b)) *> const 0) (ZO 9 0 7 8 b).
 Proof.
   eapply visitsS. { apply vis_birthE. }
   eapply visitsS. { apply vis_first. }
@@ -503,8 +468,7 @@ Qed.
    up to the birth B2, then 17 visits of the new level, transported by
    the parent (34 more parent visits). *)
 Theorem birth_cycle m q s b:
-  visits (28 + 34) (ZO m (14 + (17 + q)) s 0 (2+b))
-                   (ZOg (m+14+17) q (s+14+17) (ZO 9 0 7 8 b)).
+  visits (28 + 34) (ZO m (14 + (17 + q)) s 0 (2+b)) (ZOg (m+14+17) q (s+14+17) (ZO 9 0 7 8 b)).
 Proof.
   apply visits_app with (Y := ZO (m+14) (17+q) (s+14) 14 (2+b)).
   - exact (frontier_orbit 14 m (17+q) s 0 (2+b) ltac:(lia)).

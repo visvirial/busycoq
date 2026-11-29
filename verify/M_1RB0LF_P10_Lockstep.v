@@ -38,17 +38,14 @@ Qed.
 (* Target 1: P0 lockstep, the four single visits *)
 
 Lemma lock_v1 ta o m q s mx y (T:side):
-  VisT ta (P0O ta o m (1+q) s (P2rEf o (2+mx) y T))
-          (P0E ta o m (1+q) (s+1) (P2rOf o mx y T)).
+  VisT ta (P0O ta o m (1+q) s (P2rEf o (2+mx) y T)) (P0E ta o m (1+q) (s+1) (P2rOf o mx y T)).
 Proof. apply P0O_visit. apply stepP2rE. Qed.
 
-Lemma lock_v2 ta o m q s (J:side):
-  VisT ta (P0E ta o m (1+q) s J) (P0O ta o (1+m) q s J).
+Lemma lock_v2 ta o m q s (J:side): VisT ta (P0E ta o m (1+q) s J) (P0O ta o (1+m) q s J).
 Proof. apply P0E_visit. Qed.
 
 Lemma lock_v3 ta o m q s mx y (T:side):
-  VisT ta (P0O ta o m q s (P2rOf o mx y T))
-          (P0E ta o m q (s+1) (P2rEf o (mx+1) (y+6) T)).
+  VisT ta (P0O ta o m q s (P2rOf o mx y T)) (P0E ta o m q (s+1) (P2rEf o (mx+1) (y+6) T)).
 Proof. apply P0O_visit. apply stepP2rO. Qed.
 
 (* the four visits (O,h4) -> (E,h5) -> (O,h5) -> (E,h4) -> (O,h4) *)
@@ -119,8 +116,7 @@ Proof. intros H. eapply VnTS; [ exact H | apply VnT0 ]. Qed.
 
 (* phase I, one pass: E -> O (no pass), O -> E (pass to the child) *)
 Lemma ph1_step ta a q s C C':
-  VisT (negb ta) C C' ->
-  VnT ta 2 (lv ta (LE1 a (S q) s) C) (lv ta (LE1 (a+1) q (s+1)) C').
+  VisT (negb ta) C C' -> VnT ta 2 (lv ta (LE1 a (S q) s) C) (lv ta (LE1 (a+1) q (s+1)) C').
 Proof.
   intros HC.
   eapply VnTS. { eapply (lv_visit ta (LE1 a (S q) s) _ C C); [ reflexivity | exact I | reflexivity ]. }
@@ -129,8 +125,7 @@ Proof.
 Qed.
 
 Theorem ph1_run ta n: forall a q s C C',
-  VnT (negb ta) n C C' ->
-  VnT ta (2*n) (lv ta (LE1 a (n+q) s) C) (lv ta (LE1 (a+n) q (s+n)) C').
+  VnT (negb ta) n C C' -> VnT ta (2*n) (lv ta (LE1 a (n+q) s) C) (lv ta (LE1 (a+n) q (s+n)) C').
 Proof.
   induction n as [|n IH]; intros a q s C C' HC.
   - inversion HC; subst. replace (a+0) with a by lia. replace (s+0) with s by lia. apply VnT0.
@@ -284,8 +279,7 @@ Proof.
   - exact (local_exc l _ true).
 Qed.
 
-Theorem P0abs_E ta o a b s n (R:side):
-  VisT ta (P0AE ta o a b s n R) (P0AO ta o a b s n R).
+Theorem P0abs_E ta o a b s n (R:side): VisT ta (P0AE ta o a b s n R) (P0AO ta o a b s n R).
 Proof.
   unfold P0AO, P0AE. change (W2^^(1+a)) with ([1;0] ++ ([1;0] ++ W2^^a)).
   rewrite !Str_app_assoc. exact (digE_T ta _).
@@ -344,8 +338,7 @@ Proof.
     + rewrite <- Str_app_assoc, <- lpow_add. f_equal. f_equal. lia.
 Qed.
 
-Theorem POP_run ta n: forall k y (R:side),
-  VnT ta (2*n) (P3Of ta k (6*n+y) R) (P3Of ta (k+8*n) y R).
+Theorem POP_run ta n: forall k y (R:side), VnT ta (2*n) (P3Of ta k (6*n+y) R) (P3Of ta (k+8*n) y R).
 Proof.
   induction n as [|n IH]; intros k y R.
   - replace (k+8*0) with k by lia. apply VnT0.

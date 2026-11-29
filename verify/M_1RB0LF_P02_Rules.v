@@ -12,8 +12,7 @@ Open Scope list.
 (* Rule 0: fixE: level-0 head toggle, level 1 in state E *)
 
 (* fixE: <A [1]^3 [0] [1] [0] R  -->+  <A [1]^2 [0] [1] [3] [0] R, R arbitrary *)
-Lemma fixE r:
-  const 0 <{{A}} PRE *> r -->+ const 0 <{{A}} [1;0;1;0;0;1;0;1;1;1;0;0] *> r.
+Lemma fixE r: const 0 <{{A}} PRE *> r -->+ const 0 <{{A}} [1;0;1;0;0;1;0;1;1;1;0;0] *> r.
 Proof. es. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -43,8 +42,7 @@ Definition E0 k q (r:side) :=
   const 0 <{{A}} W2 *> [0] *> [1;0] *> [1;1;0] *> [1;0] *> [1;1;1;1;1;0]
     *> W2^^(2+k) *> MID *> [1;0]^^q *> MID *> r.
 
-Lemma L1_OP2_E k q r:
-  E0 k q r -->+ C2 (1+k) (q+6) r.
+Lemma L1_OP2_E k q r: E0 k q r -->+ C2 (1+k) (q+6) r.
 Proof. unfold E0, C2. es. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -88,8 +86,7 @@ Proof.
 Qed.
 
 (* q >= 5: the result is the E form L1cfg of the main file *)
-Lemma L1_OP1_cfg p q k L R:
-  ok L -> L1Ocfg p (1+q) k L R -->+ L1cfg (1+p) q (k+1) (visit L) R.
+Lemma L1_OP1_cfg p q k L R: ok L -> L1Ocfg p (1+q) k L R -->+ L1cfg (1+p) q (k+1) (visit L) R.
 Proof.
   intros Hok. unfold L1cfg. replace (1 + (1 + p)) with (p + 2) by lia.
   exact (L1_OP1 p (1+q) k L R Hok).
@@ -114,8 +111,7 @@ Definition L1xcfg m k (L:list lev) (R:side) :=
 Definition LDcfg m k (L:list lev) (R:side) :=
   const 0 <{{A}} PRE *> W2^^(m+2) *> DEG *> W2^^(k+1) *> [1] *> door3 *> enc true L R.
 
-Lemma L1x_group m k L R:
-  ok L -> L1xcfg m k L R -->+ LDcfg m k (visit L) R.
+Lemma L1x_group m k L R: ok L -> L1xcfg m k L R -->+ LDcfg m k (visit L) R.
 Proof.
   intros Hok. destruct (visit_spec L Hok R) as [[HA HB] _].
   unfold L1xcfg, LDcfg. cbn [DEL body lastrun]. rewrite resplit_B.
@@ -129,24 +125,20 @@ Qed.
    run [1]^p (p>=1, any parity), X = [1]^(p-1) REST arbitrary.
    Type A: A excursion then B excursion. *)
 Lemma LkEO_A1 (l X:side):
-  l {{A}}> door3 *> DEL true true *> [1;0] *> X -->+
-  l <{{F}} door1 *> DEL false true *> [1;0] *> X.
+  l {{A}}> door3 *> DEL true true *> [1;0] *> X -->+ l <{{F}} door1 *> DEL false true *> [1;0] *> X.
 Proof. unfold door3, door1, DEL. es. Qed.
 
 Lemma LkEO_A2 (l X:side):
-  l {{B}}> door1 *> DEL false true *> [1;0] *> X -->+
-  l <{{F}} door1 *> DEL true false *> X.
+  l {{B}}> door1 *> DEL false true *> [1;0] *> X -->+ l <{{F}} door1 *> DEL true false *> X.
 Proof. unfold door1, DEL. es. Qed.
 
 (* Type B: B excursion (the update) then A excursion (restores type B form). *)
 Lemma LkEO_B1 (l X:side):
-  l {{B}}> door3 *> DEL false true *> [1;0] *> X -->+
-  l <{{F}} door3 *> DEL true false *> X.
+  l {{B}}> door3 *> DEL false true *> [1;0] *> X -->+ l <{{F}} door3 *> DEL true false *> X.
 Proof. unfold door3, DEL. es. Qed.
 
 Lemma LkEO_B2 (l X:side):
-  l {{A}}> door3 *> DEL true false *> X -->+
-  l <{{F}} door1 *> DEL false false *> X.
+  l {{A}}> door3 *> DEL true false *> X -->+ l <{{F}} door1 *> DEL false false *> X.
 Proof. unfold door3, door1, DEL. es. Qed.
 
 (* The same rule at the level-list form: for an E level the visit stops,
@@ -161,8 +153,7 @@ Definition flipEO (x:lev) : lev :=
   end.
 
 Lemma LkEO_visit x L R:
-  isE x = true ->
-  visit (x :: L) = flipEO x :: L /\ VA (x :: L) R /\ VB (x :: L) R.
+  isE x = true -> visit (x :: L) = flipEO x :: L /\ VA (x :: L) R /\ VB (x :: L) R.
 Proof.
   intros H. destruct x; cbn in H; try discriminate;
     (split; [ reflexivity | apply visit_spec; exact I ]).
@@ -204,19 +195,16 @@ Lemma r8_B_loc (l R:side) m q:
 Proof. apply (local_exc l _ true). Qed.
 
 (* the whole visit, in the VA / VB form of the main file *)
-Lemma r8_visit m q r L R:
-  VA (LO2 (1+m) q r :: L) R /\ VB (LO2 (1+m) q r :: L) R.
+Lemma r8_visit m q r L R: VA (LO2 (1+m) q r :: L) R /\ VB (LO2 (1+m) q r :: L) R.
 Proof. apply visit_spec. cbn. lia. Qed.
 
 (* n-fold version: the rule fires on every second visit of the level
    (the visits in between are the E -> O local visits), so 2n visits take
    p = 2m+2n+4 down to 2m+4 and q from 2q+1 to 2q+6n+1 (level coordinates). *)
-Lemma r8_iter2 m q r L:
-  Nat.iter 2 visit (LO2 (1+m) q r :: L) = LO2 m (q+3) r :: L.
+Lemma r8_iter2 m q r L: Nat.iter 2 visit (LO2 (1+m) q r :: L) = LO2 m (q+3) r :: L.
 Proof. cbn. f_equal. f_equal. lia. Qed.
 
-Lemma r8_run n m q r L:
-  Nat.iter (2*n) visit (LO2 (n+m) q r :: L) = LO2 m (n*3+q) r :: L.
+Lemma r8_run n m q r L: Nat.iter (2*n) visit (LO2 (n+m) q r :: L) = LO2 m (n*3+q) r :: L.
 Proof.
   revert q. induction n as [|n IH]; intros q.
   - reflexivity.
@@ -225,8 +213,7 @@ Proof.
 Qed.
 
 (* every intermediate list satisfies ok, so visit_spec applies at each step *)
-Lemma r8_run_ok n m q r L i:
-  i < 2*n -> ok (Nat.iter i visit (LO2 (n+m) q r :: L)).
+Lemma r8_run_ok n m q r L i: i < 2*n -> ok (Nat.iter i visit (LO2 (n+m) q r :: L)).
 Proof.
   intros Hi. destruct (PeanoNat.Nat.Even_or_Odd i) as [[j ->]|[j ->]].
   - replace n with ((n-j) + j) in * by lia. replace (n - j + j + m) with (j + (n - j + m)) by lia.
@@ -269,8 +256,7 @@ Proof. unfold door3, door1, DEL. es. Qed.
 (* the same rule in the level-list interface: one visit turns LOD (2+m) s
    into LE2 m 1 s, for any list L behind it and any R *)
 Lemma rule9_visit m s L R:
-  VA (LOD (2+m) s :: L) R /\ VB (LOD (2+m) s :: L) R /\
-  visit (LOD (2+m) s :: L) = LE2 m 1 s :: L.
+  VA (LOD (2+m) s :: L) R /\ VB (LOD (2+m) s :: L) R /\ visit (LOD (2+m) s :: L) = LE2 m 1 s :: L.
 Proof.
   destruct (visit_spec (LOD (2+m) s :: L) ltac:(cbn; lia) R) as [HA HB].
   split; [exact HA|]. split; [exact HB|]. cbn. f_equal. f_equal. lia.
@@ -360,8 +346,7 @@ Qed.
 
 (* the same rule in the level-list encoding: a visit to LO1x m s :: L
    produces LED (m+1) (s+1) :: visit L, for both types *)
-Lemma rule11_list m s L R:
-  ok L -> VA (LO1x m s :: L) R /\ VB (LO1x m s :: L) R.
+Lemma rule11_list m s L R: ok L -> VA (LO1x m s :: L) R /\ VB (LO1x m s :: L) R.
 Proof. intros Hok. apply visit_spec. exact Hok. Qed.
 
 Lemma rule11_visit m s L: visit (LO1x m s :: L) = LED (m+1) (s+1) :: visit L.
@@ -377,12 +362,10 @@ Proof. reflexivity. Qed.
    In L1cfg: W2^^(1+a') = [1]^a, [1;0] W2^^(1+b') = [1]^b,
    W2^^k [1] door3 = [1]^c followed by X. *)
 
-Lemma rule12_step a b k L R:
-  ok L -> L1cfg a (1+b) k L R -->+ L1cfg (1+a) b (k+1) (visit L) R.
+Lemma rule12_step a b k L R: ok L -> L1cfg a (1+b) k L R -->+ L1cfg (1+a) b (k+1) (visit L) R.
 Proof. apply L1_group. Qed.
 
-Lemma rule12_step' a b k L R:
-  ok L -> L1cfg a (1+b) k L R -->* L1cfg (1+a) b (k+1) (visit L) R.
+Lemma rule12_step' a b k L R: ok L -> L1cfg a (1+b) k L R -->* L1cfg (1+a) b (k+1) (visit L) R.
 Proof. intros Hok. apply progress_evstep, rule12_step, Hok. Qed.
 
 Lemma rule12_run n a b k L R:
@@ -394,17 +377,14 @@ Proof. apply L1_run. Qed.
 (* Rule 13: L1 phase II per group *)
 
 (* a = 2k+5 >= 5 odd  -->  a-2 = 2k+3, b -> b+6 *)
-Lemma L1_phaseII_step k b r:
-  C2 (2+k) b r -->+ C2 (1+k) (6+b) r.
+Lemma L1_phaseII_step k b r: C2 (2+k) b r -->+ C2 (1+k) (6+b) r.
 Proof. apply P2_step. Qed.
 
-Lemma L1_phaseII_step' k b r:
-  C2 (2+k) b r -->* C2 (1+k) (6+b) r.
+Lemma L1_phaseII_step' k b r: C2 (2+k) b r -->* C2 (1+k) (6+b) r.
 Proof. apply P2_step'. Qed.
 
 (* n-fold: a = 2(n+k)+3 --> a = 2k+3, b -> b+6n *)
-Lemma L1_phaseII_run n k b r:
-  C2 (1+n+k) b r -->* C2 (1+k) (n*6+b) r.
+Lemma L1_phaseII_run n k b r: C2 (1+n+k) b r -->* C2 (1+k) (n*6+b) r.
 Proof.
   gen b. induction n; intros.
   - finish.

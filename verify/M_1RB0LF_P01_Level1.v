@@ -60,17 +60,14 @@ Notation MID2 := [0;1;0;1;1;1;0;1;1;1;0].       (* [0] [1] [3]^2 *)
 Definition C2 k b (r:side) :=
   const 0 <{{A}} PRE *> [1;0] *> W2^^k *> MID *> [1;0]^^b *> MID *> r.
 
-Lemma P2_step k b r:
-  C2 (2+k) b r -->+ C2 (1+k) (6+b) r.
+Lemma P2_step k b r: C2 (2+k) b r -->+ C2 (1+k) (6+b) r.
 Proof. es. Qed.
 
-Lemma P2_step' k b r:
-  C2 (2+k) b r -->* C2 (1+k) (6+b) r.
+Lemma P2_step' k b r: C2 (2+k) b r -->* C2 (1+k) (6+b) r.
 Proof. apply progress_evstep, P2_step. Qed.
 
 (* the whole phase II: a = 2k+3 goes down to a = 3 *)
-Lemma P2_run k b r:
-  C2 (1+k) b r -->* C2 1 (k*6+b) r.
+Lemma P2_run k b r: C2 (1+k) b r -->* C2 1 (k*6+b) r.
 Proof. gen b. ind k P2_step'. Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -81,8 +78,7 @@ Definition G1 a b c p q r (R:side) :=
   const 0 <{{A}} PRE *> W2^^a *> [0] *> [1;0] *> W2^^b *> MID2 *> W2^^c
     *> [0] *> W2^^p *> [0] *> W2^^q *> [0;1;0] *> W3^^r *> R.
 
-Lemma G1_step a b c p q r R:
-  G1 (1+a) (1+b) c (1+p) (2+q) r R -->+ G1 (a+2) b (c+1) (p+2) q (r+2) R.
+Lemma G1_step a b c p q r R: G1 (1+a) (1+b) c (1+p) (2+q) r R -->+ G1 (a+2) b (c+1) (p+2) q (r+2) R.
 Proof. es. Qed.
 
 Lemma G1_step' a b c p q r R:
@@ -108,16 +104,13 @@ Definition G2 a b c p q r (R:side) :=
   const 0 <{{A}} PRE *> W2^^a *> [0] *> [1;0] *> W2^^b *> MID2 *> W2^^c
     *> [0] *> [1;0] *> W2^^p *> [0;1;0] *> W3^^q *> [1;1;0] *> W3^^r *> R.
 
-Lemma G2_step a b c p q r R:
-  G2 (1+a) (1+b) c (1+p) q r R -->+ G2 (a+2) b (c+1) p (q+2) r R.
+Lemma G2_step a b c p q r R: G2 (1+a) (1+b) c (1+p) q r R -->+ G2 (a+2) b (c+1) p (q+2) r R.
 Proof. es. Qed.
 
-Lemma G2_step' a b c p q r R:
-  G2 (1+a) (1+b) c (1+p) q r R -->* G2 (a+2) b (c+1) p (q+2) r R.
+Lemma G2_step' a b c p q r R: G2 (1+a) (1+b) c (1+p) q r R -->* G2 (a+2) b (c+1) p (q+2) r R.
 Proof. apply progress_evstep, G2_step. Qed.
 
-Lemma G2_run n a b c p q r R:
-  G2 (1+a) (n+b) c (n+p) q r R -->* G2 (1+n+a) b (n+c) p (n+n+q) r R.
+Lemma G2_run n a b c p q r R: G2 (1+a) (n+b) c (n+p) q r R -->* G2 (1+n+a) b (n+c) p (n+n+q) r R.
 Proof.
   gen a c q. induction n; intros.
   - finish.
@@ -332,13 +325,11 @@ Qed.
    Only the cells up to the first pair of [1]^(1+p) are read. *)
 
 Lemma excE_A1 (l R:side):
-  l {{A}}> [0;1;0;1;0;1;0;0;1;0;0] *> R -->+
-  l <{{F}} [0;1;0;0;1;0;1;1;1;0;0] *> R.
+  l {{A}}> [0;1;0;1;0;1;0;0;1;0;0] *> R -->+ l <{{F}} [0;1;0;0;1;0;1;1;1;0;0] *> R.
 Proof. es. Qed.
 
 Lemma excE_A2 (l R:side):
-  l {{B}}> [0;1;0;0;1;0;1;1;1;0;0] *> [1;0] *> R -->+
-  l <{{F}} [0;1;0;0;0;1;0;1;1;1;1;1;0] *> R.
+  l {{B}}> [0;1;0;0;1;0;1;1;1;0;0] *> [1;0] *> R -->+ l <{{F}} [0;1;0;0;0;1;0;1;1;1;1;1;0] *> R.
 Proof. es. Qed.
 
 Lemma excE_B1 (l R:side):
@@ -557,8 +548,7 @@ Lemma resplit_A s (X:side):
   [1;0] *> W2^^(s+1) *> [1] *> door3 *> X = [1;0] *> W2^^(s+2) *> [1] *> door1 *> X.
 Proof. unfold door3, door1. rewrite !lpow_add, !Str_app_assoc. reflexivity. Qed.
 
-Lemma resplit_B s (X:side):
-  W2^^(s+1) *> [1] *> door3 *> X = W2^^(s+2) *> [1] *> door1 *> X.
+Lemma resplit_B s (X:side): W2^^(s+1) *> [1] *> door3 *> X = W2^^(s+2) *> [1] *> door1 *> X.
 Proof. unfold door3, door1. rewrite !lpow_add, !Str_app_assoc. reflexivity. Qed.
 
 Definition VA (L:list lev) (R:side) : Prop :=
@@ -580,8 +570,7 @@ Ltac vs_pre := split; split; intros l;
   try first [ exact (local_exc l _ true) | exact (local_exc l _ false) | exact (excE_A2 l _) | exact (excE_B1 l _) ];
   cbn [mid enc encD visit isE DEL body lastrun negb].
 
-Lemma visit_spec L:
-  ok L -> forall R, VA L R /\ VB L R.
+Lemma visit_spec L: ok L -> forall R, VA L R /\ VB L R.
 Proof.
   induction L as [|x L IH]; [ intros [] | ]. intros Hok R.
   destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; cbn in Hok;
@@ -616,8 +605,7 @@ Proof. intros HA HB. es. fw HA. es. fw HB. es. Qed.
 Definition L1cfg a b k (L:list lev) (R:side) :=
   const 0 <{{A}} PRE *> W2^^(1+a) *> [0] *> [1;0] *> W2^^(1+b) *> MID2 *> W2^^k *> [1] *> door3 *> enc true L R.
 
-Lemma L1_group a b k L R:
-  ok L -> L1cfg a (1+b) k L R -->+ L1cfg (1+a) b (k+1) (visit L) R.
+Lemma L1_group a b k L R: ok L -> L1cfg a (1+b) k L R -->+ L1cfg (1+a) b (k+1) (visit L) R.
 Proof.
   intros Hok. destruct (visit_spec L Hok R) as [[HA HB] _]. unfold L1cfg.
   replace (1 + (1 + a)) with (a + 2) by lia. rewrite resplit_B.
