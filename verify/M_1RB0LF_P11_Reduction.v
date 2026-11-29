@@ -200,6 +200,11 @@ Proof. rewrite lpow_add, Str_app_assoc. reflexivity. Qed.
 Lemma W3_add' n (X:side) : W3^^(S (S n)) *> X = W3^^2 *> (W3^^n *> X).
 Proof. exact (W3_add n X). Qed.
 
+(* a guard y <? k that must be false, then the injected result with y = k + (y-k) *)
+Ltac ge_split H y k :=
+  let Hy := fresh in destruct (y <? k) eqn:Hy; [ discriminate | ]; apply Nat.ltb_ge in Hy;
+  injection H as <-; cbn [aenc]; replace y with (k + (y-k)) at 1 by lia.
+
 Theorem astep_sound a : forall ta a', astep ta a = Some a' -> VisT ta (aenc ta a) (aenc ta a').
 Proof.
   induction a as [tb x t IH|o m q s t IH|o m q s t IH|i u|u|k u
@@ -236,26 +241,15 @@ Proof.
   - destruct j as [|[|j]]; try discriminate. injection H as <-. cbn [aenc].
     rewrite (W3_add' n). exact (stepC ta k W j _).
   - injection H as <-. cbn [aenc]. exact (stepP3O ta k y _).
-  - destruct (y <? 6) eqn:Hy; [ discriminate | ]. apply Nat.ltb_ge in Hy.
-    injection H as <-. cbn [aenc].
-    replace y with (6 + (y-6)) at 1 by lia. exact (stepP3E ta k (y-6) _).
+  - ge_split H y 6. exact (stepP3E ta k (y-6) _).
   - injection H as <-. cbn [aenc]. exact (stepP4O ta b k q y _).
-  - destruct (y <? 8) eqn:Hy; [ discriminate | ]. apply Nat.ltb_ge in Hy.
-    injection H as <-. cbn [aenc].
-    replace y with (8 + (y-8)) at 1 by lia. exact (stepP4E ta b k q (y-8) _).
+  - ge_split H y 8. exact (stepP4E ta b k q (y-8) _).
   - injection H as <-. cbn [aenc]. exact (stepP2rO ta m q _).
-  - destruct (m <? 2) eqn:Hm; [ discriminate | ]. apply Nat.ltb_ge in Hm.
-    injection H as <-. cbn [aenc].
-    replace m with (2 + (m-2)) at 1 by lia. exact (stepP2rE ta (m-2) q _).
-  - destruct (n <? 4) eqn:Hn; [ discriminate | ]. apply Nat.ltb_ge in Hn.
-    injection H as <-. cbn [aenc].
-    replace n with (4 + (n-4)) at 1 by lia. exact (stageA_O ta o m q s (n-4) _).
+  - ge_split H m 2. exact (stepP2rE ta (m-2) q _).
+  - ge_split H n 4. exact (stageA_O ta o m q s (n-4) _).
   - destruct q as [|q]; [ discriminate | ]. injection H as <-. cbn [aenc].
     exact (stageA_E ta o a q s n _).
-  - destruct b as [|b]; [ discriminate | ].
-    destruct (n <? 4) eqn:Hn; [ discriminate | ]. apply Nat.ltb_ge in Hn.
-    injection H as <-. cbn [aenc].
-    replace n with (4 + (n-4)) at 1 by lia. exact (P0abs_O ta o m b s (n-4) _).
+  - destruct b as [|b]; [ discriminate | ]. ge_split H n 4. exact (P0abs_O ta o m b s (n-4) _).
   - injection H as <-. cbn [aenc]. exact (P0abs_E ta o a b s n _).
   - discriminate.
   - discriminate.
