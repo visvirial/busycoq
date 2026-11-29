@@ -83,10 +83,8 @@ Lemma rII5_A (l Y0 Y1 Y2:side) q r0:
   l <{{F}} [0] *> DEL true true *> W2^^2 *> [0] *> [1;0] *> W2^^(q+6) *> MID2 *> W2^^(r0+2) *> Y2.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{B}}> Y0 -->* l <{{F}} Y1) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> Y1 -->* l <{{F}} Y2) by (intros; apply progress_evstep, HB).
   replace (q+7) with (1+(q+6)) by lia.
-  cbn [DEL]. es. follow HA'. es. follow HB'. es.
+  cbn [DEL]. es. fw HA. es. fw HB. es.
 Qed.
 
 Lemma lr_eq r0 (Y:side): W2^^(r0+2) *> Y = W2^^r0 *> [1] *> door3 *> Y.

@@ -564,13 +564,11 @@ Lemma exh_upd_v3 (l R1 R2 R3:side) m s:
   l <{{F}} door1 *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   unfold door1; cbn [DEL].
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 
@@ -581,13 +579,11 @@ Lemma exh_upd_v5 (l R1 R2 R3:side) m s:
   l <{{F}} door1 *> DEL true true *> W2^^(m+2) *> DEG *> W2^^s *> [1] *> door3 *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   unfold door1, door3; cbn [DEL].
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 

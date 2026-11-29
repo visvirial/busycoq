@@ -258,12 +258,10 @@ Lemma HB_EP1 (l R1 R2 R3:side) a q s:
   l <{{F}} [0;1;0;1;0;1;0;0] *> W2^^(a+2) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> W2^^(s+3) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
   es.
-  follow HB'.
+  fw HB.
   es.
-  follow HA'.
+  fw HA.
   es.
 Qed.
 
@@ -284,12 +282,10 @@ Lemma HA_OP1 (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0] *> [1;0] *> W2^^(m+1) *> MID *> W2^^(q+1) *> [0] *> W2^^(s+3) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
   es.
-  follow HB'.
+  fw HB.
   es.
-  follow HA'.
+  fw HA.
   es.
 Qed.
 
@@ -381,9 +377,7 @@ Lemma PA_v0B (l R1 R2 R3:side) q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2 *> [0] *> [1;0] *> W2^^(q+4) *> [0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
-  es. follow H1'. es. follow H2'. es.
+  es. fw H1. es. fw H2. es.
 Qed.
 
 Lemma PA_v2B_E (l R1 R2 R3:side) q s:
@@ -393,9 +387,7 @@ Lemma PA_v2B_E (l R1 R2 R3:side) q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^2 *> [0] *> [1;0] *> W2^^(q+3) *> MID2 *> [1;0] *> W2^^(s+1) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
-  es. follow H1'. es. follow H2'. es.
+  es. fw H1. es. fw H2. es.
 Qed.
 
 (* O child: after the first visit its delimiter is the A-type E form; the last
@@ -452,9 +444,8 @@ Lemma wrapA (Y0 Y1:side):
   forall l, l {{A}}> [0] *> Y0 -->+ l <{{F}} [0] *> Y1.
 Proof.
   intros H l.
-  assert (H': forall l, l {{B}}> Y0 -->* l <{{F}} Y1) by (intros; apply progress_evstep, H).
   eapply progress_intro; [prove_step | simpl_tape].
-  follow H'. execute.
+  fw H. execute.
 Qed.
 
 
@@ -467,9 +458,7 @@ Lemma CB_EP1_2a (l R1 R2 R3:side) a q s:
   l <{{F}} [0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(a+2) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
-  es. follow H1'. es. follow H2'. es.
+  es. fw H1. es. fw H2. es.
 Qed.
 
 Lemma CB_EP1_2b (l R1 R2:side) a q s:
@@ -478,8 +467,7 @@ Lemma CB_EP1_2b (l R1 R2:side) a q s:
   l <{{F}} [0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(2+a) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> [1;0] *> W2^^(2+s) *> [1] *> R2.
 Proof.
   intros H1.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  es. follow H1'. es.
+  es. fw H1. es.
 Qed.
 
 (* O,P2 child, visit 0: excP2_B_o then CB_OP2_0b; the grandchild excursions are cut 9 cells left of
@@ -492,10 +480,7 @@ Lemma CB_OP2_0b (l R1 R2 R3 R4:side) m q r:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(m+1) *> [0] *> W2^^(q+5) *> [0] *> W2^^(r+2) *> [1] *> R4.
 Proof.
   intros H1 H2 H3.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
-  assert (H3': forall l, l {{A}}> R3 -->* l <{{F}} R4) by (intros; apply progress_evstep, H3).
-  es. follow H1'. es. follow H2'. es. follow H3'. es.
+  es. fw H1. es. fw H2. es. fw H3. es.
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -709,9 +694,7 @@ Lemma excP1_A00 (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+3) *> [0;1;0;0;1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
-  es. execute. follow H1'. es. execute. follow H2'. es.
+  es. execute. fw H1. es. execute. fw H2. es.
 Qed.
 
 (* the two digestion passes of a type-B E,P1 child after PIIA_EP1, inside the parent's O,P1 visits *)

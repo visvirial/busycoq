@@ -152,9 +152,7 @@ Lemma rP1 (l R1 R2 R3:side) m q s:
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
-  cbn [DEL]. es. follow HB'. es. follow HA'. es.
+  cbn [DEL]. es. fw HB. es. fw HA. es.
 Qed.
 
 Lemma rX (l R1 R2 R3:side) m s:
@@ -164,9 +162,7 @@ Lemma rX (l R1 R2 R3:side) m s:
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
-  cbn [DEL]. es. follow HB'. es. follow HA'. es.
+  cbn [DEL]. es. fw HB. es. fw HA. es.
 Qed.
 
 (* the root visit: level list (first level type A) plus arbitrary tail *)
@@ -391,9 +387,7 @@ Lemma excP1_Ae (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
-  es. follow HA'. es. follow HB'. es.
+  es. fw HA. es. fw HB. es.
 Qed.
 
 Lemma excP1_Bo (l R1 R2 R3:side) m q s:
@@ -403,9 +397,7 @@ Lemma excP1_Bo (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
-  es. follow HB'. es. follow HA'. es.
+  es. fw HB. es. fw HA. es.
 Qed.
 
 Lemma excX_Ae (l R1 R2 R3:side) m s:
@@ -415,9 +407,7 @@ Lemma excX_Ae (l R1 R2 R3:side) m s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
-  es. follow HA'. es. follow HB'. es.
+  es. fw HA. es. fw HB. es.
 Qed.
 
 Lemma excX_Bo (l R1 R2 R3:side) m s:
@@ -427,9 +417,7 @@ Lemma excX_Bo (l R1 R2 R3:side) m s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
-  es. follow HB'. es. follow HA'. es.
+  es. fw HB. es. fw HA. es.
 Qed.
 
 Lemma rP1e (l R1 R2 R3:side) m q s:
@@ -439,9 +427,7 @@ Lemma rP1e (l R1 R2 R3:side) m q s:
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
-  cbn [DEL]. es. follow HA'. es. follow HB'. es.
+  cbn [DEL]. es. fw HA. es. fw HB. es.
 Qed.
 
 Lemma rXe (l R1 R2 R3:side) m s:
@@ -451,9 +437,7 @@ Lemma rXe (l R1 R2 R3:side) m s:
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> DEG *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
-  cbn [DEL]. es. follow HA'. es. follow HB'. es.
+  cbn [DEL]. es. fw HA. es. fw HB. es.
 Qed.
 
 (* one level of type ta whose last run has the parity of type tb;

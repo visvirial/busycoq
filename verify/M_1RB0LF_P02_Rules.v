@@ -83,12 +83,10 @@ Lemma L1_OP1_gen p q k (R1 R2 R3:side):
   const 0 <{{A}} PRE *> W2^^(p+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(k+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 
@@ -127,12 +125,10 @@ Lemma L1x_group_gen m k (R1 R2 R3:side):
   const 0 <{{A}} PRE *> W2^^(m+2) *> DEG *> W2^^(k+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 
@@ -353,16 +349,7 @@ Lemma rule10_A (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
-  es.
-  follow HB'.
-  es.
-  follow HA'.
-  es.
-Qed.
+Proof. apply excP1_A. Qed.
 
 (* B-type level (odd k): p, q odd, s even *)
 Lemma rule10_B (l R1 R2 R3:side) m q s:
@@ -370,16 +357,7 @@ Lemma rule10_B (l R1 R2 R3:side) m q s:
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
-  es.
-  follow HA'.
-  es.
-  follow HB'.
-  es.
-Qed.
+Proof. apply excP1_B. Qed.
 
 (* The same rule at the level of the list encoding: the update excursion of
    an O-state phase-I level (q' >= 0, i.e. q >= 3), for any list L behind it
@@ -431,9 +409,9 @@ Proof.
   intros HB HA T. split; intros l.
   - apply local_exc.
   - unfold T. es.
-    follow (fun l => progress_evstep _ _ _ (HB l)).
+    fw HB.
     es.
-    follow (fun l => progress_evstep _ _ _ (HA l)).
+    fw HA.
     es.
 Qed.
 
@@ -448,9 +426,9 @@ Lemma rule11_B (R1 R2 R3:side) m s:
 Proof.
   intros HA HB T'. split; intros l.
   - unfold T'. es.
-    follow (fun l => progress_evstep _ _ _ (HA l)).
+    fw HA.
     es.
-    follow (fun l => progress_evstep _ _ _ (HB l)).
+    fw HB.
     es.
   - apply local_exc.
 Qed.
@@ -478,14 +456,7 @@ Proof. reflexivity. Qed.
 
 Lemma rule12_step a b k L R:
   ok L -> L1cfg a (1+b) k L R -->+ L1cfg (1+a) b (k+1) (visit L) R.
-Proof.
-  intros Hok.
-  destruct (visit_spec L Hok R) as [[HA HB] _].
-  unfold L1cfg.
-  replace (1 + (1 + a)) with (a + 2) by lia.
-  rewrite resplit_B.
-  exact (L1_group_gen a (1+b) k _ _ _ HA HB).
-Qed.
+Proof. apply L1_group. Qed.
 
 Lemma rule12_step' a b k L R:
   ok L -> L1cfg a (1+b) k L R -->* L1cfg (1+a) b (k+1) (visit L) R.
@@ -496,20 +467,7 @@ Qed.
 Lemma rule12_run n a b k L R:
   (forall i, i < n -> ok (Nat.iter i visit L)) ->
   L1cfg a (n+b) k L R -->* L1cfg (n+a) b (k+n) (Nat.iter n visit L) R.
-Proof.
-  revert a k L.
-  induction n as [|n IH]; intros a k L Hok.
-  - cbn. replace (k+0) with k by lia. finish.
-  - replace (S n + b) with (1 + (n + b)) by lia.
-    follow (rule12_step' a (n+b) k L R (Hok 0%nat ltac:(lia))).
-    replace (S n + a) with (n + (1 + a)) by lia.
-    replace (k + S n) with ((k+1) + n) by lia.
-    replace (Nat.iter (S n) visit L) with (Nat.iter n visit (visit L))
-      by (cbn; apply iter_shift).
-    apply IH. intros i Hi.
-    rewrite iter_shift.
-    apply (Hok (S i)). lia.
-Qed.
+Proof. apply L1_run. Qed.
 
 (* ---------------------------------------------------------------- *)
 (* Rule 13: L1 phase II per group *)
@@ -517,11 +475,11 @@ Qed.
 (* a = 2k+5 >= 5 odd  -->  a-2 = 2k+3, b -> b+6 *)
 Lemma L1_phaseII_step k b r:
   C2 (2+k) b r -->+ C2 (1+k) (6+b) r.
-Proof. es. Qed.
+Proof. apply P2_step. Qed.
 
 Lemma L1_phaseII_step' k b r:
   C2 (2+k) b r -->* C2 (1+k) (6+b) r.
-Proof. apply progress_evstep, L1_phaseII_step. Qed.
+Proof. apply P2_step'. Qed.
 
 (* n-fold: a = 2(n+k)+3 --> a = 2k+3, b -> b+6n *)
 Lemma L1_phaseII_run n k b r:
@@ -587,13 +545,11 @@ Lemma R14_rest q k (Y0 Y1 Y2:side):
   R14out q k Y2.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{B}}> Y0 -->* l <{{F}} Y1) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> Y1 -->* l <{{F}} Y2) by (intros; apply progress_evstep, HB).
   unfold R14out.
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 

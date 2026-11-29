@@ -31,12 +31,10 @@ Lemma excP0_B_e (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 (* B-type level, S odd: inner A then B *)
@@ -47,12 +45,10 @@ Lemma excP0_B_o (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 (* A-type level (O delimiter [0]^2 [1] [5], after its local A excursion excE_B2), S even *)
@@ -63,12 +59,10 @@ Lemma excP0_A_e (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 (* A-type level, S odd *)
@@ -79,12 +73,10 @@ Lemma excP0_A_o (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros H1 H2.
-  assert (H1': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, H1).
-  assert (H2': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, H2).
   es.
-  follow H1'.
+  fw H1.
   es.
-  follow H2'.
+  fw H2.
   es.
 Qed.
 

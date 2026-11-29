@@ -46,6 +46,9 @@ Definition tm := Eval compute in (TM_from_str "1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0R
 Notation "c -->* c'" := (c -[ tm ]->* c') (at level 40).
 Notation "c -->+ c'" := (c -[ tm ]->+ c') (at level 40).
 
+(* follow a hypothesis H : forall l, c l -->+ c' l as a -->* step *)
+Ltac fw H := follow (fun l => progress_evstep _ _ _ (H l)).
+
 Notation W2 := [1;0;1;0].          (* [1]^2 *)
 Notation W3 := [1;1;1;0].          (* [3] *)
 Notation PRE := [1;0;1;0;1;0;0;1;0;0].          (* [1]^3 [0] [1] [0] *)
@@ -501,12 +504,10 @@ Lemma excP1_A (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
   es.
-  follow HB'.
+  fw HB.
   es.
-  follow HA'.
+  fw HA.
   es.
 Qed.
 
@@ -517,12 +518,10 @@ Lemma excP1_B (l R1 R2 R3:side) m q s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 
@@ -547,12 +546,10 @@ Lemma excX_A (l R1 R2 R3:side) m s:
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HB HA.
-  assert (HB': forall l, l {{B}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HB).
-  assert (HA': forall l, l {{A}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HA).
   es.
-  follow HB'.
+  fw HB.
   es.
-  follow HA'.
+  fw HA.
   es.
 Qed.
 
@@ -563,12 +560,10 @@ Lemma excX_B (l R1 R2 R3:side) m s:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> W2^^(s+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 
@@ -816,12 +811,10 @@ Lemma L1_group_gen a b k (R1 R2 R3:side):
   const 0 <{{A}} PRE *> W2^^(a+2) *> [0] *> [1;0] *> W2^^b *> MID2 *> W2^^(k+2) *> [1] *> R3.
 Proof.
   intros HA HB.
-  assert (HA': forall l, l {{A}}> R1 -->* l <{{F}} R2) by (intros; apply progress_evstep, HA).
-  assert (HB': forall l, l {{B}}> R2 -->* l <{{F}} R3) by (intros; apply progress_evstep, HB).
   es.
-  follow HA'.
+  fw HA.
   es.
-  follow HB'.
+  fw HB.
   es.
 Qed.
 
