@@ -574,74 +574,30 @@ Lemma local_exc (l T:side) e:
   l {{A}}> door3 *> DEL true e *> T -->+ l <{{F}} door1 *> DEL false e *> T.
 Proof. destruct e; [ apply excE_A1 | apply excE_B2 ]. Qed.
 
+(* the four excursions of a visit: the two local ones and the E-level updates are closed here,
+   the remaining O-level updates are left with mid / enc unfolded *)
+Ltac vs_pre := split; split; intros l;
+  try first [ exact (local_exc l _ true) | exact (local_exc l _ false) | exact (excE_A2 l _) | exact (excE_B1 l _) ];
+  cbn [mid enc encD visit isE DEL body lastrun negb].
+
 Lemma visit_spec L:
   ok L -> forall R, VA L R /\ VB L R.
 Proof.
   induction L as [|x L IH]; [ intros [] | ]. intros Hok R.
-  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; cbn in Hok.
-  - (* LE1 *)
-    split; split; intros l.
-    + exact (local_exc l _ true).
-    + exact (excE_A2 l _).
-    + exact (excE_B1 l _).
-    + exact (local_exc l _ false).
+  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; cbn in Hok;
+    try destruct (IH Hok R) as [[HA1 HA2] [HB1 HB2]]; try solve [ vs_pre ].
   - (* LO1 *)
-    destruct (IH Hok R) as [[HA1 HA2] [HB1 HB2]]. destruct q as [|q]; split; split; intros l;
-    cbn [mid enc encD visit isE DEL body lastrun negb].
-    + exact (local_exc l _ false).
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-      exact (excP1_A l _ _ _ m 0 s HB1 HB2).
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
-      exact (excP1_B l _ _ _ m 0 s HA1 HA2).
-    + exact (local_exc l _ true).
-    + exact (local_exc l _ false).
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-      exact (excP1_A l _ _ _ m (S q) s HB1 HB2).
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
-      exact (excP1_B l _ _ _ m (S q) s HA1 HA2).
-    + exact (local_exc l _ true).
-  - (* LE2 *)
-    split; split; intros l.
-    + exact (local_exc l _ true).
-    + exact (excE_A2 l _).
-    + exact (excE_B1 l _).
-    + exact (local_exc l _ false).
+    destruct q; vs_pre; replace (1 + (m + 1)) with (m + 2) by lia;
+    first [ rewrite resplit_A; exact (excP1_A l _ _ _ m _ s HB1 HB2) | rewrite resplit_B; exact (excP1_B l _ _ _ m _ s HA1 HA2) ].
   - (* LO2 *)
-    destruct m as [|m]; [ lia | ]. split; split; intros l.
-    + exact (local_exc l _ false).
-    + cbn [mid enc encD visit isE DEL body lastrun negb].
-      replace (2 + (S m - 1)) with (S m + 1) by lia. exact (excP2_A_o l _ (S m) q).
-    + cbn [mid enc encD visit isE DEL body lastrun negb].
-      replace (2 + (S m - 1)) with (S m + 1) by lia. exact (excP2_B_o l _ (S m) q).
-    + exact (local_exc l _ true).
-  - (* LE1x *)
-    split; split; intros l.
-    + exact (local_exc l _ true).
-    + exact (excE_A2 l _).
-    + exact (excE_B1 l _).
-    + exact (local_exc l _ false).
+    destruct m as [|m]; [ lia | ]. vs_pre; replace (2 + (S m - 1)) with (S m + 1) by lia;
+    first [ exact (excP2_A_o l _ (S m) q) | exact (excP2_B_o l _ (S m) q) ].
   - (* LO1x *)
-    destruct (IH Hok R) as [[HA1 HA2] [HB1 HB2]]. split; split; intros l.
-    + exact (local_exc l _ false).
-    + cbn [mid enc encD visit isE DEL body lastrun negb]. replace (1 + (m + 1)) with (m + 2) by lia.
-      rewrite resplit_A. exact (excX_A l _ _ _ m s HB1 HB2).
-    + cbn [mid enc encD visit isE DEL body lastrun negb]. replace (1 + (m + 1)) with (m + 2) by lia.
-      rewrite resplit_B. exact (excX_B l _ _ _ m s HA1 HA2).
-    + exact (local_exc l _ true).
-  - (* LED *)
-    split; split; intros l.
-    + exact (local_exc l _ true).
-    + exact (excE_A2 l _).
-    + exact (excE_B1 l _).
-    + exact (local_exc l _ false).
+    vs_pre; replace (1 + (m + 1)) with (m + 2) by lia;
+    first [ rewrite resplit_A; exact (excX_A l _ _ _ m s HB1 HB2) | rewrite resplit_B; exact (excX_B l _ _ _ m s HA1 HA2) ].
   - (* LOD *)
-    destruct m as [|[|m]]; [ lia | lia | ]. split; split; intros l.
-    + exact (local_exc l _ false).
-    + cbn [mid enc encD visit isE DEL body lastrun negb]. replace (S (S m) - 2) with m by lia.
-      exact (excD_A l _ (S m)).
-    + cbn [mid enc encD visit isE DEL body lastrun negb]. replace (S (S m) - 2) with m by lia.
-      exact (excD_B l _ (S m)).
-    + exact (local_exc l _ true).
+    destruct m as [|[|m]]; [ lia | lia | ]. vs_pre; replace (S (S m) - 2) with m by lia;
+    first [ exact (excD_A l _ (S m)) | exact (excD_B l _ (S m)) ].
 Qed.
 
 (* ---------------------------------------------------------------- *)
