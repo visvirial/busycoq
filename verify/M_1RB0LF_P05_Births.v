@@ -312,83 +312,18 @@ Definition tl (i:nat) : nat :=
 
 (* one visit (B excursion, then A excursion, through the frontier door)
    moves the frontier from W_i to W_(i+1) (i = 13: birth, FWl 14 = FX13) *)
+(* one frontier step: the B excursion fixes the middle word M, the A excursion follows *)
+Ltac fv B A := eexists; split; intros l0; [ exact (B l0 _) | exact (A l0 _) ].
+
 Lemma front_visit i t:
   i <= 13 ->
   exists M:side,
     (forall l, l {{B}}> door3 *> FWl i *> [1]^^(4+t) *> const 0 -->+ l <{{F}} M) /\
     (forall l, l {{A}}> M -->+ l <{{F}} door1 *> FWl (S i) *> [1]^^(t + tl i) *> const 0).
 Proof.
-  intros Hi. destruct i as [|i].
-  { exists (FM0 *> [1]^^(t+3) *> const 0). split.
-    - intros l0. exact (fw0_B l0 t).
-    - intros l0. change (FWl (S 0%nat)) with FW1.
-      change (tl 0%nat) with 3%nat. exact (fw0_A l0 t). }
-  destruct i as [|i].
-  { exists (FM1 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw1_B l0 t).
-    - intros l0. change (FWl (S 1%nat)) with FW2.
-      change (tl 1%nat) with 4%nat. exact (fw1_A l0 t). }
-  destruct i as [|i].
-  { exists (FM2 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw2_B l0 t).
-    - intros l0. change (FWl (S 2%nat)) with FW3.
-      change (tl 2%nat) with 4%nat. exact (fw2_A l0 t). }
-  destruct i as [|i].
-  { exists (FM3 *> [1]^^(t+6) *> const 0). split.
-    - intros l0. exact (fw3_B l0 t).
-    - intros l0. change (FWl (S 3%nat)) with FW4.
-      change (tl 3%nat) with 6%nat. exact (fw3_A l0 t). }
-  destruct i as [|i].
-  { exists (FM4 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw4_B l0 t).
-    - intros l0. change (FWl (S 4%nat)) with FW5.
-      change (tl 4%nat) with 4%nat. exact (fw4_A l0 t). }
-  destruct i as [|i].
-  { exists (FM5 *> [1]^^(t+2) *> const 0). split.
-    - intros l0. exact (fw5_B l0 t).
-    - intros l0. change (FWl (S 5%nat)) with FW6.
-      change (tl 5%nat) with 2%nat. exact (fw5_A l0 t). }
-  destruct i as [|i].
-  { exists (FM6 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw6_B l0 t).
-    - intros l0. change (FWl (S 6%nat)) with FW7.
-      change (tl 6%nat) with 4%nat. exact (fw6_A l0 t). }
-  destruct i as [|i].
-  { exists (FM7 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw7_B l0 t).
-    - intros l0. change (FWl (S 7%nat)) with FW8.
-      change (tl 7%nat) with 4%nat. exact (fw7_A l0 t). }
-  destruct i as [|i].
-  { exists (FM8 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw8_B l0 t).
-    - intros l0. change (FWl (S 8%nat)) with FW9.
-      change (tl 8%nat) with 4%nat. exact (fw8_A l0 t). }
-  destruct i as [|i].
-  { exists (FM9 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw9_B l0 t).
-    - intros l0. change (FWl (S 9%nat)) with FW10.
-      change (tl 9%nat) with 4%nat. exact (fw9_A l0 t). }
-  destruct i as [|i].
-  { exists (FM10 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw10_B l0 t).
-    - intros l0. change (FWl (S 10%nat)) with FW11.
-      change (tl 10%nat) with 4%nat. exact (fw10_A l0 t). }
-  destruct i as [|i].
-  { exists (FM11 *> [1]^^(t+5) *> const 0). split.
-    - intros l0. exact (fw11_B l0 t).
-    - intros l0. change (FWl (S 11%nat)) with FW12.
-      change (tl 11%nat) with 5%nat. exact (fw11_A l0 t). }
-  destruct i as [|i].
-  { exists (FM12 *> [1]^^(t+4) *> const 0). split.
-    - intros l0. exact (fw12_B l0 t).
-    - intros l0. change (FWl (S 12%nat)) with FW13.
-      change (tl 12%nat) with 4%nat. exact (fw12_A l0 t). }
-  destruct i as [|i].
-  { exists (FM13 *> [1]^^(t+2) *> const 0). split.
-    - intros l0. exact (fw13_B l0 t).
-    - intros l0. change (FWl (S 13%nat)) with FX13.
-      change (tl 13%nat) with 2%nat. exact (fw13_A l0 t). }
-  lia.
+  intros Hi. destruct i as [|[|[|[|[|[|[|[|[|[|[|[|[|[|i]]]]]]]]]]]]]];
+  [ fv fw0_B fw0_A | fv fw1_B fw1_A | fv fw2_B fw2_A | fv fw3_B fw3_A | fv fw4_B fw4_A | fv fw5_B fw5_A | fv fw6_B fw6_A |
+    fv fw7_B fw7_A | fv fw8_B fw8_A | fv fw9_B fw9_A | fv fw10_B fw10_A | fv fw11_B fw11_A | fv fw12_B fw12_A | fv fw13_B fw13_A | lia ].
 Qed.
 
 (* ---------------------------------------------------------------- *)
