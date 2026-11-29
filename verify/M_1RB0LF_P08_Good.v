@@ -145,20 +145,14 @@ Proof.
   { intros l. unfold enc. cbn [encD]. exact (rloc l _ (isE x)). }
   intros l. destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
     unfold tailc in Ht; cbn [tailty] in Ht; cbn [okg] in Hok;
-    unfold enc; cbn [encD visit isE body lastrun negb].
-  - subst R'. exact (rE l _).
+    unfold enc; cbn [encD visit isE body lastrun negb]; try solve [ subst R'; exact (rE l _) ].
   - destruct (visit_gen L false R R' Hok Ht) as [M [H1 H2]].
-    destruct q as [|q]; cbn [encD visit isE body lastrun negb].
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A. exact (rP1 l _ _ _ m 0 s H1 H2).
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-      exact (rP1 l _ _ _ m (S q) s H1 H2).
-  - subst R'. exact (rE l _).
+    destruct q; cbn [encD visit isE body lastrun negb]; replace (1 + (m + 1)) with (m + 2) by lia;
+    rewrite resplit_A; exact (rP1 l _ _ _ m _ s H1 H2).
   - subst R'. destruct m as [|m]; [ lia | ]. replace (2 + (S m - 1)) with (S m + 1) by lia.
     exact (rP2_o l _ (S m) q).
-  - subst R'. exact (rE l _).
   - destruct (visit_gen L false R R' Hok Ht) as [M [H1 H2]]. cbn [encD visit isE body lastrun negb].
     replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A. exact (rX l _ _ _ m s H1 H2).
-  - subst R'. exact (rE l _).
   - subst R'. destruct m as [|[|m]]; [ lia | lia | ]. replace (S (S m) - 2) with m by lia.
     exact (rD l _ (S m)).
 Qed.
@@ -181,38 +175,21 @@ Definition P0E (ta o:bool) m q s (X:side) : side :=
 Lemma P0O_visit ta o m q s X Y:
   VisT o X Y -> VisT ta (P0O ta o m q s X) (P0E ta o m q (s+1) Y).
 Proof.
-  intros HX. destruct ta, o; cbn [VisT] in HX |- *; destruct HX as [M [H1 H2]].
-  - (* A-type, odd *)
-    eexists. split.
-    + intros l. unfold P0O. cbn [DEL]. unfold door3. exact (excE_B2 l _).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A. replace (2+m) with (m+2) by lia.
-      exact (excP0_A_o l _ _ _ m q s H1 H2).
-  - eexists. split.
-    + intros l. unfold P0O. cbn [DEL]. unfold door3. exact (excE_B2 l _).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B. replace (2+m) with (m+2) by lia.
-      exact (excP0_A_e l _ _ _ m q s H1 H2).
-  - eexists. split.
-    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3. exact (excP0_B_o l _ _ _ m q s H1 H2).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A. replace (2+m) with (m+2) by lia.
-      unfold door1. exact (excE_A1 l _).
-  - eexists. split.
-    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3. exact (excP0_B_e l _ _ _ m q s H1 H2).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B. replace (2+m) with (m+2) by lia.
-      unfold door1. exact (excE_A1 l _).
+  intros HX. destruct ta, o; cbn [VisT] in HX |- *; destruct HX as [M [H1 H2]];
+    eexists; split; intros l; unfold P0O, P0E, lr0; cbn [DEL];
+    first [ unfold door3; first [ exact (excE_B2 l _) | exact (excP0_B_o l _ _ _ m q s H1 H2)
+                                | exact (excP0_B_e l _ _ _ m q s H1 H2) ]
+          | first [ rewrite resplit_A | rewrite resplit_B ]; replace (2+m) with (m+2) by lia;
+            first [ exact (excP0_A_o l _ _ _ m q s H1 H2) | exact (excP0_A_e l _ _ _ m q s H1 H2)
+                  | unfold door1; exact (excE_A1 l _) ] ].
 Qed.
 
 Lemma P0E_visit ta o m q s X:
   VisT ta (P0E ta o m (1+q) s X) (P0O ta o (1+m) q s X).
 Proof.
-  destruct ta; cbn [VisT].
-  - eexists. split.
-    + intros l. unfold P0E. cbn [DEL]. unfold door3. exact (excE_A1 l _).
-    + intros l. unfold P0O. cbn [DEL]. unfold door1. replace (2+(1+q)) with (3+q) by lia.
-      exact (excE_A2 l _).
-  - eexists. split.
-    + intros l. unfold P0E. cbn [DEL]. unfold door3. exact (excE_B1 l _).
-    + intros l. unfold P0O. cbn [DEL]. unfold door1. replace (2+(1+q)) with (3+q) by lia.
-      exact (excE_B2 l _).
+  destruct ta; cbn [VisT]; eexists; split; intros l; unfold P0E, P0O; cbn [DEL];
+    first [ unfold door3; first [ exact (excE_A1 l _) | exact (excE_B1 l _) ]
+          | unfold door1; replace (2+(1+q)) with (3+q) by lia; first [ exact (excE_A2 l _) | exact (excE_B2 l _) ] ].
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -290,13 +267,11 @@ Proof.
   - TP0E_case S_P0E T_P0O q.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S_W; exact Ht | ].
     replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
-    left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
-    + cbn [VisT]. exists M. split; assumption.
-    + TWX_case T_W T_X i.
+    left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split;
+      [ cbn [VisT]; exists M; split; assumption | TWX_case T_W T_X i ].
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S_X; exact Hu | ].
-    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
-    + exact (vis_birthE (u-6)).
-    + apply T_Y.
+    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split;
+      [ exact (vis_birthE (u-6)) | apply T_Y ].
   - left. exists (ZE 1 k 0 1 b). split.
     + exact (vis_first k b).
     + change (ZE 1 k 0 1 b) with (P0E false false 1 k 0 (FWl 1 *> [1]^^(4+(b + ofs 1)) *> const 0)).
@@ -506,13 +481,11 @@ Proof.
   - TP0E_case S2_P0E T2_P0O q.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S2_W; exact Ht | ].
     replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
-    left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
-    + cbn [VisT]. exists M. split; assumption.
-    + TWX_case T2_W T2_X i.
+    left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split;
+      [ cbn [VisT]; exists M; split; assumption | TWX_case T2_W T2_X i ].
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S2_X; exact Hu | ].
-    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
-    + exact (vis_birthE (u-6)).
-    + apply T2_Y.
+    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split;
+      [ exact (vis_birthE (u-6)) | apply T2_Y ].
   - left. exists (ZE 1 k 0 1 b). split.
     + exact (vis_first k b).
     + change (ZE 1 k 0 1 b) with (P0E false false 1 k 0 (FWl 1 *> [1]^^(4+(b + ofs 1)) *> const 0)).
@@ -728,9 +701,8 @@ Proof.
   - TP0E_case S3_P0E T3_P0O q.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S3_W; exact Ht | ].
     replace t with (wmin i + (t - wmin i)) by lia.
-    left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split.
-    + exact (front_visit_g i (t - wmin i) Hi).
-    + TWX_case T3_W T3_X i.
+    left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split;
+      [ exact (front_visit_g i (t - wmin i) Hi) | TWX_case T3_W T3_X i ].
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T3_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S3_Y; exact Hu | ].
     replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
@@ -860,9 +832,8 @@ Proof.
   - TP0E_case S4_P0E T4_P0O q.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S4_W; exact Ht | ].
     replace t with (wmin i + (t - wmin i)) by lia.
-    left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split.
-    + exact (front_visit_g i (t - wmin i) Hi).
-    + TWX_case T4_W T4_X i.
+    left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split;
+      [ exact (front_visit_g i (t - wmin i) Hi) | TWX_case T4_W T4_X i ].
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T4_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S4_Y; exact Hu | ].
     replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
