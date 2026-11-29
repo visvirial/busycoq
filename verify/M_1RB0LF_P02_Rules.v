@@ -343,9 +343,7 @@ Lemma rule11_A (R1 R2 R3:side) m s:
   (forall l, l {{B}}> door1 *> DEL false false *> T -->+
      l <{{F}} door1 *> DEL true true *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3).
 Proof.
-  intros HB HA T. split; intros l.
-  - apply local_exc.
-  - unfold T. es. fw HB. es. fw HA. es.
+  intros HB HA T. split; intros l; [ apply local_exc | unfold T; es; fw HB; es; fw HA; es ].
 Qed.
 
 (* type B: p odd, s even (last run written W2^^s [1]) *)
@@ -357,9 +355,7 @@ Lemma rule11_B (R1 R2 R3:side) m s:
      l <{{F}} door3 *> DEL true true *> T') /\
   (forall l, l {{A}}> door3 *> DEL true true *> T' -->+ l <{{F}} door1 *> DEL false true *> T').
 Proof.
-  intros HA HB T'. split; intros l.
-  - unfold T'. es. fw HA. es. fw HB. es.
-  - apply local_exc.
+  intros HA HB T'. split; intros l; [ unfold T'; es; fw HA; es; fw HB; es | apply local_exc ].
 Qed.
 
 (* the same rule in the level-list encoding: a visit to LO1x m s :: L

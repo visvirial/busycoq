@@ -203,9 +203,8 @@ Lemma digC_A k W j (R:side):
   visA ([0] *> W2^^(2+k) *> Wl W (Cin j R))
        ([0] *> W2^^(k+3) *> Wl W (Cout j R)).
 Proof.
-  eexists. split; intros l.
-  - exact (locA l ([1;0] *> W2^^(1+k) *> Wl W (Cin j R))).
-  - apply digC_upd1.
+  eexists. split; intros l;
+    [ exact (locA l ([1;0] *> W2^^(1+k) *> Wl W (Cin j R))) | apply digC_upd1 ].
 Qed.
 
 (* type A, a = 2 *)
@@ -213,9 +212,7 @@ Lemma digC_A0 W j (R:side):
   visA ([0] *> W2 *> Wl W (Cin j R))
        ([0] *> W2^^2 *> Wl W (Cout j R)).
 Proof.
-  eexists. split; intros l.
-  - exact (locA l ([1;0] *> Wl W (Cin j R))).
-  - apply digC_upd1_0.
+  eexists. split; intros l; [ exact (locA l ([1;0] *> Wl W (Cin j R))) | apply digC_upd1_0 ].
 Qed.
 
 (* type B, a = 2k+3 *)
@@ -233,9 +230,7 @@ Lemma digC_B0 W j (R:side):
   visB (MID *> [1;0] *> Wl W (Cin j R))
        (MID *> [1;0] *> W2 *> Wl W (Cout j R)).
 Proof.
-  eexists. split; intros l.
-  - apply digC_upd3_0.
-  - exact (locA l ([1;0] *> W2 *> Wl W (Cout j R))).
+  eexists. split; intros l; [ apply digC_upd3_0 | exact (locA l ([1;0] *> W2 *> Wl W (Cout j R))) ].
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -350,9 +345,7 @@ Lemma mkA k (Tin Tout:side):
              l <{{F}} door1 *> [0] *> W2^^(k+3) *> Tout) ->
   visA ([0] *> W2^^(2+k) *> Tin) ([0] *> W2^^(k+3) *> Tout).
 Proof.
-  intros H. eexists. split; intros l.
-  - exact (locA l ([1;0] *> W2^^(1+k) *> Tin)).
-  - apply H.
+  intros H. eexists. split; intros l; [ exact (locA l ([1;0] *> W2^^(1+k) *> Tin)) | apply H ].
 Qed.
 
 Lemma mkA0 (Tin Tout:side):
@@ -366,9 +359,8 @@ Lemma mkB k (Tin Tout:side):
              l <{{F}} door3 *> [0] *> W2^^(k+3) *> Tout) ->
   visB (MID *> [1;0] *> W2^^(1+k) *> Tin) (MID *> [1;0] *> W2^^(k+2) *> Tout).
 Proof.
-  intros H. eexists. split; intros l.
-  - apply H.
-  - replace (k+3) with (S (k+2)) by lia. exact (locA l ([1;0] *> W2^^(k+2) *> Tout)).
+  intros H. eexists. split; intros l;
+    [ apply H | replace (k+3) with (S (k+2)) by lia; exact (locA l ([1;0] *> W2^^(k+2) *> Tout)) ].
 Qed.
 
 Lemma mkB0 (Tin Tout:side):
@@ -507,9 +499,8 @@ Lemma digC0h_A k (R:side):
   visA ([0] *> W2^^(1+k) *> [0;0;1;0] *> R)
        ([0;1;0] *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
 Proof.
-  eexists. split; intros l.
-  - exact (locA l ([1;0] *> W2^^k *> [0;0;1;0] *> R)).
-  - exact (digC0h_upd l R true k).
+  eexists. split; intros l;
+    [ exact (locA l ([1;0] *> W2^^k *> [0;0;1;0] *> R)) | exact (digC0h_upd l R true k) ].
 Qed.
 
 (* type B, a = 2k+1 -> 2k *)
@@ -517,9 +508,8 @@ Lemma digC0h_B k (R:side):
   visB (MID *> [1;0] *> W2^^k *> [0;0;1;0] *> R)
        (MID *> W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R).
 Proof.
-  eexists. split; intros l.
-  - exact (digC0h_upd l R false k).
-  - exact (locA l (W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R)).
+  eexists. split; intros l;
+    [ exact (digC0h_upd l R false k) | exact (locA l (W2^^k *> [0;1;0] *> W3 *> [1;1;0] *> R)) ].
 Qed.
 
 (* ---------------------------------------------------------------- *)

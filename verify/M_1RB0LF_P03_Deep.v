@@ -230,9 +230,8 @@ Lemma R14_OP2 q k m q' (R:side):
   R14in false q k (W2^^(2+m) *> MID *> [1;0] *> W2^^q' *> MID *> R) -->+
   R14out q k ([0;1;0;1;0;0;1;0;1;1;1;0] *> [1;0] *> W2^^(1+m) *> [0] *> W2^^(q'+4) *> MID *> R).
 Proof.
-  apply R14_O with (Y1 := [0;1;0;1;0;1;0;1;0;0] *> W2^^(2+m) *> [0] *> W2^^(q'+4) *> MID *> R).
-  - intros. apply HA_OP2.
-  - intros. simpl. apply HB_O.
+  apply R14_O with (Y1 := [0;1;0;1;0;1;0;1;0;0] *> W2^^(2+m) *> [0] *> W2^^(q'+4) *> MID *> R);
+    [ intros; apply HA_OP2 | intros; simpl; apply HB_O ].
 Qed.
 
 Lemma R14_EP1 q k a q' s (R1 R2 R3:side):
@@ -407,17 +406,15 @@ Lemma PIIA_v0 q s (C0 Ca C1:side):
   (forall l, l {{B}}> Ca -->+ l <{{F}} C1) ->
   VisA (PX0 q s C0) (PM0 q s C0) (PX1 q s C1).
 Proof.
-  intros H1 H2. unfold VisA, PX0, PM0, PX1, door3, door1, DEL. split; intros l.
-  - exact (excE_B2 l _).
-  - exact (PA_v0B l C0 Ca C1 q s H1 H2).
+  intros H1 H2. unfold VisA, PX0, PM0, PX1, door3, door1, DEL. split; intros l;
+    [ exact (excE_B2 l _) | exact (PA_v0B l C0 Ca C1 q s H1 H2) ].
 Qed.
 
 Lemma PIIA_v1 q s (C:side):
   VisA (PX1 q s C) (PM1 q s C) (PX2 q s C).
 Proof.
-  unfold VisA, PX1, PM1, PX2, door3, door1, DEL. split; intros l.
-  - exact (excE_A1 l _).
-  - exact (excE_A2 l _).
+  unfold VisA, PX1, PM1, PX2, door3, door1, DEL. split; intros l;
+    [ exact (excE_A1 l _) | exact (excE_A2 l _) ].
 Qed.
 
 Lemma PIIA_v2E q s (C1 Cb C3:side):
@@ -449,9 +446,8 @@ Lemma PIIA_EP2 q s m (T:side):
   VisA (PX2 q s C1) (PM2 q s C1) (PX3E q s C3).
 Proof.
   intros C0 C1 C3. split; [|split].
-  - apply PIIA_v0 with (Ca := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0] *> W2^^(2+m) *> MID *> T).
-    + intros l. unfold C0, door3, DEL. exact (excE_B1 l _).
-    + intros l. exact (CB_E0b l _).
+  - apply PIIA_v0 with (Ca := [0;1;0;1;0;1;0;0;0;1;0;1;1;1;1;1;0] *> W2^^(2+m) *> MID *> T);
+      [ intros l; unfold C0, door3, DEL; exact (excE_B1 l _) | intros l; exact (CB_E0b l _) ].
   - apply PIIA_v1.
   - apply PIIA_v2E with (Cb := [0;1;0;1;0;0;1;0;0] *> W2^^(2+m) *> [0;1;0;1;1;1;0;1;1;1;0;1;1;1;0] *> T).
     + intros l. exact (CB_EP2_2a l T m).
@@ -541,10 +537,8 @@ Lemma PIIA_OP2_gE (T Y1:side):
   (forall l, l {{B}}> [0;1;0;1;0;0;1;0;1;1;1;0;0] *> T -->+ l <{{F}} [0] *> YE *> T) /\
   (forall l, l {{A}}> [0] *> YE *> T -->+ l <{{F}} [0] *> Y1).
 Proof.
-  intros HA. split; [|split]; intros l.
-  - unfold door3, DEL. exact (G1E l T).
-  - exact (G2E l T).
-  - exact (wrapA _ _ HA l).
+  intros HA. split; [|split]; intros l;
+    [ unfold door3, DEL; exact (G1E l T) | exact (G2E l T) | exact (wrapA _ _ HA l) ].
 Qed.
 
 Lemma PIIA_OP2_gO (T Y1:side):
@@ -553,10 +547,8 @@ Lemma PIIA_OP2_gO (T Y1:side):
   (forall l, l {{B}}> [0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> T -->+ l <{{F}} [0] *> YO *> T) /\
   (forall l, l {{A}}> [0] *> YO *> T -->+ l <{{F}} [0] *> Y1).
 Proof.
-  intros HA. split; [|split]; intros l.
-  - unfold door3, DEL. exact (G1O l T).
-  - exact (G2O l T).
-  - exact (wrapA _ _ HA l).
+  intros HA. split; [|split]; intros l;
+    [ unfold door3, DEL; exact (G1O l T) | exact (G2O l T) | exact (wrapA _ _ HA l) ].
 Qed.
 
 (* ---------------------------------------------------------------- *)

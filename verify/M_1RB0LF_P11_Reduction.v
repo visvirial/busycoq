@@ -985,9 +985,8 @@ Definition reparse (w:list Sym) : aroot :=
 
 Theorem reparse_sound w : renc (reparse w) = w *> const 0.
 Proof.
-  unfold reparse. destruct (lsymeqb (rflat (rparse w)) w) eqn:E.
-  - apply lsymeqb_eq in E. rewrite rflat_sound, E. reflexivity.
-  - reflexivity.
+  unfold reparse. destruct (lsymeqb (rflat (rparse w)) w) eqn:E;
+    [ apply lsymeqb_eq in E; rewrite rflat_sound, E; reflexivity | reflexivity ].
 Qed.
 
 (* ================================================================ *)

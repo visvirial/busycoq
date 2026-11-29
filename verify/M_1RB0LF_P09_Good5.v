@@ -52,9 +52,8 @@ Qed.
 
 Lemma rII2 q r0 (R:side): visitR (X1f q r0 R) (X2f q r0 R).
 Proof.
-  eexists. split.
-  - intros l. unfold X1f. exact (rloc l _ true).
-  - intros l. unfold X2f. exact (rE l _).
+  eexists. split;
+    [ intros l; unfold X1f; exact (rloc l _ true) | intros l; unfold X2f; exact (rE l _) ].
 Qed.
 
 Lemma rII3_A (l T:side) q r0 e:
@@ -71,9 +70,8 @@ Qed.
 
 Lemma rII4 q r0 e (T:side): visitR (X3f q r0 e T) (X4f q r0 e T).
 Proof.
-  eexists. split.
-  - intros l. unfold X3f. exact (rloc l _ true).
-  - intros l. unfold X4f. exact (rE l _).
+  eexists. split;
+    [ intros l; unfold X3f; exact (rloc l _ true) | intros l; unfold X4f; exact (rE l _) ].
 Qed.
 
 Lemma rII5_A (l Y0 Y1 Y2:side) q r0:
@@ -140,9 +138,8 @@ Theorem rootII5_OP2 q r0 m q' (R:side):
          (levG true false (LE1 1 (q+5) r0)
             ([0;1;0;1;0;0;1;0;1;1;1;0] *> [1;0] *> W2^^(1+m) *> [0] *> W2^^(q'+4) *> MID *> R)).
 Proof.
-  apply rII5 with (Y1 := [0;1;0;1;0;1;0;1;0;0] *> W2^^(2+m) *> [0] *> W2^^(q'+4) *> MID *> R).
-  - intros l. exact (HA_OP2 l R m q').
-  - intros l. simpl. apply HB_O.
+  apply rII5 with (Y1 := [0;1;0;1;0;1;0;1;0;0] *> W2^^(2+m) *> [0] *> W2^^(q'+4) *> MID *> R);
+    [ intros l; exact (HA_OP2 l R m q') | intros l; simpl; apply HB_O ].
 Qed.
 
 Theorem rootII5_EP1 q r0 a q' s (R1 R2 R3:side):
@@ -226,9 +223,8 @@ Qed.
 Theorem stageA_cycle ta o m q s n (R:side):
   exists Y, VisT ta (SAO ta o m (1+q) s (4+n) R) Y /\ VisT ta Y (SAO ta o (m+1) q (s+6) n R).
 Proof.
-  exists (SAE ta o (m+1) (1+q) (s+6) n R). split.
-  - exact (stageA_O ta o m (1+q) s n R).
-  - exact (stageA_E ta o (m+1) q (s+6) n R).
+  exists (SAE ta o (m+1) (1+q) (s+6) n R). split;
+    [ exact (stageA_O ta o m (1+q) s n R) | exact (stageA_E ta o (m+1) q (s+6) n R) ].
 Qed.
 
 (* ================================================================ *)
@@ -355,9 +351,8 @@ Proof. destruct x as [a q s|m q s|m q r|[|m] q [|r]|a s|m s|a s|m s]; cbn; tauto
 
 Lemma StkR5_StkR4 X: StkR5 X -> StkR4 X.
 Proof.
-  intros [tb [x [R [-> [Hb|Hp]]]]]; exists tb, x, R; split; [reflexivity| |reflexivity|].
-  - left. exact (bnd5_bnd tb x R Hb).
-  - right. exact Hp.
+  intros [tb [x [R [-> [Hb|Hp]]]]]; exists tb, x, R; split; [reflexivity| |reflexivity|];
+    [ left; exact (bnd5_bnd tb x R Hb) | right; exact Hp ].
 Qed.
 
 Lemma Good4_Good5 X: Good4 X -> Good5 X.

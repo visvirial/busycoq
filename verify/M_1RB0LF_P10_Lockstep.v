@@ -30,9 +30,8 @@ Inductive VnT (ta:bool) : nat -> side -> side -> Prop :=
 
 Lemma VnT_trans ta n k X Y Z : VnT ta n X Y -> VnT ta k Y Z -> VnT ta (n+k) X Z.
 Proof.
-  intros H1 H2. induction H1 as [X|n X Y' Z' H H1 IH].
-  - exact H2.
-  - cbn. eapply VnTS; [ exact H | exact (IH H2) ].
+  intros H1 H2. induction H1 as [X|n X Y' Z' H H1 IH];
+    [ exact H2 | cbn; eapply VnTS; [ exact H | exact (IH H2) ] ].
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -330,9 +329,8 @@ Proof.
   - replace (2 * S n + j) with (2 + (2*n+j)) by lia.
     eapply VnTS. { exact (stepC ta k W (2*n+j) R). }
     replace (k + S n) with ((k+1)+n) by lia.
-    replace (W3^^(2 * S n) *> R) with (W3^^(2*n) *> (W3^^2 *> R)).
-    + apply IH.
-    + rewrite <- Str_app_assoc, <- lpow_add. f_equal. f_equal. lia.
+    replace (W3^^(2 * S n) *> R) with (W3^^(2*n) *> (W3^^2 *> R));
+      [ apply IH | rewrite <- Str_app_assoc, <- lpow_add; f_equal; f_equal; lia ].
 Qed.
 
 Theorem PUSH0_run ta n: forall k (R:side),
