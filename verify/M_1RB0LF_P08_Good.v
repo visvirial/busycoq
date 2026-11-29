@@ -62,47 +62,28 @@ Ltac stopcase IH Hok Ht :=
 Theorem visit_gen L: forall ta R R',
   okg L -> tailc ta L R R' -> VisT ta (enc ta L R) (enc ta (visit L) R').
 Proof.
-  induction L as [|x L IH]; intros ta R R' Hok Ht.
-  - exact Ht.
-  - destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s].
-    + stopcase IH Hok Ht.
-    + (* LO1 *)
-      unfold tailc in Ht. cbn [tailty] in Ht. cbn [okg] in Hok.
-      assert (IH' := IH (negb ta) R R' Hok Ht).
-      destruct ta; cbn [negb VisT] in IH'; destruct IH' as [M [H1 H2]].
-      * exists (door1 *> encD false true (LO1 m q s :: L) R). split.
-        { intros l. exact (local_exc l _ false). }
-        intros l. destruct q as [|q]; unfold enc; cbn [encD visit isE DEL body lastrun negb].
-        { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-          exact (excP1_A l _ _ _ m 0 s H1 H2). }
-        { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-          exact (excP1_A l _ _ _ m (S q) s H1 H2). }
-      * exists (door3 *> encD true false (visit (LO1 m q s :: L)) R'). split.
-        2: { intros l. unfold enc. destruct q; cbn [encD visit isE]; exact (local_exc l _ true). }
-        intros l. destruct q as [|q]; unfold enc; cbn [encD visit isE DEL body lastrun negb].
-        { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
-          exact (excP1_B l _ _ _ m 0 s H1 H2). }
-        { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
-          exact (excP1_B l _ _ _ m (S q) s H1 H2). }
-    + stopcase IH Hok Ht.
-    + stopcase IH Hok Ht.
-    + stopcase IH Hok Ht.
-    + (* LO1x *)
-      unfold tailc in Ht. cbn [tailty] in Ht. cbn [okg] in Hok.
-      assert (IH' := IH (negb ta) R R' Hok Ht).
-      destruct ta; cbn [negb VisT] in IH'; destruct IH' as [M [H1 H2]].
-      * exists (door1 *> encD false true (LO1x m s :: L) R). split.
-        { intros l. exact (local_exc l _ false). }
-        intros l. unfold enc; cbn [encD visit isE DEL body lastrun negb].
-        replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-        exact (excX_A l _ _ _ m s H1 H2).
-      * exists (door3 *> encD true false (visit (LO1x m s :: L)) R'). split.
-        2: { intros l. unfold enc. cbn [encD visit isE]; exact (local_exc l _ true). }
-        intros l. unfold enc; cbn [encD visit isE DEL body lastrun negb].
-        replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
-        exact (excX_B l _ _ _ m s H1 H2).
-    + stopcase IH Hok Ht.
-    + stopcase IH Hok Ht.
+  induction L as [|x L IH]; intros ta R R' Hok Ht; [ exact Ht | ].
+  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; try solve [ stopcase IH Hok Ht ];
+    unfold tailc in Ht; cbn [tailty] in Ht; cbn [okg] in Hok; assert (IH' := IH (negb ta) R R' Hok Ht);
+    destruct ta; cbn [negb VisT] in IH'; destruct IH' as [M [H1 H2]].
+  - (* LO1, type A *)
+    exists (door1 *> encD false true (LO1 m q s :: L) R). split; intros l; [ exact (local_exc l _ false) | ].
+    destruct q; unfold enc; cbn [encD visit isE DEL body lastrun negb];
+    replace (1 + (m + 1)) with (m + 2) by lia; rewrite resplit_A; exact (excP1_A l _ _ _ m _ s H1 H2).
+  - (* LO1, type B *)
+    exists (door3 *> encD true false (visit (LO1 m q s :: L)) R'). split; intros l.
+    2: { unfold enc. destruct q; cbn [encD visit isE]; exact (local_exc l _ true). }
+    destruct q; unfold enc; cbn [encD visit isE DEL body lastrun negb];
+    replace (1 + (m + 1)) with (m + 2) by lia; rewrite resplit_B; exact (excP1_B l _ _ _ m _ s H1 H2).
+  - (* LO1x, type A *)
+    exists (door1 *> encD false true (LO1x m s :: L) R). split; intros l; [ exact (local_exc l _ false) | ].
+    unfold enc; cbn [encD visit isE DEL body lastrun negb].
+    replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A. exact (excX_A l _ _ _ m s H1 H2).
+  - (* LO1x, type B *)
+    exists (door3 *> encD true false (visit (LO1x m s :: L)) R'). split; intros l.
+    2: { unfold enc. cbn [encD visit isE]; exact (local_exc l _ true). }
+    unfold enc; cbn [encD visit isE DEL body lastrun negb].
+    replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B. exact (excX_B l _ _ _ m s H1 H2).
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -280,6 +261,17 @@ Qed.
 Lemma visB_visitB X Y: visitB X Y -> visB X Y.
 Proof. intros H. exact H. Qed.
 
+(* cases shared by T_step .. T4_step (the constructor names are the arguments) *)
+Ltac TP0O_case SP0O TP0E :=
+  lazymatch goal with IH: _ \/ _ |- _ =>
+  let Y := fresh in let HV := fresh in let HT := fresh in let HS := fresh in
+  destruct IH as [[Y [HV HT]]|HS]; [ | right; apply SP0O; exact HS ];
+  left; eexists; split; [ apply P0O_visit; exact HV | apply TP0E; exact HT ] end.
+Ltac TP0E_case SP0E TP0O q :=
+  destruct q as [|q]; [ right; apply SP0E | ]; left; eexists; split; [ apply P0E_visit | apply TP0O; assumption ].
+Ltac TWX_case TW TX i :=
+  destruct (Nat.le_gt_cases (S i) 13); [ apply TW; assumption | replace (S i) with 14 by lia; apply TX ].
+
 Theorem T_step ta X: T ta X -> (exists Y, VisT ta X Y /\ T ta Y) \/ Stk ta X.
 Proof.
   induction 1 as [ta x R HR IH|ta o m q s X HX IH|ta o m q s X HX IH|i t Hi|u|k b].
@@ -294,20 +286,13 @@ Proof.
       * rewrite <- Hy. apply visit_gen; [ exact Hok | ].
         unfold tailc. rewrite tailty1, Hp. reflexivity.
       * apply T_lev. exact HR.
-  - destruct IH as [[Y [HV HT]]|HS]; [ | right; apply S_P0O; exact HS ].
-    left. exists (P0E ta o m q (s+1) Y). split.
-    + apply P0O_visit. exact HV.
-    + apply T_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
-    + exact (P0E_visit ta o m q s X).
-    + apply T_P0O. exact HX.
+  - TP0O_case S_P0O T_P0E.
+  - TP0E_case S_P0E T_P0O q.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S_W; exact Ht | ].
     replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
     left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
     + cbn [VisT]. exists M. split; assumption.
-    + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
-      * apply T_W. exact Hs.
-      * replace (S i) with 14 by lia. apply T_X.
+    + TWX_case T_W T_X i.
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S_X; exact Hu | ].
     replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
     + exact (vis_birthE (u-6)).
@@ -499,32 +484,31 @@ Inductive Stk2 : bool -> side -> Prop :=
 | S2_W i t : t < 4 -> Stk2 false (FWl i *> [1]^^t *> const 0)
 | S2_X u : u < 6 -> Stk2 false (FX13 *> [1]^^u *> const 0).
 
+(* the level case of T2_step .. T4_step *)
+Ltac Tlev_case Sbnd Spass Tlev :=
+  lazymatch goal with |- (exists _, VisT ?ta (levG _ ?tb ?x ?R) _ /\ _) \/ _ =>
+  lazymatch goal with IH: _ \/ _ |- _ =>
+  let Hb := fresh in let Hok := fresh in let Hp := fresh in
+  let R' := fresh in let HV := fresh in let HT := fresh in let HS := fresh in
+  destruct (bnd_dec x) as [Hb|Hok]; [ right; apply Sbnd; exact Hb | ]; destruct (passes x) eqn:Hp;
+  [ destruct IH as [[R' [HV HT]]|HS]; [ | right; apply Spass; assumption ];
+    left; exists (levG ta tb (vis1 x) R'); split;
+    [ apply visit1G; [ exact Hok | ]; unfold childc; rewrite Hp; exact HV | apply Tlev; exact HT ]
+  | left; exists (levG ta tb (vis1 x) R); split;
+    [ apply visit1G; [ exact Hok | ]; unfold childc; rewrite Hp; reflexivity | apply Tlev; assumption ] ]
+  end end.
+
 Theorem T2_step ta X: T2 ta X -> (exists Y, VisT ta X Y /\ T2 ta Y) \/ Stk2 ta X.
 Proof.
   induction 1 as [ta tb x R HR IH|ta o m q s X HX IH|ta o m q s X HX IH|i t Hi|u|k b].
-  - destruct (bnd_dec x) as [Hb|Hok]; [ right; apply S2_bnd; exact Hb | ].
-    destruct (passes x) eqn:Hp.
-    + destruct IH as [[R' [HV HT]]|HS]; [ | right; apply S2_pass; assumption ].
-      left. exists (levG ta tb (vis1 x) R'). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. exact HV.
-      * apply T2_lev. exact HT.
-    + left. exists (levG ta tb (vis1 x) R). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. reflexivity.
-      * apply T2_lev. exact HR.
-  - destruct IH as [[Y [HV HT]]|HS]; [ | right; apply S2_P0O; exact HS ].
-    left. exists (P0E ta o m q (s+1) Y). split.
-    + apply P0O_visit. exact HV.
-    + apply T2_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S2_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
-    + exact (P0E_visit ta o m q s X).
-    + apply T2_P0O. exact HX.
+  - Tlev_case S2_bnd S2_pass T2_lev.
+  - TP0O_case S2_P0O T2_P0E.
+  - TP0E_case S2_P0E T2_P0O q.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S2_W; exact Ht | ].
     replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
     left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
     + cbn [VisT]. exists M. split; assumption.
-    + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
-      * apply T2_W. exact Hs.
-      * replace (S i) with 14 by lia. apply T2_X.
+    + TWX_case T2_W T2_X i.
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S2_X; exact Hu | ].
     replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
     + exact (vis_birthE (u-6)).
@@ -739,29 +723,14 @@ Inductive Stk3 : bool -> side -> Prop :=
 Theorem T3_step ta X: T3 ta X -> (exists Y, VisT ta X Y /\ T3 ta Y) \/ Stk3 ta X.
 Proof.
   induction 1 as [ta tb x R HR IH|ta o m q s X HX IH|ta o m q s X HX IH|i t Hi|u|k u].
-  - destruct (bnd_dec x) as [Hb|Hok]; [ right; apply S3_bnd; exact Hb | ].
-    destruct (passes x) eqn:Hp.
-    + destruct IH as [[R' [HV HT]]|HS]; [ | right; apply S3_pass; assumption ].
-      left. exists (levG ta tb (vis1 x) R'). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. exact HV.
-      * apply T3_lev. exact HT.
-    + left. exists (levG ta tb (vis1 x) R). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. reflexivity.
-      * apply T3_lev. exact HR.
-  - destruct IH as [[Y [HV HT]]|HS]; [ | right; apply S3_P0O; exact HS ].
-    left. exists (P0E ta o m q (s+1) Y). split.
-    + apply P0O_visit. exact HV.
-    + apply T3_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S3_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
-    + exact (P0E_visit ta o m q s X).
-    + apply T3_P0O. exact HX.
+  - Tlev_case S3_bnd S3_pass T3_lev.
+  - TP0O_case S3_P0O T3_P0E.
+  - TP0E_case S3_P0E T3_P0O q.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S3_W; exact Ht | ].
     replace t with (wmin i + (t - wmin i)) by lia.
     left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split.
     + exact (front_visit_g i (t - wmin i) Hi).
-    + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
-      * apply T3_W. exact Hs.
-      * replace (S i) with 14 by lia. apply T3_X.
+    + TWX_case T3_W T3_X i.
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T3_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S3_Y; exact Hu | ].
     replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
@@ -886,29 +855,14 @@ Theorem T4_step ta X: T4 ta X -> (exists Y, VisT ta X Y /\ T4 ta Y) \/ Stk4 ta X
 Proof.
   induction 1 as [ta tb x R HR IH|ta o m q s X HX IH|ta o m q s X HX IH|i t Hi|u|k u
     |ta k R|ta k y R|ta k W j R|ta k y R|ta k y R|ta b k q y R|ta b k q y R|ta m q R|ta m q R].
-  - destruct (bnd_dec x) as [Hb|Hok]; [ right; apply S4_bnd; exact Hb | ].
-    destruct (passes x) eqn:Hp.
-    + destruct IH as [[R' [HV HT]]|HS]; [ | right; apply S4_pass; assumption ].
-      left. exists (levG ta tb (vis1 x) R'). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. exact HV.
-      * apply T4_lev. exact HT.
-    + left. exists (levG ta tb (vis1 x) R). split.
-      * apply visit1G; [ exact Hok | ]. unfold childc. rewrite Hp. reflexivity.
-      * apply T4_lev. exact HR.
-  - destruct IH as [[Y [HV HT]]|HS]; [ | right; apply S4_P0O; exact HS ].
-    left. exists (P0E ta o m q (s+1) Y). split.
-    + apply P0O_visit. exact HV.
-    + apply T4_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S4_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
-    + exact (P0E_visit ta o m q s X).
-    + apply T4_P0O. exact HX.
+  - Tlev_case S4_bnd S4_pass T4_lev.
+  - TP0O_case S4_P0O T4_P0E.
+  - TP0E_case S4_P0E T4_P0O q.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S4_W; exact Ht | ].
     replace t with (wmin i + (t - wmin i)) by lia.
     left. exists (FWl (S i) *> [1]^^(t - wmin i + dm i) *> const 0). split.
     + exact (front_visit_g i (t - wmin i) Hi).
-    + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
-      * apply T4_W. exact Hs.
-      * replace (S i) with 14 by lia. apply T4_X.
+    + TWX_case T4_W T4_X i.
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T4_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S4_Y; exact Hu | ].
     replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
