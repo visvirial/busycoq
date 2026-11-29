@@ -141,9 +141,7 @@ Proof. unfold lrl, lastrun. destruct tb; rewrite !Str_app_assoc; reflexivity. Qe
 
 Lemma y2l_eq m q' r' tb' (X:side) :
   Y2EP2 m q' (lastrun tb' r' (door3 *> X)) = Hform true 1 (W3^^0 *> (y2l m q' r' tb' *> X)).
-Proof.
-  rewrite Y2EP2_H. cbn [lpow]. unfold y2l. rewrite !Str_app_assoc, lrl_eq. reflexivity.
-Qed.
+Proof. rewrite Y2EP2_H. cbn [lpow]. unfold y2l. rewrite !Str_app_assoc, lrl_eq. reflexivity. Qed.
 
 (* ================================================================ *)
 (* Part 2: abstract transitions and their simulation lemmas *)
@@ -206,12 +204,10 @@ Theorem astep_sound a : forall ta a', astep ta a = Some a' -> VisT ta (aenc ta a
 Proof.
   induction a as [tb x t IH|o m q s t IH|o m q s t IH|i u|u|k u
     |k n t IH|k y t IH|k W j n t IH|k y t IH|k y t IH|b k q y t IH|b k q y t IH
-    |m q t IH|m q t IH|o m q s n t IH|o a q s n t IH|o m b s n t IH|o a b s n t IH
-    |w tr t IH|w u];
+    |m q t IH|m q t IH|o m q s n t IH|o a q s n t IH|o m b s n t IH|o a b s n t IH |w tr t IH|w u];
     intros ta a' H; cbn [astep] in H.
   - (* normal level *)
-    destruct (bndb x) eqn:Hb; [ discriminate | ].
-    pose proof (bndb_okg x Hb) as Hok.
+    destruct (bndb x) eqn:Hb; [ discriminate | ]. pose proof (bndb_okg x Hb) as Hok.
     destruct (passes x) eqn:Hp.
     + destruct (astep (negb tb) t) as [t'|] eqn:Ht; [ | discriminate ].
       injection H as <-. cbn [aenc].
@@ -224,11 +220,9 @@ Proof.
     exact (P0E_visit ta o m q s _).
   - destruct ta; [ discriminate | ].
     destruct (13 <? i) eqn:Hi; [ discriminate | ]. apply Nat.ltb_ge in Hi.
-    destruct (u <? wmin i) eqn:Hu; [ discriminate | ]. apply Nat.ltb_ge in Hu.
-    cbn [aenc VisT].
+    destruct (u <? wmin i) eqn:Hu; [ discriminate | ]. apply Nat.ltb_ge in Hu. cbn [aenc VisT].
     replace u with (wmin i + (u - wmin i)) by lia.
-    replace (wmin i + (u - wmin i) - wmin i) with (u - wmin i) by lia.
-    destruct (i =? 13) eqn:E13.
+    replace (wmin i + (u - wmin i) - wmin i) with (u - wmin i) by lia. destruct (i =? 13) eqn:E13.
     + apply Nat.eqb_eq in E13. subst i. injection H as <-. cbn [aenc].
       exact (front_visit_g 13 (u - wmin 13) Hi).
     + injection H as <-. cbn [aenc]. exact (front_visit_g i (u - wmin i) Hi).
@@ -238,8 +232,7 @@ Proof.
     exact (vis_first_g k u).
   - destruct k as [|k]; [ discriminate | ]. injection H as <-. cbn [aenc].
     rewrite (W3_add' n). exact (stepH ta k _).
-  - destruct y as [|[|y]]; try discriminate. injection H as <-. cbn [aenc].
-    exact (stepQ ta k y _).
+  - destruct y as [|[|y]]; try discriminate. injection H as <-. cbn [aenc]. exact (stepQ ta k y _).
   - destruct j as [|[|j]]; try discriminate. injection H as <-. cbn [aenc].
     rewrite (W3_add' n). exact (stepC ta k W j _).
   - injection H as <-. cbn [aenc]. exact (stepP3O ta k y _).
@@ -297,8 +290,7 @@ Proof.
       destruct t as [tb' y t'| | | | | | | | | | | | | | | | | | | |]; try discriminate.
       destruct y as [a q' s|m q' s|m q' r1|m q' r1|a s|m s|a s|m s]; try discriminate.
       injection H as <-. cbn [renc negb aenc]. exact (rII1 q r0 _).
-    + pose proof (bndb_okg x Hb) as Hok.
-      destruct (passes x) eqn:Hp.
+    + pose proof (bndb_okg x Hb) as Hok. destruct (passes x) eqn:Hp.
       * destruct (astep (negb tb) t) as [t'|] eqn:Ht; [ | discriminate ].
         injection H as <-. cbn [renc].
         apply rootG; [ exact Hok | ]. unfold childc. rewrite Hp. exact (astep_sound _ _ _ Ht).
@@ -312,10 +304,8 @@ Proof.
     rewrite y2l_eq in H5. exact H5.
 Qed.
 
-
 (* ================================================================ *)
 (* Part 3a: bounded symbolic simulator, copied verbatim from scratch_gwprec.v (Part 3) *)
-
 
 From Coq Require Import List.
 Import ListNotations.
@@ -415,8 +405,7 @@ Definition sstep_ok (t:nat) (l:side) (c:scfg) : Prop :=
 
 Lemma sstep_sound t l c : sstep_ok t l c.
 Proof.
-  destruct c as [[[q Ls] Rs] d]. unfold sstep_ok.
-  destruct d.
+  destruct c as [[[q Ls] Rs] d]. unfold sstep_ok. destruct d.
   - (* head on the left list *)
     destruct Ls as [|[s|s K] Ls']; cbn [sstep]; [reflexivity | | ].
     + destruct (tm (q, s)) as [[[s' []] q']|] eqn:Ht; cbn.
@@ -425,8 +414,7 @@ Proof.
       * exact Ht.
     + destruct (tm (q, s)) as [[[s' []] q']|] eqn:Ht.
       * destruct (qeqb q' q) eqn:Hq.
-        -- apply qeqb_eq in Hq. subst q'. cbn.
-           rewrite !Str_app_assoc. apply (sweepL q s s' Ht).
+        -- apply qeqb_eq in Hq. subst q'. cbn. rewrite !Str_app_assoc. apply (sweepL q s s' Ht).
         -- destruct K; cbn; [exact I | apply evstep_refl].
       * destruct K; cbn; [exact I | apply evstep_refl].
       * destruct K; cbn; [exact I | apply evstep_refl].
@@ -444,8 +432,7 @@ Proof.
     + destruct (tm (q, s)) as [[[s' []] q']|] eqn:Ht.
       * destruct K; cbn; [exact I | apply evstep_refl].
       * destruct (qeqb q' q) eqn:Hq.
-        -- apply qeqb_eq in Hq. subst q'. cbn.
-           rewrite !Str_app_assoc. apply (sweepR q s s' Ht).
+        -- apply qeqb_eq in Hq. subst q'. cbn. rewrite !Str_app_assoc. apply (sweepR q s s' Ht).
         -- destruct K; cbn; [exact I | apply evstep_refl].
       * destruct K; cbn; [exact I | apply evstep_refl].
 Qed.
@@ -468,8 +455,7 @@ Proof.
   induction f as [|f IH]; intros t l c; cbn; [exact I | ].
   pose proof (sstep_sound t l c) as H. unfold sstep_ok in H.
   destruct (sstep c) as [c'|q Rs| |]; cbn.
-  - pose proof (IH t l c') as H'. unfold srun_ok in *.
-    destruct (srun f c'); try exact I.
+  - pose proof (IH t l c') as H'. unfold srun_ok in *. destruct (srun f c'); try exact I.
     + eapply evstep_trans; eauto.
     + destruct H' as [ch [H1 H2]]. exists ch. split; [eapply evstep_trans; eauto | exact H2].
   - rewrite H. apply evstep_refl.
@@ -516,8 +502,7 @@ Proof.
   generalize (door3 *> R) as R1. intros R1 HV.
   destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; try discriminate;
     destruct ta, tb; cbn [isE body lastrun negb] in *.
-  all: first
-    [ (right; eexists; split;
+  all: first [ (right; eexists; split;
         [ intros l; apply progress_evstep; exact (local_exc l _ false)
         | intros l; cbn [st negb]; unfold door1; cbn [DEL]; hgo HV ])
     | (left; intros l; cbn [st]; unfold door3; cbn [DEL]; hgo HV) ].
@@ -526,10 +511,8 @@ Qed.
 Lemma hP0O ta o m q s X : HaltV o X -> HaltV ta (P0O ta o m q s X).
 Proof.
   intros HV. unfold HaltV in HV. revert HV. unfold P0O, lr0.
-  generalize (door3 *> X) as R1. intros R1 HV.
-  destruct ta, o; cbn [negb] in *.
-  all: first
-    [ (right; eexists; split;
+  generalize (door3 *> X) as R1. intros R1 HV. destruct ta, o; cbn [negb] in *.
+  all: first [ (right; eexists; split;
         [ intros l; apply progress_evstep; cbn [DEL st]; unfold door3; exact (excE_B2 l _)
         | intros l; cbn [st negb]; hgo HV ])
     | (left; intros l; cbn [st]; unfold door3; cbn [DEL]; hgo HV) ].
@@ -597,8 +580,7 @@ Qed.
 Lemma hroot_A tb x R : passes x = true -> HaltV (negb tb) R ->
   forall l, halts tm (l {{A}}> [0] *> DEL false (isE x) *> body x tb (door3 *> R)).
 Proof.
-  intros Hp HV. unfold HaltV in HV. revert HV.
-  generalize (door3 *> R) as R1. intros R1 HV l.
+  intros Hp HV. unfold HaltV in HV. revert HV. generalize (door3 *> R) as R1. intros R1 HV l.
   destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s]; try discriminate;
     destruct tb; cbn [isE body lastrun negb DEL] in *; hgo HV.
 Qed.
@@ -613,11 +595,9 @@ Theorem rhalt_sound r l :
   halts tm (l {{B}}> RD0 *> renc r).
 Proof.
   destruct r as [tb x t| | | | |]; cbn [rhalt]; intros H Hd; try discriminate.
-  apply andb_prop in H. destruct H as [Hp Ht].
-  cbn [renc]. unfold levG.
+  apply andb_prop in H. destruct H as [Hp Ht]. cbn [renc]. unfold levG.
   destruct (Hd ([0] *> DEL false (isE x) *> body x tb (door3 *> aenc (negb tb) t))) as [l' Hl].
-  pose proof (hroot_A tb x _ Hp (ahalt_sound _ _ Ht) l') as HA.
-  apply (halts_evstep _ _ _ HA).
+  pose proof (hroot_A tb x _ Hp (ahalt_sound _ _ Ht) l') as HA. apply (halts_evstep _ _ _ HA).
   eapply evstep_trans; [ apply progress_evstep, rloc | exact Hl ].
 Qed.
 
@@ -774,8 +754,7 @@ Proof.
   induction f as [|f IH]; intros t l c; cbn [srunc]; [ apply evstep_refl | ].
   pose proof (sstep_sound t l c) as H. unfold sstep_ok in H.
   destruct (sstep c) as [c'|q Rs| |]; cbn [srunc_ok].
-  - pose proof (IH t l c') as H'. unfold srunc_ok in *.
-    destruct (srunc f c'); try exact I.
+  - pose proof (IH t l c') as H'. unfold srunc_ok in *. destruct (srunc f c'); try exact I.
     + eapply evstep_trans; eauto.
     + eapply evstep_trans; eauto.
     + destruct H' as [ch [H1 H2]]. exists ch. split; [eapply evstep_trans; eauto | exact H2].
@@ -795,8 +774,7 @@ Proof.
   induction k as [|k IH]; intros t l c; cbn [srunk]; [ apply evstep_refl | ].
   pose proof (srunc_sound f t l c) as H.
   destruct (srunc f c) as [c'|q Rs| |]; cbn [srunc_ok] in H |- *; try exact H.
-  pose proof (IH t l c') as H'. unfold srunc_ok in *.
-  destruct (srunk k f c'); try exact I.
+  pose proof (IH t l c') as H'. unfold srunc_ok in *. destruct (srunk k f c'); try exact I.
   - eapply evstep_trans; eauto.
   - eapply evstep_trans; eauto.
   - destruct H' as [ch [H1 H2]]. exists ch. split; [eapply evstep_trans; eauto | exact H2].
@@ -867,11 +845,9 @@ Proof.
   - destruct (qeqb q F) eqn:Hq; [ | discriminate ]. apply qeqb_eq in Hq. subst q.
     cbn [srunc_ok] in S1. rewrite den0, flat_Cl', Str_app_assoc in S1.
     destruct (Hd (flat 0 Rs *> const 0)) as [l' Hl].
-    pose proof (srunk_sound 50 hfuel 0 l' (A, [], Rs, R)) as S2.
-    fold (orun (A, [], Rs, R)) in S2.
+    pose proof (srunk_sound 50 hfuel 0 l' (A, [], Rs, R)) as S2. fold (orun (A, [], Rs, R)) in S2.
     destruct (orun (A, [], Rs, R)) as [|q' Rs'| |]; try discriminate.
-    + destruct (qeqb q' F); [ | discriminate ].
-      destruct (flat 0 Rs') as [|[] w1]; discriminate.
+    + destruct (qeqb q' F); [ | discriminate ]. destruct (flat 0 Rs') as [|[] w1]; discriminate.
     + cbn [srunc_ok] in S2. rewrite den0 in S2. destruct S2 as [ch [S2 S3]].
       apply (halts_evstep _ _ _ (halted_halts _ _ S3)).
       eapply evstep_trans; [ exact S1 | ]. eapply evstep_trans; [ exact Hl | exact S2 ].
@@ -1056,18 +1032,15 @@ Definition Cf (i:nat * aroot) : state * tape := D (fst i) {{B}}> RD0 *> renc (sn
 Lemma visitR_drv n X Y : visitR X Y ->
   D n {{B}}> RD0 *> X -->+ D (S n) {{B}}> RD0 *> Y.
 Proof.
-  intros [M [H1 H2]].
-  eapply progress_evstep_trans; [ exact (H1 (D n)) | ].
+  intros [M [H1 H2]]. eapply progress_evstep_trans; [ exact (H1 (D n)) | ].
   eapply evstep_trans; [ apply drv1 | ].
   eapply evstep_trans; [ apply progress_evstep, (H2 (D' n)) | apply drv2 ].
 Qed.
 
 Lemma Cf_next n r r' : rres r = ANext r' -> Cf (n, r) -->+ Cf (S n, r').
 Proof.
-  unfold rres. destruct (rhalt r); [ discriminate | ].
-  destruct (rstep r) as [r1|] eqn:E.
-  - intros H. injection H as <-.
-    unfold Cf. cbn [fst snd].
+  unfold rres. destruct (rhalt r); [ discriminate | ]. destruct (rstep r) as [r1|] eqn:E.
+  - intros H. injection H as <-. unfold Cf. cbn [fst snd].
     exact (visitR_drv n _ _ (rstep_sound _ _ E)).
   - destruct (orac (rflat r)) as [w'| |] eqn:Eo; try discriminate.
     intros H. injection H as <-. unfold Cf. cbn [fst snd].
@@ -1099,11 +1072,9 @@ Qed.
 Theorem abs_nonhalt n r :
   (forall k, aorb k r <> AHalt /\ aorb k r <> AGap) -> ~ halts tm (Cf (n, r)).
 Proof.
-  intros H.
-  apply progress_nonhalt_cond with (C := Cf)
+  intros H. apply progress_nonhalt_cond with (C := Cf)
     (P := fun i => forall k, aorb k (snd i) <> AHalt /\ aorb k (snd i) <> AGap).
-  - intros [n0 r0] Hi. cbn [snd] in Hi.
-    destruct (rres r0) as [r1| |] eqn:E.
+  - intros [n0 r0] Hi. cbn [snd] in Hi. destruct (rres r0) as [r1| |] eqn:E.
     + exists (S n0, r1). split; [ exact (Cf_next n0 r0 r1 E) | ].
       intros k. cbn [snd]. specialize (Hi (S k)). cbn [aorb] in Hi. rewrite E in Hi. exact Hi.
     + exfalso. destruct (Hi 0%nat) as [H1 _]. cbn [aorb] in H1. contradiction.
@@ -1131,14 +1102,9 @@ Qed.
 Theorem reduction n r : NoGap r -> (halts tm (Cf (n, r)) <-> exists k, aorb k r = AHalt).
 Proof.
   intros Hg. split.
-  - intros Hh.
-    assert (Hs: forall i, NoGap (snd i) ->
-      match fstep i with
-      | Some i' => Cf i -->+ Cf i' /\ NoGap (snd i')
-      | None => halts tm (Cf i)
-      end).
-    { intros [n0 r0] H0. unfold fstep. cbn [fst snd] in *.
-      destruct (rres r0) as [r1| |] eqn:E.
+  - intros Hh. assert (Hs: forall i, NoGap (snd i) -> match fstep i with
+      | Some i' => Cf i -->+ Cf i' /\ NoGap (snd i') | None => halts tm (Cf i) end).
+    { intros [n0 r0] H0. unfold fstep. cbn [fst snd] in *. destruct (rres r0) as [r1| |] eqn:E.
       - split; [ exact (Cf_next n0 r0 r1 E) | ].
         intros k. specialize (H0 (S k)). cbn [aorb] in H0. rewrite E in H0. exact H0.
       - exact (Cf_halt n0 r0 E).

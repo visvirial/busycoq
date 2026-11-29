@@ -61,10 +61,8 @@ Proof.
   eapply VnTS. { exact (lock_v2 ta o m (1+q) (s+1) _). }
   eapply VnTS. { exact (lock_v3 ta o (1+m) (1+q) (s+1) mx y T). }
   eapply VnTS. { exact (lock_v2 ta o (1+m) q (s+1+1) _). }
-  replace (1+(1+m)) with (2+m) by lia.
-  replace (s+1+1) with (s+2) by lia.
-  replace (mx+1) with (1+mx) by lia.
-  apply VnT0.
+  replace (1+(1+m)) with (2+m) by lia. replace (s+1+1) with (s+2) by lia.
+  replace (mx+1) with (1+mx) by lia. apply VnT0.
 Qed.
 
 (* n-fold lockstep *)
@@ -74,17 +72,13 @@ Theorem lockN ta o n: forall m q s mx y (T:side),
 Proof.
   induction n as [|n IH]; intros m q s mx y T.
   - replace (m+2*0) with m by lia. replace (s+2*0) with s by lia.
-    replace (y+6*0) with y by lia. replace (1+0+mx) with (1+mx) by lia.
-    apply VnT0.
-  - replace (4 * S n) with (4 + 4*n) by lia.
-    replace (2 * S n + q) with (2 + (2*n+q)) by lia.
+    replace (y+6*0) with y by lia. replace (1+0+mx) with (1+mx) by lia. apply VnT0.
+  - replace (4 * S n) with (4 + 4*n) by lia. replace (2 * S n + q) with (2 + (2*n+q)) by lia.
     replace (1 + S n + mx) with (2 + (n+mx)) by lia.
     eapply VnT_trans. { exact (lock4 ta o m (2*n+q) s (n+mx) y T). }
-    replace (1 + (n+mx)) with (1+n+mx) by lia.
-    replace (m + 2 * S n) with ((2+m) + 2*n) by lia.
+    replace (1 + (n+mx)) with (1+n+mx) by lia. replace (m + 2 * S n) with ((2+m) + 2*n) by lia.
     replace (s + 2 * S n) with ((s+2) + 2*n) by lia.
-    replace (y + 6 * S n) with ((y+6) + 6*n) by lia.
-    apply IH.
+    replace (y + 6 * S n) with ((y+6) + 6*n) by lia. apply IH.
 Qed.
 
 (* the same statement in run lengths, with the conserved quantities *)
@@ -100,12 +94,9 @@ Theorem lockN_runs ta o n m q s mx y0 (T:side):
   p' + Q' = p + Q /\ r' + Q' = r + Q /\ 2*x' + Q = 2*x + Q' /\ 3*x' + y' = 3*x + y /\
   Q' mod 4 = Q mod 4.
 Proof.
-  intros p Q r x y p' Q' r' x' y'.
-  split. { exact (lockN ta o n m q s mx y0 T). }
-  subst p Q r x y p' Q' r' x' y'.
-  repeat split; try lia.
-  replace (2 * (2 * n + q) + 6) with ((2*q+6) + n*4) by lia.
-  rewrite Nat.Div0.mod_add. reflexivity.
+  intros p Q r x y p' Q' r' x' y'. split. { exact (lockN ta o n m q s mx y0 T). }
+  subst p Q r x y p' Q' r' x' y'. repeat split; try lia.
+  replace (2 * (2 * n + q) + 6) with ((2*q+6) + n*4) by lia. rewrite Nat.Div0.mod_add. reflexivity.
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -122,10 +113,7 @@ Definition lv (ta:bool) (x:lev) (C:side) : side := enc ta [x] C.
 
 Lemma lv_visit ta x y C C':
   visit [x] = [y] -> okg [x] -> tailc ta [x] C C' -> VisT ta (lv ta x C) (lv ta y C').
-Proof.
-  intros Hv Hok Ht. unfold lv. rewrite <- Hv.
-  exact (visit_gen [x] ta C C' Hok Ht).
-Qed.
+Proof. intros Hv Hok Ht. unfold lv. rewrite <- Hv. exact (visit_gen [x] ta C C' Hok Ht). Qed.
 
 Lemma VnT_one ta X Y : VisT ta X Y -> VnT ta 1 X Y.
 Proof. intros H. eapply VnTS; [ exact H | apply VnT0 ]. Qed.
@@ -147,12 +135,10 @@ Theorem ph1_run ta n: forall a q s C C',
 Proof.
   induction n as [|n IH]; intros a q s C C' HC.
   - inversion HC; subst. replace (a+0) with a by lia. replace (s+0) with s by lia. apply VnT0.
-  - inversion HC as [|n' X Y Z H1 H2]; subst.
-    replace (2 * S n) with (2 + 2*n) by lia.
+  - inversion HC as [|n' X Y Z H1 H2]; subst. replace (2 * S n) with (2 + 2*n) by lia.
     replace (S n + q) with (S (n+q)) by lia.
     eapply VnT_trans. { exact (ph1_step ta a (n+q) s C Y H1). }
-    replace (a + S n) with ((a+1) + n) by lia.
-    replace (s + S n) with ((s+1) + n) by lia.
+    replace (a + S n) with ((a+1) + n) by lia. replace (s + S n) with ((s+1) + n) by lia.
     exact (IH (a+1) q (s+1) Y C' H2).
 Qed.
 
@@ -168,8 +154,7 @@ Proof.
   eapply VnTS. { eapply (lv_visit ta (LO1x (a+1) (s+1)) _ C1 C2); [ reflexivity | exact I | exact H2 ]. }
   eapply VnTS. { eapply (lv_visit ta (LED (a+1+1) (s+1+1)) _ C2 C2); [ reflexivity | exact I | reflexivity ]. }
   eapply VnTS. { eapply (lv_visit ta (LOD (a+1+1) (s+1+1)) _ C2 C2); [ reflexivity | cbn; lia | reflexivity ]. }
-  replace (a+1+1-2) with a by lia. replace (s+1+1) with (s+2) by lia.
-  apply VnT0.
+  replace (a+1+1-2) with a by lia. replace (s+1+1) with (s+2) by lia. apply VnT0.
 Qed.
 
 (* phase II: the child is frozen *)
@@ -181,8 +166,7 @@ Proof.
   - replace (2 * S n) with (2 + 2*n) by lia.
     eapply VnTS. { eapply (lv_visit ta (LE2 (S n + m) q r) _ C C); [ reflexivity | exact I | reflexivity ]. }
     eapply VnTS. { eapply (lv_visit ta (LO2 (S n + m) q r) _ C C); [ reflexivity | cbn; lia | reflexivity ]. }
-    replace (S n + m - 1) with (n+m) by lia.
-    replace (q + 3 * S n) with ((q+3) + 3*n) by lia.
+    replace (S n + m - 1) with (n+m) by lia. replace (q + 3 * S n) with ((q+3) + 3*n) by lia.
     apply IH.
 Qed.
 
@@ -191,26 +175,21 @@ Theorem level_clock ta a q s C C':
   VnT (negb ta) (q+2) C C' ->
   VnT ta (2*a + 4*q + 7) (lv ta (LE1 a q s) C) (lv ta (LO2 0 (1+3*(a+q)) (s+q+2)) C').
 Proof.
-  intros HC.
-  replace (q+2) with (q+1+1) in HC by lia.
+  intros HC. replace (q+2) with (q+1+1) in HC by lia.
   (* split the child chain *)
   assert (Hsplit: forall k n X Z, VnT (negb ta) (n+k) X Z ->
             exists Y, VnT (negb ta) n X Y /\ VnT (negb ta) k Y Z).
   { intros k n. induction n as [|n IH]; intros X Z H.
     - exists X. split; [ apply VnT0 | exact H ].
-    - inversion H as [|n' X' Y Z' H1 H2]; subst.
-      destruct (IH Y Z H2) as [W [HW1 HW2]].
+    - inversion H as [|n' X' Y Z' H1 H2]; subst. destruct (IH Y Z H2) as [W [HW1 HW2]].
       exists W. split; [ eapply VnTS; [ exact H1 | exact HW1 ] | exact HW2 ]. }
   destruct (Hsplit 2 q C C') as [C0 [HA HB]]. { replace (q+2) with (q+1+1) by lia. exact HC. }
-  inversion HB as [|n1 X1 C1 Z1 HB1 HB2]; subst.
-  inversion HB2 as [|n2 X2 C2 Z2 HB3 HB4]; subst.
-  inversion HB4; subst.
-  replace (2*a + 4*q + 7) with (2*q + (6 + (2*(a+q) + 1))) by lia.
+  inversion HB as [|n1 X1 C1 Z1 HB1 HB2]; subst. inversion HB2 as [|n2 X2 C2 Z2 HB3 HB4]; subst.
+  inversion HB4; subst. replace (2*a + 4*q + 7) with (2*q + (6 + (2*(a+q) + 1))) by lia.
   eapply VnT_trans. { pose proof (ph1_run ta q a 0 s C C0 HA) as H1r. rewrite Nat.add_0_r in H1r. exact H1r. }
   eapply VnT_trans. { exact (ph12 ta (a+q) (s+q) C0 C1 C' HB1 HB3). }
   eapply VnT_trans. { pose proof (ph2_run ta (a+q) 0 1 (s+q+2) C') as H2r. rewrite Nat.add_0_r in H2r. exact H2r. }
-  apply VnT_one.
-  replace (s+q+2) with (s+q+2) by lia.
+  apply VnT_one. replace (s+q+2) with (s+q+2) by lia.
   eapply (lv_visit ta (LE2 0 (1+3*(a+q)) (s+q+2)) _ C' C'); [ reflexivity | exact I | reflexivity ].
 Qed.
 
@@ -219,11 +198,7 @@ Qed.
 Fixpoint topQ (k Q0:nat) : nat := match k with O => Q0 | S k' => 3 * topQ k' Q0 + 8 end.
 
 Lemma topQ_closed k Q0 : topQ k Q0 + 4 = 3^k * (Q0 + 4).
-Proof.
-  induction k as [|k IH]; cbn [topQ Nat.pow].
-  - lia.
-  - nia.
-Qed.
+Proof. induction k as [|k IH]; cbn [topQ Nat.pow]. - lia. - nia. Qed.
 
 (* ---------------------------------------------------------------- *)
 (* Target 5: pure arithmetic of the constant-free asymptotic slope maps
@@ -237,13 +212,9 @@ Lemma slope_gen (A B s : Q):
   -4 <= s <= 1 -> (9#2) <= A -> 6*B - 4*A <= -4 -> 16 <= 6*B + A ->
   -4 <= -3 * (2*B + s) / (A + s) <= 1.
 Proof.
-  intros [H1 H2] HA HB1 HB2.
-  assert (Hd: 0 < A + s) by Lqa.lra.
-  assert (Hn: ~ A + s == 0) by Lqa.lra.
-  set (y := -3 * (2*B + s) / (A + s)).
-  assert (Hy: y * (A + s) == -3 * (2*B + s)) by (unfold y; field; exact Hn).
-  clearbody y.
-  split.
+  intros [H1 H2] HA HB1 HB2. assert (Hd: 0 < A + s) by Lqa.lra.
+  assert (Hn: ~ A + s == 0) by Lqa.lra. set (y := -3 * (2*B + s) / (A + s)).
+  assert (Hy: y * (A + s) == -3 * (2*B + s)) by (unfold y; field; exact Hn). clearbody y. split.
   - destruct (Qlt_le_dec y (-4)) as [H|H]; [ exfalso | exact H ].
     assert (Hm: 0 < (-4 - y) * (A + s)) by (apply Qmult_lt_0_compat; Lqa.lra).
     assert (E: (-4 - y) * (A + s) == -4 * (A + s) - y * (A + s)) by ring.
@@ -264,7 +235,6 @@ Lemma slope_F125 (s:Q): -4 <= s <= 1 -> -4 <= -3 * (2*(29#4) + s) / ((25#2) + s)
 Proof. intros H. apply slope_gen; [ exact H | Lqa.lra | Lqa.lra | Lqa.lra ]. Qed.
 
 End LockstepSlopes.
-
 
 (* ================================================================ *)
 (* Dual analysis, track A (merged from scratch_dual_A.v and P2cone.v). *)
@@ -303,8 +273,7 @@ Definition P0AE (ta o:bool) a b s n (R:side) : side :=
 Theorem P0abs_O ta o m b s n (R:side):
   VisT ta (P0AO ta o m (1+b) s (4+n) R) (P0AE ta o (m+1) b (s+6) n R).
 Proof.
-  unfold P0AO, P0AE, lro. replace (1+(m+1)) with (m+2) by lia.
-  replace (2+(1+b)) with (3+b) by lia.
+  unfold P0AO, P0AE, lro. replace (1+(m+1)) with (m+2) by lia. replace (2+(1+b)) with (3+b) by lia.
   destruct ta, o; cbn [VisT]; eexists; split; intros l.
   - exact (local_exc l _ false).
   - exact (p0a_upd1_o l R m b s n).
@@ -337,15 +306,12 @@ Theorem P0abs_run ta o k: forall m b s n (R:side),
 Proof.
   induction k as [|k IH]; intros m b s n R.
   - replace (m+0) with m by lia. replace (s+6*0) with s by lia. apply VnT0.
-  - replace (2 * S k) with (2 + 2*k) by lia.
-    replace (S k + b) with (1 + (k+b)) by lia.
+  - replace (2 * S k) with (2 + 2*k) by lia. replace (S k + b) with (1 + (k+b)) by lia.
     replace (4 * S k + n) with (4 + (4*k+n)) by lia.
     eapply VnT_trans. { exact (P0abs_cycle ta o m (k+b) s (4*k+n) R). }
-    replace (m + S k) with ((m+1)+k) by lia.
-    replace (s + 6 * S k) with ((s+6) + 6*k) by lia.
+    replace (m + S k) with ((m+1)+k) by lia. replace (s + 6 * S k) with ((s+6) + 6*k) by lia.
     apply IH.
 Qed.
-
 
 (* ---------------------------------------------------------------- *)
 (* n-fold runs of the digestion stage loops of the main file, i.e. the stage
@@ -374,8 +340,7 @@ Theorem PUSH0_run ta n: forall k (R:side),
 Proof.
   induction n as [|n IH]; intros k R.
   - cbn. apply VnT0.
-  - replace (S n + k) with (1 + (n+k)) by lia.
-    eapply VnTS. { exact (stepH ta (n+k) R). }
+  - replace (S n + k) with (1 + (n+k)) by lia. eapply VnTS. { exact (stepH ta (n+k) R). }
     replace (W3^^(2 * S n) *> R) with (W3^^(2*n) *> (W3^^2 *> R)).
     + apply IH.
     + rewrite <- Str_app_assoc, <- lpow_add. f_equal. f_equal. lia.
@@ -386,12 +351,10 @@ Theorem POP_run ta n: forall k y (R:side),
 Proof.
   induction n as [|n IH]; intros k y R.
   - replace (k+8*0) with k by lia. apply VnT0.
-  - replace (2 * S n) with (2 + 2*n) by lia.
-    eapply VnTS. { exact (stepP3O ta k (6*S n+y) R). }
+  - replace (2 * S n) with (2 + 2*n) by lia. eapply VnTS. { exact (stepP3O ta k (6*S n+y) R). }
     eapply VnTS. { replace (6 * S n + y) with (6 + (6*n+y)) by lia.
                    exact (stepP3E ta (k+8) (6*n+y) R). }
-    replace (k + 8 * S n) with ((k+8) + 8*n) by lia.
-    apply IH.
+    replace (k + 8 * S n) with ((k+8) + 8*n) by lia. apply IH.
 Qed.
 
 Theorem P4_run ta b n: forall k q y (R:side),
@@ -399,15 +362,12 @@ Theorem P4_run ta b n: forall k q y (R:side),
 Proof.
   induction n as [|n IH]; intros k q y R.
   - replace (k+0) with k by lia. replace (q+9*0) with q by lia. apply VnT0.
-  - replace (2 * S n) with (2 + 2*n) by lia.
-    eapply VnTS. { exact (stepP4O ta b k q (8*S n+y) R). }
+  - replace (2 * S n) with (2 + 2*n) by lia. eapply VnTS. { exact (stepP4O ta b k q (8*S n+y) R). }
     eapply VnTS. { replace (8 * S n + y) with (8 + (8*n+y)) by lia.
                    exact (stepP4E ta b (k+1) (q+9) (8*n+y) R). }
-    replace (k + S n) with ((k+1)+n) by lia.
-    replace (q + 9 * S n) with ((q+9) + 9*n) by lia.
+    replace (k + S n) with ((k+1)+n) by lia. replace (q + 9 * S n) with ((q+9) + 9*n) by lia.
     apply IH.
 Qed.
-
 
 (* ---------------------------------------------------------------- *)
 (* POP_END: the POP loop (P3Of) ends with c = 1..6 [3]s in front of the next
@@ -562,30 +522,14 @@ Lemma exh_upd_v3 (l R1 R2 R3:side) m s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> door1 *> DEL false false *> [1;0] *> W2^^m *> [0] *> W2^^2 *> [0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} door1 *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  unfold door1; cbn [DEL].
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. unfold door1; cbn [DEL]. es. fw H1. es. fw H2. es. Qed.
 
 Lemma exh_upd_v5 (l R1 R2 R3:side) m s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> door1 *> DEL false false *> [1;0] *> W2^^m *> [0] *> [1;0] *> [0] *> [1;0] *> W2^^s *> [1] *> door3 *> R1 -->+
   l <{{F}} door1 *> DEL true true *> W2^^(m+2) *> DEG *> W2^^s *> [1] *> door3 *> R3.
-Proof.
-  intros H1 H2.
-  unfold door1, door3; cbn [DEL].
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. unfold door1, door3; cbn [DEL]. es. fw H1. es. fw H2. es. Qed.
 
 Definition XO1 m s (C:side) : side := DEL true false *> [1;0] *> W2^^m *> [0] *> W2^^2 *> [0] *> W2^^s *> [1] *> door3 *> C.
 Definition XE2 a s (C:side) : side := DEL true true *> W2^^(1+a) *> [0] *> [1;0] *> [0] *> [1;0] *> W2^^s *> [1] *> door3 *> C.
@@ -600,11 +544,9 @@ Qed.
 
 Lemma exh_vb m s (C C1:side): VisT false C C1 -> VisT true (XO1 m s C) (XE2 (m+1) (s+1) C1).
 Proof.
-  intros HC. cbn [VisT] in HC |- *. destruct HC as [M [H1 H2]].
-  eexists. split; intros l.
+  intros HC. cbn [VisT] in HC |- *. destruct HC as [M [H1 H2]]. eexists. split; intros l.
   - unfold XO1. exact (local_exc l _ false).
-  - unfold XE2. replace (1+(m+1)) with (m+2) by lia.
-    rewrite resplit_A.
+  - unfold XE2. replace (1+(m+1)) with (m+2) by lia. rewrite resplit_A.
     exact (exh_upd_v3 l _ _ _ m s H1 H2).
 Qed.
 
@@ -621,8 +563,7 @@ Lemma exh_vd m s (C C2 C3:side):
 Proof.
   intros H1 H2. cbn [VisT]. eexists. split; intros l.
   - unfold XO2. exact (local_exc l _ false).
-  - unfold XPD. replace (1+(m+1)) with (m+2) by lia.
-    exact (exh_upd_v5 l _ _ _ m s H1 H2).
+  - unfold XPD. replace (1+(m+1)) with (m+2) by lia. exact (exh_upd_v5 l _ _ _ m s H1 H2).
 Qed.
 
 (* the whole exhaustion: 4 visits from the stuck lockstep form P0E m 0 s to an
@@ -634,13 +575,11 @@ Theorem P0_exhaust m s (C C1 C2 C3:side):
   (forall l, l {{B}}> C2 -->+ l <{{F}} C3) ->
   VnT true 4 (P0E true false m 0 s C) (XPD (m+3) (s+1) C3).
 Proof.
-  intros HC H1 H2.
-  eapply VnTS. { exact (exh_va m s C). }
+  intros HC H1 H2. eapply VnTS. { exact (exh_va m s C). }
   eapply VnTS. { exact (exh_vb (1+m) s C C1 HC). }
   eapply VnTS. { exact (exh_vc (1+m+1) (s+1) C1). }
   eapply VnTS. { exact (exh_vd (1+m+1) (s+1) C1 C2 C3 H1 H2). }
-  replace (1+m+1+1) with (m+3) by lia.
-  apply VnT0.
+  replace (1+m+1+1) with (m+3) by lia. apply VnT0.
 Qed.
 
 (* The two B excursions of the junk child (B-type final junk in h5 phase,
@@ -658,11 +597,9 @@ Lemma junkB2 (l T:side) k u a b:
   l <{{F}} DEL true true *> [1;0] *> W2^^k *> [0] *> W2^^(u+a+3) *> [0] *> W2^^b *> [0;1;0] *> W3^^2 *> [1;0] *> [0] *> T.
 Proof. cbn [DEL]. es. Qed.
 
-
 Lemma pow10_2 n: [1;0]^^(2*n) = W2^^n.
 Proof.
-  induction n as [|n IH]; [ reflexivity | ].
-  replace (2 * S n) with (S (S (2*n))) by lia.
+  induction n as [|n IH]; [ reflexivity | ]. replace (2 * S n) with (S (S (2*n))) by lia.
   cbn [lpow]. rewrite IH. reflexivity.
 Qed.
 
@@ -680,8 +617,7 @@ Proof.
   - exact (stepP2rE false mx (2*w+1) (finTail a b T)).
   - intros l. unfold P2rOf. exact (junkB1 l _ mx (2*w+1)).
   - intros l. replace (2*w+1+7) with (2*(w+4)) by lia. rewrite pow10_2.
-    unfold finTail. replace (w+a+7) with ((w+4)+a+3) by lia.
-    exact (junkB2 l T (mx+1) (w+4) a b).
+    unfold finTail. replace (w+a+7) with ((w+4)+a+3) by lia. exact (junkB2 l T (mx+1) (w+4) a b).
 Qed.
 
 (* POP from its E form down to the exit: the full POP + POP_END formula.
@@ -692,20 +628,17 @@ Theorem POP_runE ta n: forall k y (R:side),
 Proof.
   induction n as [|n IH]; intros k y R.
   - replace (k+8*0) with k by lia. apply VnT0.
-  - replace (2 * S n) with (2 + 2*n) by lia.
-    replace (6 * S n + y) with (6 + (6*n+y)) by lia.
+  - replace (2 * S n) with (2 + 2*n) by lia. replace (6 * S n + y) with (6 + (6*n+y)) by lia.
     eapply VnTS. { exact (stepP3E ta k (6*n+y) R). }
     eapply VnTS. { exact (stepP3O ta k (6*n+y) R). }
-    replace (k + 8 * S n) with ((k+8) + 8*n) by lia.
-    apply IH.
+    replace (k + 8 * S n) with ((k+8) + 8*n) by lia. apply IH.
 Qed.
 
 Theorem POP_full_1 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+0) ([1;1;0] *> W3^^(6+x) *> R))
                  (DEL ta true *> W2^^(k+8*n+3) *> [0] *> W2^^7 *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 0 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 0 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_1 ta (k+8*n) x R). }
   apply VnT0.
@@ -715,8 +648,7 @@ Theorem POP_full_2 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+1) ([1;1;0] *> W3^^(2+x) *> R))
                  (DEL ta true *> [1;0] *> W2^^(k+8*n+3) *> MID *> [1;0]^^4 *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 1 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 1 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_2 ta (k+8*n) x R). }
   apply VnT0.
@@ -726,8 +658,7 @@ Theorem POP_full_3 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+2) ([1;1;0] *> W3^^(2+x) *> R))
                  (DEL ta true *> W2^^(k+8*n+6) *> [0] *> W2^^2 *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 2 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 2 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_3 ta (k+8*n) x R). }
   apply VnT0.
@@ -737,8 +668,7 @@ Theorem POP_full_4 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+3) ([1;1;0] *> W3^^(1+x) *> R))
                  (DEL ta true *> W2^^(k+8*n+7) *> [0] *> W2 *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 3 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 3 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_4 ta (k+8*n) x R). }
   apply VnT0.
@@ -748,8 +678,7 @@ Theorem POP_full_5 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+4) ([1;1;0] *> W3^^x *> R))
                  (DEL ta true *> W2^^(k+8*n+8) *> [0] *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 4 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 4 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_5 ta (k+8*n) x R). }
   apply VnT0.
@@ -759,8 +688,7 @@ Theorem POP_full_6 ta n k x (R:side):
   VnT ta (2*n+2) (P3Ef ta k (6*n+5) ([1;1;0] *> W3^^x *> R))
                  (DEL ta true *> [1;0] *> W2^^(k+8*n+8) *> [1;1;0] *> W3^^x *> R).
 Proof.
-  replace (2*n+2) with (2*n+2) by lia.
-  eapply VnT_trans. { exact (POP_runE ta n k 5 _). }
+  replace (2*n+2) with (2*n+2) by lia. eapply VnT_trans. { exact (POP_runE ta n k 5 _). }
   eapply VnTS. { unfold P3Ef. exact (digE_T ta _). }
   eapply VnTS. { replace (k+8*n) with (k+8*n) by lia. exact (POPEND_6 ta (k+8*n) x R). }
   apply VnT0.
@@ -793,8 +721,7 @@ Theorem POP_full_0 ta n k x (R:side):
   VnT ta (2*n+4) (P3Ef ta k (6*n+5) ([1;1;0] *> W3^^(7+x) *> R))
                  (DEL ta true *> W2^^(k+8*n+10) *> [0] *> W2^^8 *> W3^^x *> R).
 Proof.
-  replace (2*n+4) with ((2*n+2)+2) by lia.
-  replace (k+8*n+10) with ((k+8*n+8)+2) by lia.
+  replace (2*n+4) with ((2*n+2)+2) by lia. replace (k+8*n+10) with ((k+8*n+8)+2) by lia.
   eapply VnT_trans. { exact (POP_full_6 ta n k (7+x) R). }
   eapply VnTS. { exact (digE_T ta _). }
   eapply VnTS. { exact (POPEND_0 ta (k+8*n+8) x R). }

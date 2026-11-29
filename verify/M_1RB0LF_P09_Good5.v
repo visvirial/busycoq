@@ -81,11 +81,7 @@ Lemma rII5_A (l Y0 Y1 Y2:side) q r0:
   (forall l, l {{B}}> Y1 -->+ l <{{F}} Y2) ->
   l {{A}}> [0] *> DEL false false *> [1;0] *> [0] *> [1;0] *> W2^^(q+7) *> [0] *> [1;0] *> W2^^(r0+2) *> Y0 -->+
   l <{{F}} [0] *> DEL true true *> W2^^2 *> [0] *> [1;0] *> W2^^(q+6) *> MID2 *> W2^^(r0+2) *> Y2.
-Proof.
-  intros HA HB.
-  replace (q+7) with (1+(q+6)) by lia.
-  cbn [DEL]. es. fw HA. es. fw HB. es.
-Qed.
+Proof. intros HA HB. replace (q+7) with (1+(q+6)) by lia. cbn [DEL]. es. fw HA. es. fw HB. es. Qed.
 
 Lemma lr_eq r0 (Y:side): W2^^(r0+2) *> Y = W2^^r0 *> [1] *> door3 *> Y.
 Proof. unfold door3. rewrite !lpow_add, !Str_app_assoc. reflexivity. Qed.
@@ -99,8 +95,7 @@ Proof.
   intros HA HB. eexists. split.
   - intros l. unfold X4f. exact (rloc l _ false).
   - intros l. unfold levG. cbn [isE body lastrun].
-    replace (1+(q+5)) with (q+6) by lia. rewrite <- lr_eq.
-    exact (rII5_A l _ _ _ q r0 HA HB).
+    replace (1+(q+5)) with (q+6) by lia. rewrite <- lr_eq. exact (rII5_A l _ _ _ q r0 HA HB).
 Qed.
 
 (* the four normal A-type child states: child responses (Rule-14 HA/HB lemmas) *)
@@ -112,11 +107,7 @@ Lemma ch_EP2 m q' (R:side):
              l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;1;0] *> W2^^(2+m) *> MID *> [1;0] *> W2^^q' *> MID *> R) /\
   (forall l, l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;1;0] *> W2^^(2+m) *> MID *> [1;0] *> W2^^q' *> MID *> R -->+
              l <{{F}} Y2EP2 m q' R).
-Proof.
-  split; intros l.
-  - exact (R14_excE1 l _).
-  - unfold Y2EP2. exact (HB_EP2 l _ m).
-Qed.
+Proof. split; intros l. - exact (R14_excE1 l _). - unfold Y2EP2. exact (HB_EP2 l _ m). Qed.
 
 Lemma Y2EP2_H m q' (R:side):
   Y2EP2 m q' R = Hform true 1 (W2^^(m+1) *> [0;1;0;1;1;1;0;1;1;1;0;1;1;1;0] *> [1;0] *> W2^^q' *> MID *> R).
@@ -228,8 +219,7 @@ Theorem stageA_E ta o a q s n (R:side):
   VisT ta (SAE ta o a (1+q) s n R) (SAO ta o a q s n R).
 Proof.
   unfold SAO, SAE. change (W2^^(1+a)) with ([1;0] ++ ([1;0] ++ W2^^a)).
-  replace (1+(1+q)) with (2+q) by lia.
-  rewrite !Str_app_assoc. exact (digE_T ta _).
+  replace (1+(1+q)) with (2+q) by lia. rewrite !Str_app_assoc. exact (digE_T ta _).
 Qed.
 
 (* the stage-A loop: two visits, stack -4, q -1 (pairs), s +6 (pairs) *)
@@ -361,9 +351,7 @@ Definition StkR5 (X:side) : Prop :=
   exists tb x R, X = levG true tb x R /\ (bnd5 tb x R \/ (passes x = true /\ Stk4 (negb tb) R)).
 
 Lemma bnd5_bnd tb x R: bnd5 tb x R -> bnd x.
-Proof.
-  destruct x as [a q s|m q s|m q r|[|m] q [|r]|a s|m s|a s|m s]; cbn; tauto.
-Qed.
+Proof. destruct x as [a q s|m q s|m q r|[|m] q [|r]|a s|m s|a s|m s]; cbn; tauto. Qed.
 
 Lemma StkR5_StkR4 X: StkR5 X -> StkR4 X.
 Proof.
@@ -380,8 +368,7 @@ Proof. intros H. left. exact H. Qed.
 Theorem Main5 X: Good5 X -> (exists Y, visitR X Y /\ Good5 Y) \/ StkR5 X.
 Proof.
   intros [HG|HR].
-  - destruct HG as [tb [x [R [-> HT]]]].
-    destruct (bnd_dec x) as [Hb|Hok].
+  - destruct HG as [tb [x [R [-> HT]]]]. destruct (bnd_dec x) as [Hb|Hok].
     + destruct x as [a q s|m q s|m q r|[|m] q [|r]|a s|m s|a s|m s]; cbn in Hb;
         try contradiction; try lia.
       * right. exists tb, (LO2 0 q 0), R. split; [reflexivity | left; exact I].

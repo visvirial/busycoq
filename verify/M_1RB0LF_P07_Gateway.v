@@ -38,8 +38,7 @@ Ltac argw P G :=
   first [ solve [finish] | es ].
 
 (* entry B, arrival A 010 (K_A), exit A; seen with t in [1]; all arrivals (state w3 / last step) A010/E1 *)
-Lemma ar_B_101_pre (l:side) t:
-  l {{B}}> [1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_101_pre (l:side) t: l {{B}}> [1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -48,19 +47,15 @@ Lemma ar_B_101 (l:side) t:
   l <{{A}} [1;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_101_pre l t) (gw_A_010 l). Qed.
 
-Lemma ar_B_101_t1 (l:side):
-  l {{B}}> [1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_101_t1 (l:side): l {{B}}> [1;0;1;0;1] *> const 0 -->+
   l <{{A}} [1;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_101_t2 (l:side):
-  l {{B}}> [1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_101_t2 (l:side): l {{B}}> [1;0;1;0;1;1] *> const 0 -->+
   l <{{A}} [1;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 110 (K_A), exit A; seen with t in [2]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_B_101001_pre (l:side) t:
-  l {{B}}> [1;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_101001_pre (l:side) t: l {{B}}> [1;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;1;0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -69,19 +64,15 @@ Lemma ar_B_101001 (l:side) t:
   l <{{A}} [1;0;1;0;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_101001_pre l t) (gw_A_110 (l <* <[0;1;0])). Qed.
 
-Lemma ar_B_101001_t1 (l:side):
-  l {{B}}> [1;0;1;0;0;1;0;1] *> const 0 -->+
+Lemma ar_B_101001_t1 (l:side): l {{B}}> [1;0;1;0;0;1;0;1] *> const 0 -->+
   l <{{A}} [1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_101001_t2 (l:side):
-  l {{B}}> [1;0;1;0;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_101001_t2 (l:side): l {{B}}> [1;0;1;0;0;1;0;1;1] *> const 0 -->+
   l <{{A}} [1;0;1;0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival A 010 (K_A), exit F; seen with t in [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14, 17, 18, 21, 22]; all arrivals (state w3 / last step) A010/E1 D000/D1 A110/E1 *)
-Lemma ar_A_00101101_pre (l:side) t:
-  l {{A}}> [0;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_00101101_pre (l:side) t: l {{A}}> [0;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;1;0;1;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -90,19 +81,15 @@ Lemma ar_A_00101101 (l:side) t:
   l <{{F}} [0;0;1;0;1;0;0;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_A_00101101_pre l t) (gw_A_010 (l <* <[1;1;0;1;0])). Qed.
 
-Lemma ar_A_00101101_t1 (l:side):
-  l {{A}}> [0;0;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_A_00101101_t1 (l:side): l {{A}}> [0;0;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_00101101_t2 (l:side):
-  l {{A}}> [0;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_A_00101101_t2 (l:side): l {{A}}> [0;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 010 (K_A), exit F; seen with t in [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 17, 18, 21, 22]; all arrivals (state w3 / last step) A010/E1 D000/D1 A110/E1 *)
-Lemma ar_B_0101101_pre (l:side) t:
-  l {{B}}> [0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_0101101_pre (l:side) t: l {{B}}> [0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -111,19 +98,15 @@ Lemma ar_B_0101101 (l:side) t:
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_0101101_pre l t) (gw_A_010 (l <* <[1;0;1;0])). Qed.
 
-Lemma ar_B_0101101_t1 (l:side):
-  l {{B}}> [0;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_0101101_t1 (l:side): l {{B}}> [0;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_0101101_t2 (l:side):
-  l {{B}}> [0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_0101101_t2 (l:side): l {{B}}> [0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival A 010 (K_A), exit F; seen with t in [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 14, 15, 17, 18, 21, 22]; all arrivals (state w3 / last step) A010/E1 D000/D1 A110/E1 *)
-Lemma ar_A_01101_pre (l:side) t:
-  l {{A}}> [0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_01101_pre (l:side) t: l {{A}}> [0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -132,19 +115,15 @@ Lemma ar_A_01101 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_A_01101_pre l t) (gw_A_010 (l <* <[1;0])). Qed.
 
-Lemma ar_A_01101_t1 (l:side):
-  l {{A}}> [0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_A_01101_t1 (l:side): l {{A}}> [0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_01101_t2 (l:side):
-  l {{A}}> [0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_A_01101_t2 (l:side): l {{A}}> [0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 110 (K_A), exit F; seen with t in [1, 2, 3, 4, 5, 6, 7, 8, 9, 16, 18, 19, 20, 23]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_B_010101001_pre (l:side) t:
-  l {{B}}> [0;1;0;1;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010101001_pre (l:side) t: l {{B}}> [0;1;0;1;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -153,19 +132,15 @@ Lemma ar_B_010101001 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_010101001_pre l t) (gw_A_110 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_B_010101001_t1 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;0;1;0;1] *> const 0 -->+
+Lemma ar_B_010101001_t1 (l:side): l {{B}}> [0;1;0;1;0;1;0;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010101001_t2 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_010101001_t2 (l:side): l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 100 (K_B1), exit F; seen with t in [5, 6, 7, 20, 24]; all arrivals (state w3 / last step) B100/B1 *)
-Lemma ar_B_01001011_pre (l:side) t:
-  l {{B}}> [0;1;0;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01001011_pre (l:side) t: l {{B}}> [0;1;0;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;1;0;1;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -174,19 +149,15 @@ Lemma ar_B_01001011 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
 Proof. argw (ar_B_01001011_pre l t) (gw_B_100 (l <* <[1;0;1;1;0])). Qed.
 
-Lemma ar_B_01001011_t1 (l:side):
-  l {{B}}> [0;1;0;0;1;0;1;1;0;1] *> const 0 -->+
+Lemma ar_B_01001011_t1 (l:side): l {{B}}> [0;1;0;0;1;0;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;0;1;0;0;1;0;1;1;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01001011_t2 (l:side):
-  l {{B}}> [0;1;0;0;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01001011_t2 (l:side): l {{B}}> [0;1;0;0;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 110 (K_A), exit F; seen with t in [4, 5, 19, 20, 23]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_B_01001001_pre (l:side) t:
-  l {{B}}> [0;1;0;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01001001_pre (l:side) t: l {{B}}> [0;1;0;0;1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;1;0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -195,19 +166,15 @@ Lemma ar_B_01001001 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_01001001_pre l t) (gw_A_110 (l <* <[1;0;1;1;0])). Qed.
 
-Lemma ar_B_01001001_t1 (l:side):
-  l {{B}}> [0;1;0;0;1;0;0;1;0;1] *> const 0 -->+
+Lemma ar_B_01001001_t1 (l:side): l {{B}}> [0;1;0;0;1;0;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01001001_t2 (l:side):
-  l {{B}}> [0;1;0;0;1;0;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01001001_t2 (l:side): l {{B}}> [0;1;0;0;1;0;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 010 (K_A), exit F; seen with t in [5, 6, 20, 24]; all arrivals (state w3 / last step) A010/E1 *)
-Lemma ar_B_010111101_pre (l:side) t:
-  l {{B}}> [0;1;0;1;1;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010111101_pre (l:side) t: l {{B}}> [0;1;0;1;1;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;0;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -216,19 +183,15 @@ Lemma ar_B_010111101 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;1;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_010111101_pre l t) (gw_A_010 (l <* <[1;0;1;0;0;0])). Qed.
 
-Lemma ar_B_010111101_t1 (l:side):
-  l {{B}}> [0;1;0;1;1;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_010111101_t1 (l:side): l {{B}}> [0;1;0;1;1;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;1;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010111101_t2 (l:side):
-  l {{B}}> [0;1;0;1;1;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_010111101_t2 (l:side): l {{B}}> [0;1;0;1;1;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;1;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 010 (K_B1), exit F; seen with t in [1, 4, 5, 6, 7]; all arrivals (state w3 / last step) B010/B1 *)
-Lemma ar_B_01010101_pre (l:side) t:
-  l {{B}}> [0;1;0;1;0;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01010101_pre (l:side) t: l {{B}}> [0;1;0;1;0;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -237,19 +200,15 @@ Lemma ar_B_01010101 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_B_01010101_pre l t) (gw_B_010 (l <* <[1;0;1;0;1])). Qed.
 
-Lemma ar_B_01010101_t1 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_01010101_t1 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01010101_t2 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01010101_t2 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival A 010 (K_A), exit F; seen with t in [1, 2, 3, 5, 7, 17]; all arrivals (state w3 / last step) A010/E1 *)
-Lemma ar_A_01010101_pre (l:side) t:
-  l {{A}}> [0;1;0;1;0;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_01010101_pre (l:side) t: l {{A}}> [0;1;0;1;0;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -258,19 +217,15 @@ Lemma ar_A_01010101 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_A_01010101_pre l t) (gw_A_010 (l <* <[1;0;1;0;1])). Qed.
 
-Lemma ar_A_01010101_t1 (l:side):
-  l {{A}}> [0;1;0;1;0;1;0;1;0;1] *> const 0 -->+
+Lemma ar_A_01010101_t1 (l:side): l {{A}}> [0;1;0;1;0;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_01010101_t2 (l:side):
-  l {{A}}> [0;1;0;1;0;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_A_01010101_t2 (l:side): l {{A}}> [0;1;0;1;0;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 101 (K_B0), exit F; seen with t in [1, 2, 3, 4, 5, 7, 8, 9, 10, 19]; all arrivals (state w3 / last step) B101/A0 *)
-Lemma ar_B_010111011_pre (l:side) t:
-  l {{B}}> [0;1;0;1;1;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010111011_pre (l:side) t: l {{B}}> [0;1;0;1;1;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0;1] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -279,19 +234,15 @@ Lemma ar_B_010111011 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_B_010111011_pre l t) (gw_B_101 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_B_010111011_t1 (l:side):
-  l {{B}}> [0;1;0;1;1;1;0;1;1;0;1] *> const 0 -->+
+Lemma ar_B_010111011_t1 (l:side): l {{B}}> [0;1;0;1;1;1;0;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010111011_t2 (l:side):
-  l {{B}}> [0;1;0;1;1;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_010111011_t2 (l:side): l {{B}}> [0;1;0;1;1;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 000 (K_B1), exit F; seen with t in [1, 2, 3, 4, 6, 7, 8, 17, 18]; all arrivals (state w3 / last step) B000/B1 *)
-Lemma ar_B_010010111_pre (l:side) t:
-  l {{B}}> [0;1;0;0;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010010111_pre (l:side) t: l {{B}}> [0;1;0;0;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;1;0;1;0;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -300,19 +251,15 @@ Lemma ar_B_010010111 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;1;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
 Proof. argw (ar_B_010010111_pre l t) (gw_B_000 (l <* <[1;0;1;1;0;1])). Qed.
 
-Lemma ar_B_010010111_t1 (l:side):
-  l {{B}}> [0;1;0;0;1;0;1;1;1;0;1] *> const 0 -->+
+Lemma ar_B_010010111_t1 (l:side): l {{B}}> [0;1;0;0;1;0;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;0;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010010111_t2 (l:side):
-  l {{B}}> [0;1;0;0;1;0;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_010010111_t2 (l:side): l {{B}}> [0;1;0;0;1;0;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 000 (K_B1), exit F; seen with t in [2, 7, 21, 25]; all arrivals (state w3 / last step) B000/B1 *)
-Lemma ar_A_01010111_pre (l:side) t:
-  l {{A}}> [0;1;0;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_01010111_pre (l:side) t: l {{A}}> [0;1;0;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -321,19 +268,15 @@ Lemma ar_A_01010111 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
 Proof. argw (ar_A_01010111_pre l t) (gw_B_000 (l <* <[1;0;1;0;1])). Qed.
 
-Lemma ar_A_01010111_t1 (l:side):
-  l {{A}}> [0;1;0;1;0;1;1;1;0;1] *> const 0 -->+
+Lemma ar_A_01010111_t1 (l:side): l {{A}}> [0;1;0;1;0;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_01010111_t2 (l:side):
-  l {{A}}> [0;1;0;1;0;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_A_01010111_t2 (l:side): l {{A}}> [0;1;0;1;0;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival A 110 (K_A), exit F; seen with t in [2, 3, 10, 13]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_A_011101101_pre (l:side) t:
-  l {{A}}> [0;1;1;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_011101101_pre (l:side) t: l {{A}}> [0;1;1;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -342,19 +285,15 @@ Lemma ar_A_011101101 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_A_011101101_pre l t) (gw_A_110 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_A_011101101_t1 (l:side):
-  l {{A}}> [0;1;1;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_A_011101101_t1 (l:side): l {{A}}> [0;1;1;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_011101101_t2 (l:side):
-  l {{A}}> [0;1;1;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_A_011101101_t2 (l:side): l {{A}}> [0;1;1;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 100 (K_B1), exit F; seen with t in [6]; all arrivals (state w3 / last step) B100/B1 A110/E1 *)
-Lemma ar_A_011101011_pre (l:side) t:
-  l {{A}}> [0;1;1;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_011101011_pre (l:side) t: l {{A}}> [0;1;1;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;0;0;1;0;1;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -363,19 +302,15 @@ Lemma ar_A_011101011 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0;0;1;0] *> [1]^^(t+3) *> const 0.
 Proof. argw (ar_A_011101011_pre l t) (gw_B_100 (l <* <[1;0;0;0;1;0])). Qed.
 
-Lemma ar_A_011101011_t1 (l:side):
-  l {{A}}> [0;1;1;1;0;1;0;1;1;0;1] *> const 0 -->+
+Lemma ar_A_011101011_t1 (l:side): l {{A}}> [0;1;1;1;0;1;0;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;1;1;0;0;1;0;1;1;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_011101011_t2 (l:side):
-  l {{A}}> [0;1;1;1;0;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_A_011101011_t2 (l:side): l {{A}}> [0;1;1;1;0;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 101 (K_B0), exit F; seen with t in [10]; all arrivals (state w3 / last step) B101/A0 *)
-Lemma ar_A_010101010_pre (l:side) t:
-  l {{A}}> [0;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_010101010_pre (l:side) t: l {{A}}> [0;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0;1] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -384,19 +319,15 @@ Lemma ar_A_010101010 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_A_010101010_pre l t) (gw_B_101 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_A_010101010_t1 (l:side):
-  l {{A}}> [0;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
+Lemma ar_A_010101010_t1 (l:side): l {{A}}> [0;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_010101010_t2 (l:side):
-  l {{A}}> [0;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
+Lemma ar_A_010101010_t2 (l:side): l {{A}}> [0;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 100 (K_B1), exit F; seen with t in [6]; all arrivals (state w3 / last step) B100/B1 A110/E1 *)
-Lemma ar_A_01101011_pre (l:side) t:
-  l {{A}}> [0;1;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_01101011_pre (l:side) t: l {{A}}> [0;1;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;0;1;0;1;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -405,14 +336,12 @@ Lemma ar_A_01101011 (l:side) t:
   l <{{F}} [0;0;1;0;1;0;0;1;0;0;0;1;0] *> [1]^^(t+3) *> const 0.
 Proof. argw (ar_A_01101011_pre l t) (gw_B_100 (l <* <[1;0;0;1;0])). Qed.
 
-Lemma ar_A_01101011_t2 (l:side):
-  l {{A}}> [0;1;1;0;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_A_01101011_t2 (l:side): l {{A}}> [0;1;1;0;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 101 (K_B0), exit F; seen with t in [6]; all arrivals (state w3 / last step) B101/A0 *)
-Lemma ar_B_01011011_pre (l:side) t:
-  l {{B}}> [0;1;0;1;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01011011_pre (l:side) t: l {{B}}> [0;1;0;1;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;1;0;1;0;1] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -421,19 +350,15 @@ Lemma ar_B_01011011 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;1;0;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_B_01011011_pre l t) (gw_B_101 (l <* <[1;0;1;1;0])). Qed.
 
-Lemma ar_B_01011011_t1 (l:side):
-  l {{B}}> [0;1;0;1;1;0;1;1;0;1] *> const 0 -->+
+Lemma ar_B_01011011_t1 (l:side): l {{B}}> [0;1;0;1;1;0;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;0;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01011011_t2 (l:side):
-  l {{B}}> [0;1;0;1;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01011011_t2 (l:side): l {{B}}> [0;1;0;1;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;0;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 010 (K_B1), exit F; seen with t in [3, 7]; all arrivals (state w3 / last step) B010/B1 *)
-Lemma ar_A_01110111_pre (l:side) t:
-  l {{A}}> [0;1;1;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_01110111_pre (l:side) t: l {{A}}> [0;1;1;1;0;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -442,35 +367,26 @@ Lemma ar_A_01110111 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_A_01110111_pre l t) (gw_B_010 (l <* <[1;0;1;0;1])). Qed.
 
-Lemma ar_A_01110111_t1 (l:side):
-  l {{A}}> [0;1;1;1;0;1;1;1;0;1] *> const 0 -->+
+Lemma ar_A_01110111_t1 (l:side): l {{A}}> [0;1;1;1;0;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_01110111_t2 (l:side):
-  l {{A}}> [0;1;1;1;0;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_A_01110111_t2 (l:side): l {{A}}> [0;1;1;1;0;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 0 (K_B1), exit A; seen with t in [1]; all arrivals (state w3 / last step) B0/B1 *)
-Lemma ar_B_1 (l:side) t:
-  l {{B}}> [1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_1 (l:side) t: l {{B}}> [1;0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. es. Qed.
-
-Lemma ar_B_1_t1 (l:side):
-  l {{B}}> [1;0;1] *> const 0 -->+
+Lemma ar_B_1_t1 (l:side): l {{B}}> [1;0;1] *> const 0 -->+
   l <{{A}} [1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_1_t2 (l:side):
-  l {{B}}> [1;0;1;1] *> const 0 -->+
+Lemma ar_B_1_t2 (l:side): l {{B}}> [1;0;1;1] *> const 0 -->+
   l <{{A}} [1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry E, arrival A 110 (K_A), exit A; seen with t in [1]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_E_1001_pre (l:side) t:
-  l {{E}}> [1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_E_1001_pre (l:side) t: l {{E}}> [1;0;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -479,19 +395,15 @@ Lemma ar_E_1001 (l:side) t:
   l <{{A}} [1;0;0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_E_1001_pre l t) (gw_A_110 (l <* <[0])). Qed.
 
-Lemma ar_E_1001_t1 (l:side):
-  l {{E}}> [1;0;0;1;0;1] *> const 0 -->+
+Lemma ar_E_1001_t1 (l:side): l {{E}}> [1;0;0;1;0;1] *> const 0 -->+
   l <{{A}} [1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_E_1001_t2 (l:side):
-  l {{E}}> [1;0;0;1;0;1;1] *> const 0 -->+
+Lemma ar_E_1001_t2 (l:side): l {{E}}> [1;0;0;1;0;1;1] *> const 0 -->+
   l <{{A}} [1;0;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 010 (K_B1), exit F; seen with t in [1]; all arrivals (state w3 / last step) B010/B1 B010/B1 *)
-Lemma ar_B_11110111_pre (l:side) t:
-  l {{B}}> [1;1;1;1;0;1;1;1;0] *> [1]^^(5+t) *> const 0 -->+
+Lemma ar_B_11110111_pre (l:side) t: l {{B}}> [1;1;1;1;0;1;1;1;0] *> [1]^^(5+t) *> const 0 -->+
   l <* <[0;0;1;0;1;0;1;0] {{B}}> [0] *> [1]^^(t+5) *> const 0.
 Proof. es. Qed.
 
@@ -500,29 +412,21 @@ Lemma ar_B_11110111 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
 Proof. argw (ar_B_11110111_pre l t) (gw_B_010 (l <* <[0;0;1;0;1])). Qed.
 
-Lemma ar_B_11110111_t1 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;1;0;1] *> const 0 -->+
+Lemma ar_B_11110111_t1 (l:side): l {{B}}> [1;1;1;1;0;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_11110111_t2 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_11110111_t2 (l:side): l {{B}}> [1;1;1;1;0;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_11110111_t3 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;1;0;1;1;1] *> const 0 -->+
+Lemma ar_B_11110111_t3 (l:side): l {{B}}> [1;1;1;1;0;1;1;1;0;1;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_11110111_t4 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;1;0;1;1;1;1] *> const 0 -->+
+Lemma ar_B_11110111_t4 (l:side): l {{B}}> [1;1;1;1;0;1;1;1;0;1;1;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 101 (K_B0), exit F; seen with t in [1]; all arrivals (state w3 / last step) B101/A0 A110/E1 *)
-Lemma ar_B_110101010_pre (l:side) t:
-  l {{B}}> [1;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_110101010_pre (l:side) t: l {{B}}> [1;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;0;1;0;1;0;1;0;1] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -531,19 +435,15 @@ Lemma ar_B_110101010 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0] *> [1]^^(t+2) *> const 0.
 Proof. argw (ar_B_110101010_pre l t) (gw_B_101 (l <* <[0;0;1;0;1;0])). Qed.
 
-Lemma ar_B_110101010_t1 (l:side):
-  l {{B}}> [1;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
+Lemma ar_B_110101010_t1 (l:side): l {{B}}> [1;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_110101010_t2 (l:side):
-  l {{B}}> [1;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
+Lemma ar_B_110101010_t2 (l:side): l {{B}}> [1;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 110 (K_A), exit F; seen with t in [1]; all arrivals (state w3 / last step) A110/E1 *)
-Lemma ar_B_111101101_pre (l:side) t:
-  l {{B}}> [1;1;1;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_111101101_pre (l:side) t: l {{B}}> [1;1;1;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;0;1;0;1;0;1;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -552,19 +452,15 @@ Lemma ar_B_111101101 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_111101101_pre l t) (gw_A_110 (l <* <[0;0;1;0;1;0])). Qed.
 
-Lemma ar_B_111101101_t1 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_111101101_t1 (l:side): l {{B}}> [1;1;1;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_111101101_t2 (l:side):
-  l {{B}}> [1;1;1;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_111101101_t2 (l:side): l {{B}}> [1;1;1;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival A 010 (K_A), exit F; seen with t in [2, 15]; all arrivals (state w3 / last step) A010/E1 D000/D1 A110/E1 *)
-Lemma ar_A_010101101_pre (l:side) t:
-  l {{A}}> [0;1;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_010101101_pre (l:side) t: l {{A}}> [0;1;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -573,19 +469,15 @@ Lemma ar_A_010101101 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_A_010101101_pre l t) (gw_A_010 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_A_010101101_t1 (l:side):
-  l {{A}}> [0;1;0;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_A_010101101_t1 (l:side): l {{A}}> [0;1;0;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_010101101_t2 (l:side):
-  l {{A}}> [0;1;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_A_010101101_t2 (l:side): l {{A}}> [0;1;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival C 100 (K_C), exit F; seen with t in [4]; all arrivals (state w3 / last step) C100/B0 *)
-Lemma ar_B_010101010_pre (l:side) t:
-  l {{B}}> [0;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010101010_pre (l:side) t: l {{B}}> [0;1;0;1;0;1;0;1;0;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0;0] {{C}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -594,19 +486,15 @@ Lemma ar_B_010101010 (l:side) t:
   l <{{F}} [0;1;0;1;0;0;1;0] *> [1]^^(t+5) *> const 0.
 Proof. argw (ar_B_010101010_pre l t) (gw_C_100 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_B_010101010_t1 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
+Lemma ar_B_010101010_t1 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;0;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010101010_t2 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
+Lemma ar_B_010101010_t2 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;0;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;1;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 010 (K_A), exit F; seen with t in [9]; all arrivals (state w3 / last step) A010/E1 D000/D1 A110/E1 *)
-Lemma ar_B_110101101_pre (l:side) t:
-  l {{B}}> [1;1;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_110101101_pre (l:side) t: l {{B}}> [1;1;0;1;0;1;1;0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[0;0;1;0;1;0;0;1;0] {{A}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -615,51 +503,37 @@ Lemma ar_B_110101101 (l:side) t:
   l <{{F}} [0;1;0;0;1;0;1;1;1;0;1;1;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. argw (ar_B_110101101_pre l t) (gw_A_010 (l <* <[0;0;1;0;1;0])). Qed.
 
-Lemma ar_B_110101101_t1 (l:side):
-  l {{B}}> [1;1;0;1;0;1;1;0;1;0;1] *> const 0 -->+
+Lemma ar_B_110101101_t1 (l:side): l {{B}}> [1;1;0;1;0;1;1;0;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;1;0;1;1;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_110101101_t2 (l:side):
-  l {{B}}> [1;1;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_110101101_t2 (l:side): l {{B}}> [1;1;0;1;0;1;1;0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;1;1;0;1;1;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry E, arrival A 0 (K_A), exit F; seen with t in [1]; all arrivals (state w3 / last step) A0/E1 *)
-Lemma ar_E_1 (l:side) t:
-  l {{E}}> [1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_E_1 (l:side) t: l {{E}}> [1;0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
-
-Lemma ar_E_1_t1 (l:side):
-  l {{E}}> [1;0;1] *> const 0 -->+
+Lemma ar_E_1_t1 (l:side): l {{E}}> [1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_E_1_t2 (l:side):
-  l {{E}}> [1;0;1;1] *> const 0 -->+
+Lemma ar_E_1_t2 (l:side): l {{E}}> [1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival A 10 (K_A), exit F; seen with t in [2]; all arrivals (state w3 / last step) A10/E1 *)
-Lemma ar_B_01 (l:side) t:
-  l {{B}}> [0;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01 (l:side) t: l {{B}}> [0;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0] *> [1]^^(t+4) *> const 0.
 Proof. es. Qed.
-
-Lemma ar_B_01_t1 (l:side):
-  l {{B}}> [0;1;0;1] *> const 0 -->+
+Lemma ar_B_01_t1 (l:side): l {{B}}> [0;1;0;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01_t2 (l:side):
-  l {{B}}> [0;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01_t2 (l:side): l {{B}}> [0;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 100 (K_B1), exit F; seen with t in [10, 21]; all arrivals (state w3 / last step) B100/B1 *)
-Lemma ar_B_010101011_pre (l:side) t:
-  l {{B}}> [0;1;0;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_010101011_pre (l:side) t: l {{B}}> [0;1;0;1;0;1;0;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;1;0;1;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -668,19 +542,15 @@ Lemma ar_B_010101011 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
 Proof. argw (ar_B_010101011_pre l t) (gw_B_100 (l <* <[1;0;1;0;1;0])). Qed.
 
-Lemma ar_B_010101011_t1 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;1;0;1] *> const 0 -->+
+Lemma ar_B_010101011_t1 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;0;1;0;1;1;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_010101011_t2 (l:side):
-  l {{B}}> [0;1;0;1;0;1;0;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_010101011_t2 (l:side): l {{B}}> [0;1;0;1;0;1;0;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0;1;0;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry B, arrival B 000 (K_B1), exit F; seen with t in [9]; all arrivals (state w3 / last step) B000/B1 A110/E1 *)
-Lemma ar_B_01011111_pre (l:side) t:
-  l {{B}}> [0;1;0;1;1;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_B_01011111_pre (l:side) t: l {{B}}> [0;1;0;1;1;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;1;0;0;0;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -689,19 +559,15 @@ Lemma ar_B_01011111 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0] *> [1]^^(t+3) *> const 0.
 Proof. argw (ar_B_01011111_pre l t) (gw_B_000 (l <* <[1;0;1;0;0])). Qed.
 
-Lemma ar_B_01011111_t1 (l:side):
-  l {{B}}> [0;1;0;1;1;1;1;1;0;1] *> const 0 -->+
+Lemma ar_B_01011111_t1 (l:side): l {{B}}> [0;1;0;1;1;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0;1;0;0;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_B_01011111_t2 (l:side):
-  l {{B}}> [0;1;0;1;1;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_B_01011111_t2 (l:side): l {{B}}> [0;1;0;1;1;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.
 
 (* entry A, arrival B 000 (K_B1), exit F; seen with t in [9]; all arrivals (state w3 / last step) B000/B1 A110/E1 *)
-Lemma ar_A_011111_pre (l:side) t:
-  l {{A}}> [0;1;1;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
+Lemma ar_A_011111_pre (l:side) t: l {{A}}> [0;1;1;1;1;1;0] *> [1]^^(3+t) *> const 0 -->+
   l <* <[1;0;0;0;0;0] {{B}}> [0] *> [1]^^(t+3) *> const 0.
 Proof. es. Qed.
 
@@ -710,12 +576,9 @@ Lemma ar_A_011111 (l:side) t:
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0] *> [1]^^(t+3) *> const 0.
 Proof. argw (ar_A_011111_pre l t) (gw_B_000 (l <* <[1;0;0])). Qed.
 
-Lemma ar_A_011111_t1 (l:side):
-  l {{A}}> [0;1;1;1;1;1;0;1] *> const 0 -->+
+Lemma ar_A_011111_t1 (l:side): l {{A}}> [0;1;1;1;1;1;0;1] *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0;0;1;0;1;1;1;0;1] *> const 0.
 Proof. execute. Qed.
-
-Lemma ar_A_011111_t2 (l:side):
-  l {{A}}> [0;1;1;1;1;1;0;1;1] *> const 0 -->+
+Lemma ar_A_011111_t2 (l:side): l {{A}}> [0;1;1;1;1;1;0;1;1] *> const 0 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;0;1;0;1;1] *> const 0.
 Proof. execute. Qed.

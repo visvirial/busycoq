@@ -15,7 +15,6 @@ Open Scope list.
    digestion stage loops, T_step..T4_step, Main..Main4, X79 and start3/start4.
    Python mirror: tools_1RB0LF/good/coqdef/coqstep.py. *)
 
-
 (* Candidate invariant Good for the fresh-B orbit (scratch).
    Part 1: a compositional visit lemma for normal level lists followed by an
    arbitrary tail.  visit_spec of the main file needs ok L, i.e. the visit
@@ -49,7 +48,6 @@ Definition tailc (ta:bool) (L:list lev) (R R':side) : Prop :=
   | Some t => VisT t R R'
   end.
 
-
 Ltac stopcase IH Hok Ht :=
   unfold tailc in Ht; cbn [tailty] in Ht; subst;
   match goal with |- VisT ?ta (enc _ (?x :: ?L) ?R) _ =>
@@ -74,16 +72,14 @@ Proof.
       destruct ta; cbn [negb VisT] in IH'; destruct IH' as [M [H1 H2]].
       * exists (door1 *> encD false true (LO1 m q s :: L) R). split.
         { intros l. exact (local_exc l _ false). }
-        intros l. destruct q as [|q]; unfold enc;
-          cbn [encD visit isE DEL body lastrun negb].
+        intros l. destruct q as [|q]; unfold enc; cbn [encD visit isE DEL body lastrun negb].
         { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
           exact (excP1_A l _ _ _ m 0 s H1 H2). }
         { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
           exact (excP1_A l _ _ _ m (S q) s H1 H2). }
       * exists (door3 *> encD true false (visit (LO1 m q s :: L)) R'). split.
         2: { intros l. unfold enc. destruct q; cbn [encD visit isE]; exact (local_exc l _ true). }
-        intros l. destruct q as [|q]; unfold enc;
-          cbn [encD visit isE DEL body lastrun negb].
+        intros l. destruct q as [|q]; unfold enc; cbn [encD visit isE DEL body lastrun negb].
         { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
           exact (excP1_B l _ _ _ m 0 s H1 H2). }
         { replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_B.
@@ -150,52 +146,39 @@ Lemma rP1 (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{A}}> [0] *> DEL false false *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  cbn [DEL]. es. fw HB. es. fw HA. es.
-Qed.
+Proof. intros HB HA. cbn [DEL]. es. fw HB. es. fw HA. es. Qed.
 
 Lemma rX (l R1 R2 R3:side) m s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{A}}> [0] *> DEL false false *> [1;0] *> W2^^m *> [0] *> [1;0] *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  cbn [DEL]. es. fw HB. es. fw HA. es.
-Qed.
+Proof. intros HB HA. cbn [DEL]. es. fw HB. es. fw HA. es. Qed.
 
 (* the root visit: level list (first level type A) plus arbitrary tail *)
 Theorem root_visit x L R R':
   okg (x :: L) -> tailc true (x :: L) R R' ->
   visitR (enc true (x :: L) R) (enc true (visit (x :: L)) R').
 Proof.
-  intros Hok Ht.
-  exists ([0] *> encD false true (x :: L) R). split.
+  intros Hok Ht. exists ([0] *> encD false true (x :: L) R). split.
   { intros l. unfold enc. cbn [encD]. exact (rloc l _ (isE x)). }
-  intros l.
-  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
+  intros l. destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
     unfold tailc in Ht; cbn [tailty] in Ht; cbn [okg] in Hok;
     unfold enc; cbn [encD visit isE body lastrun negb].
   - subst R'. exact (rE l _).
   - destruct (visit_gen L false R R' Hok Ht) as [M [H1 H2]].
     destruct q as [|q]; cbn [encD visit isE body lastrun negb].
-    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-      exact (rP1 l _ _ _ m 0 s H1 H2).
+    + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A. exact (rP1 l _ _ _ m 0 s H1 H2).
     + replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
       exact (rP1 l _ _ _ m (S q) s H1 H2).
   - subst R'. exact (rE l _).
-  - subst R'. destruct m as [|m]; [ lia | ].
-    replace (2 + (S m - 1)) with (S m + 1) by lia.
+  - subst R'. destruct m as [|m]; [ lia | ]. replace (2 + (S m - 1)) with (S m + 1) by lia.
     exact (rP2_o l _ (S m) q).
   - subst R'. exact (rE l _).
-  - destruct (visit_gen L false R R' Hok Ht) as [M [H1 H2]].
-    cbn [encD visit isE body lastrun negb].
-    replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A.
-    exact (rX l _ _ _ m s H1 H2).
+  - destruct (visit_gen L false R R' Hok Ht) as [M [H1 H2]]. cbn [encD visit isE body lastrun negb].
+    replace (1 + (m + 1)) with (m + 2) by lia. rewrite resplit_A. exact (rX l _ _ _ m s H1 H2).
   - subst R'. exact (rE l _).
-  - subst R'. destruct m as [|[|m]]; [ lia | lia | ].
-    replace (S (S m) - 2) with m by lia.
+  - subst R'. destruct m as [|[|m]]; [ lia | lia | ]. replace (S (S m) - 2) with m by lia.
     exact (rD l _ (S m)).
 Qed.
 
@@ -217,30 +200,23 @@ Definition P0E (ta o:bool) m q s (X:side) : side :=
 Lemma P0O_visit ta o m q s X Y:
   VisT o X Y -> VisT ta (P0O ta o m q s X) (P0E ta o m q (s+1) Y).
 Proof.
-  intros HX.
-  destruct ta, o; cbn [VisT] in HX |- *; destruct HX as [M [H1 H2]].
+  intros HX. destruct ta, o; cbn [VisT] in HX |- *; destruct HX as [M [H1 H2]].
   - (* A-type, odd *)
     eexists. split.
     + intros l. unfold P0O. cbn [DEL]. unfold door3. exact (excE_B2 l _).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A.
-      replace (2+m) with (m+2) by lia.
+    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A. replace (2+m) with (m+2) by lia.
       exact (excP0_A_o l _ _ _ m q s H1 H2).
   - eexists. split.
     + intros l. unfold P0O. cbn [DEL]. unfold door3. exact (excE_B2 l _).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B.
-      replace (2+m) with (m+2) by lia.
+    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B. replace (2+m) with (m+2) by lia.
       exact (excP0_A_e l _ _ _ m q s H1 H2).
   - eexists. split.
-    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3.
-      exact (excP0_B_o l _ _ _ m q s H1 H2).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A.
-      replace (2+m) with (m+2) by lia.
+    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3. exact (excP0_B_o l _ _ _ m q s H1 H2).
+    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_A. replace (2+m) with (m+2) by lia.
       unfold door1. exact (excE_A1 l _).
   - eexists. split.
-    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3.
-      exact (excP0_B_e l _ _ _ m q s H1 H2).
-    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B.
-      replace (2+m) with (m+2) by lia.
+    + intros l. unfold P0O, lr0. cbn [DEL]. unfold door3. exact (excP0_B_e l _ _ _ m q s H1 H2).
+    + intros l. unfold P0E, lr0. cbn [DEL]. rewrite resplit_B. replace (2+m) with (m+2) by lia.
       unfold door1. exact (excE_A1 l _).
 Qed.
 
@@ -250,13 +226,11 @@ Proof.
   destruct ta; cbn [VisT].
   - eexists. split.
     + intros l. unfold P0E. cbn [DEL]. unfold door3. exact (excE_A1 l _).
-    + intros l. unfold P0O. cbn [DEL]. unfold door1.
-      replace (2+(1+q)) with (3+q) by lia.
+    + intros l. unfold P0O. cbn [DEL]. unfold door1. replace (2+(1+q)) with (3+q) by lia.
       exact (excE_A2 l _).
   - eexists. split.
     + intros l. unfold P0E. cbn [DEL]. unfold door3. exact (excE_B1 l _).
-    + intros l. unfold P0O. cbn [DEL]. unfold door1.
-      replace (2+(1+q)) with (3+q) by lia.
+    + intros l. unfold P0O. cbn [DEL]. unfold door1. replace (2+(1+q)) with (3+q) by lia.
       exact (excE_B2 l _).
 Qed.
 
@@ -310,8 +284,7 @@ Theorem T_step ta X: T ta X -> (exists Y, VisT ta X Y /\ T ta Y) \/ Stk ta X.
 Proof.
   induction 1 as [ta x R HR IH|ta o m q s X HX IH|ta o m q s X HX IH|i t Hi|u|k b].
   - destruct (bnd_dec x) as [Hb|Hok]; [ right; apply S_bnd; exact Hb | ].
-    destruct (visit1 x) as [y Hy].
-    destruct (passes x) eqn:Hp.
+    destruct (visit1 x) as [y Hy]. destruct (passes x) eqn:Hp.
     + destruct IH as [[R' [HV HT]]|HS]; [ | right; apply S_pass; assumption ].
       left. exists (enc ta [y] R'). split.
       * rewrite <- Hy. apply visit_gen; [ exact Hok | ].
@@ -325,21 +298,18 @@ Proof.
     left. exists (P0E ta o m q (s+1) Y). split.
     + apply P0O_visit. exact HV.
     + apply T_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S_P0E | ].
-    left. exists (P0O ta o (1+m) q s X). split.
+  - destruct q as [|q]; [ right; apply S_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
     + exact (P0E_visit ta o m q s X).
     + apply T_P0O. exact HX.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S_W; exact Ht | ].
-    replace t with (4 + (t-4)) by lia.
-    destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
+    replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
     left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
     + cbn [VisT]. exists M. split; assumption.
     + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
       * apply T_W. exact Hs.
       * replace (S i) with 14 by lia. apply T_X.
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S_X; exact Hu | ].
-    replace u with (4 + (2 + (u-6))) by lia.
-    left. exists (YOf 8 (u-6)). split.
+    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
     + exact (vis_birthE (u-6)).
     + apply T_Y.
   - left. exists (ZE 1 k 0 1 b). split.
@@ -360,8 +330,7 @@ Theorem Main X: Good X -> (exists Y, visitR X Y /\ Good Y) \/ StkR X.
 Proof.
   intros [x [R [-> HT]]].
   destruct (bnd_dec x) as [Hb|Hok]; [ right; exists x, R; split; [reflexivity | left; exact Hb] | ].
-  destruct (visit1 x) as [y Hy].
-  destruct (passes x) eqn:Hp.
+  destruct (visit1 x) as [y Hy]. destruct (passes x) eqn:Hp.
   - destruct (T_step false R HT) as [[R' [HV HT']]|HS].
     + left. exists (enc true [y] R'). split.
       * rewrite <- Hy. apply root_visit; [ exact Hok | ].
@@ -385,60 +354,42 @@ Lemma excP1_Ae (l R1 R2 R3:side) m q s:
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HA HB.
-  es. fw HA. es. fw HB. es.
-Qed.
+Proof. intros HA HB. es. fw HA. es. fw HB. es. Qed.
 
 Lemma excP1_Bo (l R1 R2 R3:side) m q s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  es. fw HB. es. fw HA. es.
-Qed.
+Proof. intros HB HA. es. fw HB. es. fw HA. es. Qed.
 
 Lemma excX_Ae (l R1 R2 R3:side) m s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HA HB.
-  es. fw HA. es. fw HB. es.
-Qed.
+Proof. intros HA HB. es. fw HA. es. fw HB. es. Qed.
 
 Lemma excX_Bo (l R1 R2 R3:side) m s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> DEG *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  es. fw HB. es. fw HA. es.
-Qed.
+Proof. intros HB HA. es. fw HB. es. fw HA. es. Qed.
 
 Lemma rP1e (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{A}}> [0] *> DEL false false *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HA HB.
-  cbn [DEL]. es. fw HA. es. fw HB. es.
-Qed.
+Proof. intros HA HB. cbn [DEL]. es. fw HA. es. fw HB. es. Qed.
 
 Lemma rXe (l R1 R2 R3:side) m s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{A}}> [0] *> DEL false false *> [1;0] *> W2^^m *> [0] *> [1;0] *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0] *> DEL true true *> W2^^(m+2) *> DEG *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros HA HB.
-  cbn [DEL]. es. fw HA. es. fw HB. es.
-Qed.
+Proof. intros HA HB. cbn [DEL]. es. fw HA. es. fw HB. es. Qed.
 
 (* one level of type ta whose last run has the parity of type tb;
    its child has type negb tb.  levG ta ta x R = enc ta [x] R. *)
@@ -469,8 +420,7 @@ Ltac exM R R' :=
 Theorem visit1G ta tb x R R':
   okg [x] -> childc tb x R R' -> VisT ta (levG ta tb x R) (levG ta tb (vis1 x) R').
 Proof.
-  intros Hok Hc. unfold childc in Hc.
-  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
+  intros Hok Hc. unfold childc in Hc. destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
     cbn [passes] in Hc; cbn [okg] in Hok.
   (* E levels: local + excE *)
   1,3,5,7: subst R'; destruct ta; cbn [VisT]; exM R R; split; intros l;
@@ -486,24 +436,21 @@ Proof.
     all: first [ exact (excP1_A l _ _ _ m _ s H1 H2) | exact (excP1_Ae l _ _ _ m _ s H1 H2)
                | exact (excP1_B l _ _ _ m _ s H1 H2) | exact (excP1_Bo l _ _ _ m _ s H1 H2) ].
   - (* LO2 *)
-    subst R'. destruct m as [|m]; [ lia | ].
-    destruct ta; cbn [VisT]; exM R R; split; intros l;
+    subst R'. destruct m as [|m]; [ lia | ]. destruct ta; cbn [VisT]; exM R R; split; intros l;
       unfold levG, Mv; cbn [vis1 visit isE body];
       first [ exact (local_exc l _ true) | exact (local_exc l _ false) | up1 m ].
     + exact (excP2_A_o l _ (S m) q).
     + exact (excP2_B_o l _ (S m) q).
   - (* LO1x *)
     destruct ta, tb; cbn [negb VisT] in Hc |- *; destruct Hc as [M [H1 H2]];
-      exM R R'; split; intros l; unfold levG, Mv;
-      cbn [vis1 visit isE body lastrun];
+      exM R R'; split; intros l; unfold levG, Mv; cbn [vis1 visit isE body lastrun];
       first [ exact (local_exc l _ true) | exact (local_exc l _ false) | up1 m ].
     all: first [ rewrite resplit_A | rewrite resplit_B ].
     all: first [ exact (excX_A l _ _ _ m s H1 H2) | exact (excX_Ae l _ _ _ m s H1 H2)
                | exact (excX_B l _ _ _ m s H1 H2) | exact (excX_Bo l _ _ _ m s H1 H2) ].
   - (* LOD *)
     subst R'. destruct m as [|[|m]]; [ lia | lia | ].
-    destruct ta; cbn [VisT]; exM R R; split; intros l;
-      unfold levG, Mv; cbn [vis1 visit isE body];
+    destruct ta; cbn [VisT]; exM R R; split; intros l; unfold levG, Mv; cbn [vis1 visit isE body];
       first [ exact (local_exc l _ true) | exact (local_exc l _ false)
             | replace (S (S m) - 2) with m by lia ].
     + exact (excD_A l _ (S m)).
@@ -516,8 +463,7 @@ Proof.
   intros Hok Hc. unfold childc in Hc.
   exists ([0] *> DEL false (isE x) *> body x tb (door3 *> R)). split.
   { intros l. unfold levG. exact (rloc l _ (isE x)). }
-  intros l. unfold levG.
-  destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
+  intros l. unfold levG. destruct x as [a q s|m q s|m q r|m q r|a s|m s|a s|m s];
     cbn [passes] in Hc; cbn [okg] in Hok.
   1,3,5,7: subst R'; cbn [vis1 visit isE body]; exact (rE l _).
   - destruct tb; cbn [negb VisT] in Hc; destruct Hc as [M [H1 H2]];
@@ -531,8 +477,7 @@ Proof.
     all: first [ rewrite resplit_A | rewrite resplit_B ].
     all: first [ exact (rX l _ _ _ m s H1 H2) | exact (rXe l _ _ _ m s H1 H2) ].
   - subst R'. destruct m as [|[|m]]; [ lia | lia | ].
-    cbn [vis1 visit isE body]. replace (S (S m) - 2) with m by lia.
-    exact (rD l _ (S m)).
+    cbn [vis1 visit isE body]. replace (S (S m) - 2) with m by lia. exact (rD l _ (S m)).
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -570,21 +515,18 @@ Proof.
     left. exists (P0E ta o m q (s+1) Y). split.
     + apply P0O_visit. exact HV.
     + apply T2_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S2_P0E | ].
-    left. exists (P0O ta o (1+m) q s X). split.
+  - destruct q as [|q]; [ right; apply S2_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
     + exact (P0E_visit ta o m q s X).
     + apply T2_P0O. exact HX.
   - destruct (Nat.lt_ge_cases t 4) as [Ht|Ht]; [ right; apply S2_W; exact Ht | ].
-    replace t with (4 + (t-4)) by lia.
-    destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
+    replace t with (4 + (t-4)) by lia. destruct (front_visit i (t-4) Hi) as [M [H1 H2]].
     left. exists (FWl (S i) *> [1]^^(t-4 + tl i) *> const 0). split.
     + cbn [VisT]. exists M. split; assumption.
     + destruct (Nat.le_gt_cases (S i) 13) as [Hs|Hs].
       * apply T2_W. exact Hs.
       * replace (S i) with 14 by lia. apply T2_X.
   - destruct (Nat.lt_ge_cases u 6) as [Hu|Hu]; [ right; apply S2_X; exact Hu | ].
-    replace u with (4 + (2 + (u-6))) by lia.
-    left. exists (YOf 8 (u-6)). split.
+    replace u with (4 + (2 + (u-6))) by lia. left. exists (YOf 8 (u-6)). split.
     + exact (vis_birthE (u-6)).
     + apply T2_Y.
   - left. exists (ZE 1 k 0 1 b). split.
@@ -600,8 +542,7 @@ Definition StkR2 (X:side) : Prop :=
 
 Theorem Main2 X: Good2 X -> (exists Y, visitR X Y /\ Good2 Y) \/ StkR2 X.
 Proof.
-  intros [tb [x [R [-> HT]]]].
-  destruct (bnd_dec x) as [Hb|Hok];
+  intros [tb [x [R [-> HT]]]]. destruct (bnd_dec x) as [Hb|Hok];
     [ right; exists tb, x, R; split; [reflexivity | left; exact Hb] | ].
   destruct (passes x) eqn:Hp.
   - destruct (T2_step (negb tb) R HT) as [[R' [HV HT']]|HS].
@@ -751,8 +692,7 @@ Proof.
   exists (DB2 *> W2^^3 *> [0] *> W2^^(2+k) *> [0] *> W2 *> [1] *> door1 *> FW1 *> [1]^^(1+u) *> const 0).
   split.
   - intros l. unfold YOfg, door1, door3. es.
-  - intros l. unfold P0E, lr0, door1, door3. cbn [DEL FWl].
-    exact (excE_A1 l _).
+  - intros l. unfold P0E, lr0, door1, door3. cbn [DEL FWl]. exact (excE_A1 l _).
 Qed.
 
 Definition wmin (i:nat) : nat :=
@@ -765,9 +705,7 @@ Definition dm (i:nat) : nat :=
 Lemma front_visit_g i t:
   i <= 13 -> visB (FWl i *> [1]^^(wmin i + t) *> const 0) (FWl (S i) *> [1]^^(t + dm i) *> const 0).
 Proof.
-  intros Hi.
-  do 14 (destruct i as [|i];
-    [ eexists; split; intros l;
+  intros Hi. do 14 (destruct i as [|i]; [ eexists; split; intros l;
       [ apply fwg0_B || apply fwg1_B || apply fwg2_B || apply fwg3_B || apply fwg4_B
         || apply fwg5_B || apply fwg6_B || apply fwg7_B || apply fwg8_B || apply fwg9_B
         || apply fwg10_B || apply fwg11_B || apply fwg12_B || apply fwg13_B
@@ -814,8 +752,7 @@ Proof.
     left. exists (P0E ta o m q (s+1) Y). split.
     + apply P0O_visit. exact HV.
     + apply T3_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S3_P0E | ].
-    left. exists (P0O ta o (1+m) q s X). split.
+  - destruct q as [|q]; [ right; apply S3_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
     + exact (P0E_visit ta o m q s X).
     + apply T3_P0O. exact HX.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S3_W; exact Ht | ].
@@ -827,8 +764,7 @@ Proof.
       * replace (S i) with 14 by lia. apply T3_X.
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T3_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S3_Y; exact Hu | ].
-    replace u with (2 + (u-2)) by lia.
-    left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
+    replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
     apply T3_P0E. apply T3_W. lia.
 Qed.
 
@@ -839,8 +775,7 @@ Definition StkR3 (X:side) : Prop :=
 
 Theorem Main3 X: Good3 X -> (exists Y, visitR X Y /\ Good3 Y) \/ StkR3 X.
 Proof.
-  intros [tb [x [R [-> HT]]]].
-  destruct (bnd_dec x) as [Hb|Hok];
+  intros [tb [x [R [-> HT]]]]. destruct (bnd_dec x) as [Hb|Hok];
     [ right; exists tb, x, R; split; [reflexivity | left; exact Hb] | ].
   destruct (passes x) eqn:Hp.
   - destruct (T3_step (negb tb) R HT) as [[R' [HV HT']]|HS].
@@ -964,8 +899,7 @@ Proof.
     left. exists (P0E ta o m q (s+1) Y). split.
     + apply P0O_visit. exact HV.
     + apply T4_P0E. exact HT.
-  - destruct q as [|q]; [ right; apply S4_P0E | ].
-    left. exists (P0O ta o (1+m) q s X). split.
+  - destruct q as [|q]; [ right; apply S4_P0E | ]. left. exists (P0O ta o (1+m) q s X). split.
     + exact (P0E_visit ta o m q s X).
     + apply T4_P0O. exact HX.
   - destruct (Nat.lt_ge_cases t (wmin i)) as [Ht|Ht]; [ right; apply S4_W; exact Ht | ].
@@ -977,8 +911,7 @@ Proof.
       * replace (S i) with 14 by lia. apply T4_X.
   - left. exists (YOfg 8 u). split; [ exact (vis_birth_g u) | apply T4_Y ].
   - destruct (Nat.lt_ge_cases u 2) as [Hu|Hu]; [ right; apply S4_Y; exact Hu | ].
-    replace u with (2 + (u-2)) by lia.
-    left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
+    replace u with (2 + (u-2)) by lia. left. eexists. split; [ exact (vis_first_g k (u-2)) | ].
     apply T4_P0E. apply T4_W. lia.
   - destruct k as [|k]; [ right; apply S4_H | ].
     left. eexists. split; [ exact (stepH ta k R) | apply T4_H ].
@@ -1009,8 +942,7 @@ Definition StkR4 (X:side) : Prop :=
 
 Theorem Main4 X: Good4 X -> (exists Y, visitR X Y /\ Good4 Y) \/ StkR4 X.
 Proof.
-  intros [tb [x [R [-> HT]]]].
-  destruct (bnd_dec x) as [Hb|Hok];
+  intros [tb [x [R [-> HT]]]]. destruct (bnd_dec x) as [Hb|Hok];
     [ right; exists tb, x, R; split; [reflexivity | left; exact Hb] | ].
   destruct (passes x) eqn:Hp.
   - destruct (T4_step (negb tb) R HT) as [[R' [HV HT']]|HS].
@@ -1037,13 +969,11 @@ Proof. reflexivity. Qed.
 Lemma start3: Good3 X79.
 Proof.
   exists false, (LE1 24 1 21), (P0E true false 1 20 0 (FWl 1 *> [1]^^1 *> const 0)).
-  split; [ exact X79_eq | ].
-  apply T3_P0E. apply T3_W. lia.
+  split; [ exact X79_eq | ]. apply T3_P0E. apply T3_W. lia.
 Qed.
 
 Lemma start4: Good4 X79.
 Proof.
   exists false, (LE1 24 1 21), (P0E true false 1 20 0 (FWl 1 *> [1]^^1 *> const 0)).
-  split; [ exact X79_eq | ].
-  apply T4_P0E. apply T4_W. lia.
+  split; [ exact X79_eq | ]. apply T4_P0E. apply T4_W. lia.
 Qed.

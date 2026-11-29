@@ -10,7 +10,6 @@ Open Scope list.
 
 (* ---- merged from scratch_deep_bottom ---- *)
 
-
 (* BOTTOM / right end of 1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF.
    Gateway lemmas: tape  l x1 x2 x3 0 1^(3+t) 0^inf, head on the 0 in state X.
    For every non-halting pair (X, x1x2x3) the machine leaves the window to the
@@ -21,219 +20,157 @@ Open Scope list.
 Lemma gw_A_000 (l:side) t:
   l <* <[0;0;0] {{A}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0] *> [1]^^(t+5) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_A_010 (l:side) t:
   l <* <[0;1;0] {{A}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;0;1;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_A_100 (l:side) t:
   l <* <[1;0;0] {{A}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0;1;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_A_110 (l:side) t:
   l <* <[1;1;0] {{A}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;0;1;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_000 (l:side) t:
   l <* <[0;0;0] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_001 (l:side) t:
   l <* <[0;0;1] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{D}} [1;1;1;1;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_010 (l:side) t:
   l <* <[0;1;0] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_011 (l:side) t:
   l <* <[0;1;1] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_100 (l:side) t:
   l <* <[1;0;0] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_101 (l:side) t:
   l <* <[1;0;1] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_110 (l:side) t:
   l <* <[1;1;0] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_B_111 (l:side) t:
   l <* <[1;1;1] {{B}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_C_000 (l:side) t:
   l <* <[0;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{C}} [1]^^(t+7) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_C_001 (l:side) t:
   l <* <[0;0;1] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0] *> [1]^^(t+3) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_C_010 (l:side) t:
   l <* <[0;1;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_C_100 (l:side) t:
   l <* <[1;0;0] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{D}} [1]^^(t+7) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_C_101 (l:side) t:
   l <* <[1;0;1] {{C}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0] *> [1]^^(t+3) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_000 (l:side) t:
   l <* <[0;0;0] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_001 (l:side) t:
   l <* <[0;0;1] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{D}} [1;1;1;1;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_010 (l:side) t:
   l <* <[0;1;0] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_011 (l:side) t:
   l <* <[0;1;1] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_100 (l:side) t:
   l <* <[1;0;0] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0;0;1;0] *> [1]^^(t+2) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_101 (l:side) t:
   l <* <[1;0;1] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_110 (l:side) t:
   l <* <[1;1;0] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_D_111 (l:side) t:
   l <* <[1;1;1] {{D}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;0;0;1;0] *> [1]^^(t+1) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_000 (l:side) t:
   l <* <[0;0;0] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;1;0] *> [1]^^(t+5) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_001 (l:side) t:
   l <* <[0;0;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0;1;0] *> [1]^^(t+2) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_011 (l:side) t:
   l <* <[0;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{A}} [1;0;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_100 (l:side) t:
   l <* <[1;0;0] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;1;0] *> [1]^^(t+5) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_101 (l:side) t:
   l <* <[1;0;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;1;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 Lemma gw_F_111 (l:side) t:
   l <* <[1;1;1] {{F}}> [0] *> [1]^^(3+t) *> const 0 -->+
   l <{{F}} [0;0;0] *> [1]^^(t+4) *> const 0.
-Proof.
-  es.
-Qed.
+Proof. es. Qed.
 
 (* ---- merged from scratch_deep_rebuild ---- *)
 
@@ -256,15 +193,7 @@ Lemma HB_EP1 (l R1 R2 R3:side) a q s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;1;0] *> [1;0] *> W2^^a *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0] *> W2^^(a+2) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> W2^^(s+3) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  es.
-  fw HB.
-  es.
-  fw HA.
-  es.
-Qed.
-
+Proof. intros HB HA. es. fw HB. es. fw HA. es. Qed.
 
 (* HA, O,P2 child [1]^(2m+4) [0] [1] [3] [1]^(2q+1) [0] [1] [3] R:
    YO [1]^(2m+4) [0] [1] [3] [1]^(2q+1) [0] [1] [3] R --> [0] [1]^4 [0] [1]^(2m+4) [0] [1]^(2q+8) [0] [1] [3] R *)
@@ -280,14 +209,7 @@ Lemma HA_OP1 (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> YO *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;1;0;0] *> [1;0] *> W2^^(m+1) *> MID *> W2^^(q+1) *> [0] *> W2^^(s+3) *> [1] *> R3.
-Proof.
-  intros HB HA.
-  es.
-  fw HB.
-  es.
-  fw HA.
-  es.
-Qed.
+Proof. intros HB HA. es. fw HB. es. fw HA. es. Qed.
 
 (* HB, O child: local 9-cell rewrite  [0] [1]^4 [0] [1] R --> [0] [1]^2 [0] [1] [3] R *)
 Lemma HB_O (l R:side):
@@ -362,7 +284,6 @@ Lemma D2B_EP2 (l R:side) m q:
   l <{{F}} [0;1;0;0;1;0;0;1;0] *> W2^^(m+4) *> MID *> [1;0] *> W2^^(q+3) *> R.
 Proof. es. Qed.
 
-
 (* ================================================================ *)
 (* II->I of a type-A parent at any level >= 2 (child of type B).
    Parent region from its door, O,P2(2,Q,R) with Q = 2q+1 and last run lastrun true s:
@@ -375,20 +296,14 @@ Lemma PA_v0B (l R1 R2 R3:side) q s:
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> W2 *> MID *> [1;0] *> W2^^q *> MID *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2 *> [0] *> [1;0] *> W2^^(q+4) *> [0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es. fw H1. es. fw H2. es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 
 Lemma PA_v2B_E (l R1 R2 R3:side) q s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> [0] *> [1;0] *> W2^^(4+q) *> [0] *> W2^^(2+s) *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^2 *> [0] *> [1;0] *> W2^^(q+3) *> MID2 *> [1;0] *> W2^^(s+1) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es. fw H1. es. fw H2. es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 
 (* O child: after the first visit its delimiter is the A-type E form; the last
    update excursion reads only the first cell of it *)
@@ -442,12 +357,7 @@ Proof. es. Qed.
 Lemma wrapA (Y0 Y1:side):
   (forall l, l {{B}}> Y0 -->+ l <{{F}} Y1) ->
   forall l, l {{A}}> [0] *> Y0 -->+ l <{{F}} [0] *> Y1.
-Proof.
-  intros H l.
-  eapply progress_intro; [prove_step | simpl_tape].
-  fw H. execute.
-Qed.
-
+Proof. intros H l. eapply progress_intro; [prove_step | simpl_tape]. fw H. execute. Qed.
 
 (* E,P1 child, visit 2: the first A excursion crosses the child and visits the grandchild (A then B),
    the second one crosses it again and makes one more B excursion into the grandchild *)
@@ -456,19 +366,13 @@ Lemma CB_EP1_2a (l R1 R2 R3:side) a q s:
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{A}}> [0;1;0;1;0;0;1;0;1;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^a *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(a+2) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es. fw H1. es. fw H2. es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 
 Lemma CB_EP1_2b (l R1 R2:side) a q s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   l {{A}}> [0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(2+a) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> [1;0] *> W2^^(2+s) *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(2+a) *> [0] *> [1;0] *> W2^^(1+q) *> [0] *> [1;0] *> W2^^(2+s) *> [1] *> R2.
-Proof.
-  intros H1.
-  es. fw H1. es.
-Qed.
+Proof. intros H1. es. fw H1. es. Qed.
 
 (* O,P2 child, visit 0: excP2_B_o then CB_OP2_0b; the grandchild excursions are cut 9 cells left of
    its delimiter (G1E/G2E or G1O/G2O, then wrapA of the Rule-14 HA) *)
@@ -478,10 +382,7 @@ Lemma CB_OP2_0b (l R1 R2 R3 R4:side) m q r:
   (forall l, l {{A}}> R3 -->+ l <{{F}} R4) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(1+m) *> MID *> [1;0] *> W2^^(3+q) *> MID *> [1;0] *> W2^^r *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> [1;0] *> W2^^(m+1) *> [0] *> W2^^(q+5) *> [0] *> W2^^(r+2) *> [1] *> R4.
-Proof.
-  intros H1 H2 H3.
-  es. fw H1. es. fw H2. es. fw H3. es.
-Qed.
+Proof. intros H1 H2 H3. es. fw H1. es. fw H2. es. fw H3. es. Qed.
 
 (* ---------------------------------------------------------------- *)
 (* Composition: the three visits of a type-A parent's II->I, in the visit interface of
@@ -535,8 +436,7 @@ Lemma PIIA_v2O q s (T:side):
 Proof.
   unfold VisA, PX2, PM2, PX3O, door3, door1, DEL. split; intros l.
   - exact (excE_B2 l _).
-  - replace (q+4) with (4+q) by lia. replace (s+2) with (2+s) by lia.
-    exact (PA_v2B_O l T q s).
+  - replace (q+4) with (4+q) by lia. replace (s+2) with (2+s) by lia. exact (PA_v2B_O l T q s).
 Qed.
 
 (* the whole II->I of a type-A parent, for a type-B child in each normal state *)
@@ -659,7 +559,6 @@ Proof.
   - exact (wrapA _ _ HA l).
 Qed.
 
-
 (* ---------------------------------------------------------------- *)
 (* Digestion of a type-B E,P1 child after PIIA_EP1 (child region C3 from the cut).
    Pass 1 is an ordinary O,P1 visit of the parent (excP1_A) whose two inner
@@ -692,10 +591,7 @@ Lemma excP1_A00 (l R1 R2 R3:side) m q s:
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> [1;0] *> W2^^(1+q) *> MID2 *> [1;0] *> W2^^(1+s) *> [1] *> [0;0] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> [1;0] *> W2^^q *> MID2 *> W2^^(s+3) *> [0;1;0;0;1] *> R3.
-Proof.
-  intros H1 H2.
-  es. execute. fw H1. es. execute. fw H2. es.
-Qed.
+Proof. intros H1 H2. es. execute. fw H1. es. execute. fw H2. es. Qed.
 
 (* the two digestion passes of a type-B E,P1 child after PIIA_EP1, inside the parent's O,P1 visits *)
 Lemma DigB_EP1_pass1 (l X:side) m q s a:

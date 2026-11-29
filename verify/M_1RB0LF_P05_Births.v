@@ -29,56 +29,28 @@ Lemma excP0_B_e (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> W2^^(3+q) *> [0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 (* B-type level, S odd: inner A then B *)
 Lemma excP0_B_o (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;1;0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> W2^^(3+q) *> [0] *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;1;0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 (* A-type level (O delimiter [0]^2 [1] [5], after its local A excursion excE_B2), S even *)
 Lemma excP0_A_e (l R1 R2 R3:side) m q s:
   (forall l, l {{B}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{A}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> W2^^(3+q) *> [0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 (* A-type level, S odd *)
 Lemma excP0_A_o (l R1 R2 R3:side) m q s:
   (forall l, l {{A}}> R1 -->+ l <{{F}} R2) ->
   (forall l, l {{B}}> R2 -->+ l <{{F}} R3) ->
   l {{B}}> [0;1;0;0;1;0;1;1;0;1;0;1;1;1;1;1;0] *> [1;0] *> W2^^m *> [0] *> W2^^(3+q) *> [0] *> [1;0] *> W2^^s *> [1] *> R1 -->+
   l <{{F}} [0;1;0;0;1;0;0] *> W2^^(m+2) *> [0] *> W2^^(2+q) *> [0] *> [1;0] *> W2^^(s+2) *> [1] *> R3.
-Proof.
-  intros H1 H2.
-  es.
-  fw H1.
-  es.
-  fw H2.
-  es.
-Qed.
+Proof. intros H1 H2. es. fw H1. es. fw H2. es. Qed.
 
 (* ---------------------------------------------------------------- *)
 (* The universal post-birth frontier orbit W0..W13.
@@ -274,7 +246,6 @@ Lemma fw13_A (l:side) t:
   l <{{F}} door1 *> FX13 *> [1]^^(t+2) *> const 0.
 Proof. unfold door1. es. Qed.
 
-
 (* ---------------------------------------------------------------- *)
 (* General forms of the frontier updates used by the orbit (B excursion
    of an O-state B-type frontier; the following A excursion is the local
@@ -347,8 +318,7 @@ Lemma front_visit i t:
     (forall l, l {{B}}> door3 *> FWl i *> [1]^^(4+t) *> const 0 -->+ l <{{F}} M) /\
     (forall l, l {{A}}> M -->+ l <{{F}} door1 *> FWl (S i) *> [1]^^(t + tl i) *> const 0).
 Proof.
-  intros Hi.
-  destruct i as [|i].
+  intros Hi. destruct i as [|i].
   { exists (FM0 *> [1]^^(t+3) *> const 0). split.
     - intros l0. exact (fw0_B l0 t).
     - intros l0. change (FWl (S 0%nat)) with FW1.
@@ -436,10 +406,7 @@ Definition ofs (i:nat) : nat :=
   end.
 
 Lemma ofs_tl i b: i <= 13 -> b + ofs i + tl i = 4 + (b + ofs (S i)).
-Proof.
-  intros Hi.
-  do 14 (destruct i as [|i]; [ cbn [ofs tl]; lia | ]). lia.
-Qed.
+Proof. intros Hi. do 14 (destruct i as [|i]; [ cbn [ofs tl]; lia | ]). lia. Qed.
 
 (* A B-type P0 parent (O: p = 2m+1, q-run 2(3+q), last run 2s+4) with the
    frontier W_i behind it, written from the parent's door on (door3 first).
@@ -467,16 +434,10 @@ Definition visitB (X Y:side) : Prop :=
 Lemma vis_O m q s i b:
   i <= 13 -> visitB (ZO m q s i b) (ZE m q (s+1) (S i) b).
 Proof.
-  intros Hi.
-  destruct (front_visit i (b + ofs i) Hi) as [M [HB HA]].
-  eexists. split.
-  - intros l. unfold ZO, door3.
-    exact (excP0_B_e l _ _ _ m q s HB HA).
-  - intros l. unfold ZE.
-    rewrite resplit_B.
-    rewrite <- (ofs_tl i b Hi).
-    replace (2+m) with (m+2) by lia.
-    unfold door1. exact (excE_A1 l _).
+  intros Hi. destruct (front_visit i (b + ofs i) Hi) as [M [HB HA]]. eexists. split.
+  - intros l. unfold ZO, door3. exact (excP0_B_e l _ _ _ m q s HB HA).
+  - intros l. unfold ZE. rewrite resplit_B. rewrite <- (ofs_tl i b Hi).
+    replace (2+m) with (m+2) by lia. unfold door1. exact (excE_A1 l _).
 Qed.
 
 (* E visit of the parent: only p decreases (local excursions) *)
@@ -487,8 +448,7 @@ Proof.
   - intros l. unfold ZE, door3.
     exact (excE_B1 l ([1;0] *> W2^^(1+m) *> [0] *> W2^^(2+(1+q)) *> [0] *> W2^^s *> [1] *>
       [0;1;0;1;0;1;0] *> FWl i *> [1]^^(4+(b + ofs i)) *> const 0)).
-  - intros l. unfold ZO, door1.
-    exact (excE_B2 l _).
+  - intros l. unfold ZO, door1. exact (excE_B2 l _).
 Qed.
 
 Inductive visits : nat -> side -> side -> Prop :=
@@ -506,14 +466,10 @@ Proof.
   induction j as [|j IH]; intros m q s i b Hij.
   - replace (m+0) with m by lia. replace (s+0) with s by lia. replace (i+0) with i by lia.
     constructor.
-  - replace (S j + S j) with (S (S (j+j))) by lia.
-    eapply visitsS. { apply vis_O. lia. }
-    replace (S j + q) with (1 + (j + q)) by lia.
-    eapply visitsS. { apply vis_E. }
-    replace (m + S j) with ((1+m) + j) by lia.
-    replace (s + S j) with ((s+1) + j) by lia.
-    replace (i + S j) with (S i + j) by lia.
-    apply IH. lia.
+  - replace (S j + S j) with (S (S (j+j))) by lia. eapply visitsS. { apply vis_O. lia. }
+    replace (S j + q) with (1 + (j + q)) by lia. eapply visitsS. { apply vis_E. }
+    replace (m + S j) with ((1+m) + j) by lia. replace (s + S j) with ((s+1) + j) by lia.
+    replace (i + S j) with (S i + j) by lia. apply IH. lia.
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -532,8 +488,7 @@ Proof.
   exists (DB2 *> W2^^3 *> [0] *> W2^^(2+k) *> [0] *> W2 *> [1] *> door1 *> FW1 *> [1]^^(4+(b + ofs 1)) *> const 0).
   split.
   - intros l. unfold YOf, door1, door3. cbn [ofs]. es.
-  - intros l. unfold ZE, door1, door3. cbn [ofs].
-    exact (excE_A1 l _).
+  - intros l. unfold ZE, door1, door3. cbn [ofs]. exact (excE_A1 l _).
 Qed.
 
 (* ---------------------------------------------------------------- *)
@@ -549,13 +504,9 @@ Definition ZEg m q s (X:side) : side :=
 Lemma vis_O_gen m q s X Y:
   visitB X Y -> visitB (ZOg m q s X) (ZEg m q (s+1) Y).
 Proof.
-  intros [M [HB HA]].
-  eexists. split.
-  - intros l. unfold ZOg, door3.
-    exact (excP0_B_e l _ _ _ m q s HB HA).
-  - intros l. unfold ZEg.
-    rewrite resplit_B.
-    replace (2+m) with (m+2) by lia.
+  intros [M [HB HA]]. eexists. split.
+  - intros l. unfold ZOg, door3. exact (excP0_B_e l _ _ _ m q s HB HA).
+  - intros l. unfold ZEg. rewrite resplit_B. replace (2+m) with (m+2) by lia.
     unfold door1. exact (excE_A1 l _).
 Qed.
 
@@ -566,8 +517,7 @@ Proof.
   - intros l. unfold ZEg, door3.
     exact (excE_B1 l ([1;0] *> W2^^(1+m) *> [0] *> W2^^(2+(1+q)) *> [0] *> W2^^s *> [1] *>
       [0;1;0;1;0;1;0] *> X)).
-  - intros l. unfold ZOg, door1.
-    exact (excE_B2 l _).
+  - intros l. unfold ZOg, door1. exact (excE_B2 l _).
 Qed.
 
 Lemma visits_app a b X Y Z: visits a X Y -> visits b Y Z -> visits (a+b) X Z.
@@ -582,15 +532,11 @@ Theorem lift n: forall m q s X Y,
   visits n X Y -> visits (n+n) (ZOg m (n+q) s X) (ZOg (m+n) q (s+n) Y).
 Proof.
   induction n as [|n IH]; intros m q s X Y H.
-  - inversion H; subst.
-    replace (m+0) with m by lia. replace (s+0) with s by lia. constructor.
-  - inversion H as [|k X' Y' Z' H1 H2]; subst.
-    replace (S n + S n) with (S (S (n+n))) by lia.
+  - inversion H; subst. replace (m+0) with m by lia. replace (s+0) with s by lia. constructor.
+  - inversion H as [|k X' Y' Z' H1 H2]; subst. replace (S n + S n) with (S (S (n+n))) by lia.
     eapply visitsS. { apply vis_O_gen. exact H1. }
-    replace (S n + q) with (1 + (n + q)) by lia.
-    eapply visitsS. { apply vis_E_gen. }
-    replace (m + S n) with ((1+m) + n) by lia.
-    replace (s + S n) with ((s+1) + n) by lia.
+    replace (S n + q) with (1 + (n + q)) by lia. eapply visitsS. { apply vis_E_gen. }
+    replace (m + S n) with ((1+m) + n) by lia. replace (s + S n) with ((s+1) + n) by lia.
     apply IH. exact H2.
 Qed.
 
@@ -603,8 +549,7 @@ Proof.
   eexists. split.
   - intros l. unfold door3.
     exact (excE_B1 l ([1;0;1;0;1;0] *> [0] *> W2^^11 *> [0] *> W2 *> FW0 *> [1]^^(4+(2+b)) *> const 0)).
-  - intros l. unfold YOf, door1. cbn [ofs].
-    replace (4+(b+2)) with (4+(2+b)) by lia.
+  - intros l. unfold YOf, door1. cbn [ofs]. replace (4+(b+2)) with (4+(2+b)) by lia.
     exact (excE_B2 l _).
 Qed.
 
@@ -630,6 +575,5 @@ Proof.
   - exact (frontier_orbit 14 m (17+q) s 0 (2+b) ltac:(lia)).
   - change (ZO (m+14) (17+q) (s+14) 14 (2+b))
       with (ZOg (m+14) (17+q) (s+14) (FX13 *> [1]^^(4+(2+b + 0)) *> const 0)).
-    replace (2+b+0) with (2+b) by lia.
-    exact (lift 17 (m+14) q (s+14) _ _ (newlevel_orbit b)).
+    replace (2+b+0) with (2+b) by lia. exact (lift 17 (m+14) q (s+14) _ _ (newlevel_orbit b)).
 Qed.
